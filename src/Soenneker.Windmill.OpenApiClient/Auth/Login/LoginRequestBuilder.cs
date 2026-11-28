@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Windmill.OpenApiClient.Auth.Login.Totp;
 using Soenneker.Windmill.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.Windmill.OpenApiClient.Auth.Login
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LoginRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The totp property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Auth.Login.Totp.TotpRequestBuilder Totp
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Auth.Login.Totp.TotpRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Auth.Login.LoginRequestBuilder"/> and sets the default values.
         /// </summary>

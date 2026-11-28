@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.Models;
 using Soenneker.Windmill.OpenApiClient.Users.Totp.Disable;
 using Soenneker.Windmill.OpenApiClient.Users.Totp.Enable;
+using Soenneker.Windmill.OpenApiClient.Users.Totp.Enabled;
 using Soenneker.Windmill.OpenApiClient.Users.Totp.Recovery_codes;
 using Soenneker.Windmill.OpenApiClient.Users.Totp.Reset;
 using Soenneker.Windmill.OpenApiClient.Users.Totp.Setup;
@@ -31,6 +32,11 @@ namespace Soenneker.Windmill.OpenApiClient.Users.Totp
         public global::Soenneker.Windmill.OpenApiClient.Users.Totp.Enable.EnableRequestBuilder Enable
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Users.Totp.Enable.EnableRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The enabled property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Users.Totp.Enabled.EnabledRequestBuilder Enabled
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Users.Totp.Enabled.EnabledRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The recovery_codes property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Users.Totp.Recovery_codes.Recovery_codesRequestBuilder Recovery_codes

@@ -92,7 +92,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public List<global::Soenneker.Windmill.OpenApiClient.Models.CreateAppRequestPolicyS3InputsItem> S3Inputs { get => _explicitNullValueS3Inputs; set { _explicitNullValueS3Inputs = value; AdditionalData?.Remove("s3_inputs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("s3_inputs"); else _explicitNullProperties?.Remove("s3_inputs"); } }
         private List<global::Soenneker.Windmill.OpenApiClient.Models.CreateAppRequestPolicyS3InputsItem> _explicitNullValueS3Inputs = default!;
 #endif
-        /// <summary>Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer&apos;s Windmill session. When false/absent the app runs same-origin with the viewer&apos;s full session (the default, pre-isolation behavior).</summary>
+        /// <summary>Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer&apos;s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app&apos;s workspace; anonymous viewers and everyone else always get the isolated render.</summary>
         public bool? Sandbox { get => _explicitNullValueSandbox; set { _explicitNullValueSandbox = value; AdditionalData?.Remove("sandbox"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox"); else _explicitNullProperties?.Remove("sandbox"); } }
         private bool? _explicitNullValueSandbox = default!;
         /// <summary>The triggerables property</summary>

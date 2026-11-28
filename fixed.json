@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1.887.0",
+    "version": "1.889.1",
     "x-logo": {
       "url": "https://windmill.dev/img/windmill.svg"
     }
@@ -710,6 +710,78 @@
         "security": []
       }
     },
+    "/auth/login/totp/setup": {
+      "post": {
+        "tags": [
+          "user"
+        ],
+        "summary": "start the two-factor setup an instance requires, before a session exists",
+        "operationId": "LoginTotpSetup",
+        "requestBody": {
+          "description": "the credentials of a password account that has no second factor yet",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginTotpSetupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "the secret to register in an authenticator app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginTotpSetup200Response"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/login/totp/enable": {
+      "post": {
+        "tags": [
+          "user"
+        ],
+        "summary": "turn on the second factor started by loginTotpSetup and log in",
+        "operationId": "LoginTotpEnable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginTotpEnableRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Two-factor authentication is on and the session cookie is set. Returns the recovery codes, shown only once.\n",
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginTotpEnable200Response"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/auth/logout": {
       "post": {
         "tags": [
@@ -1219,6 +1291,27 @@
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/ResetTotpOfUser200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/totp/enabled": {
+      "get": {
+        "tags": [
+          "user"
+        ],
+        "summary": "list the users who have two-factor authentication (require super admin)",
+        "operationId": "ListTotpEnabledUsers",
+        "responses": {
+          "200": {
+            "description": "the emails of the users with two-factor authentication on",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTotpEnabledUsers200Response"
                 }
               }
             }
@@ -13538,7 +13631,7 @@
       }
     },
     "/w/{workspace}/resources/mcp_tools/{path}": {
-      "get": {
+      "post": {
         "tags": [
           "resource"
         ],
@@ -44652,6 +44745,38 @@
         }
       }
     },
+    "/mcp/gateway/oauth/server/client/{clientId}": {
+      "get": {
+        "tags": [
+          "mcp_oauth"
+        ],
+        "summary": "get an MCP client registered with Windmill\u0027s OAuth server",
+        "description": "The name and redirect URIs a client registered itself with, for the consent page to\nshow from the server rather than from the authorization URL.\n",
+        "operationId": "GetMcpOAuthServerClient",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the registered client",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMcpOAuthServerClient200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/mcp/oauth/discover": {
       "post": {
         "tags": [
@@ -54308,7 +54433,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -65881,6 +66006,69 @@
           }
         }
       },
+      "LoginTotpSetupRequest": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginTotpSetup200Response": {
+        "required": [
+          "secret",
+          "otpauth_url"
+        ],
+        "type": "object",
+        "properties": {
+          "secret": {
+            "type": "string"
+          },
+          "otpauth_url": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginTotpEnableRequest": {
+        "required": [
+          "email",
+          "password",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginTotpEnable200Response": {
+        "required": [
+          "recovery_codes"
+        ],
+        "type": "object",
+        "properties": {
+          "recovery_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "RequestPasswordResetRequest": {
         "required": [
           "email"
@@ -66042,12 +66230,17 @@
       },
       "GetTotpStatus200Response": {
         "required": [
-          "enabled"
+          "enabled",
+          "required"
         ],
         "type": "object",
         "properties": {
           "enabled": {
             "type": "boolean"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "whether the instance requires two-factor authentication for password logins"
           }
         }
       },
@@ -66137,6 +66330,25 @@
         "properties": {
           "code": {
             "type": "string"
+          }
+        }
+      },
+      "ListTotpEnabledUsers200Response": {
+        "required": [
+          "required",
+          "users"
+        ],
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "description": "whether the instance requires two-factor authentication for password logins"
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -71877,7 +72089,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opted this app into sandbox isolation. When false the viewer runs the app same-origin with its full session."
+            "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
           },
           "app_path": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsCb46Bbafda"
@@ -75135,7 +75347,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opted this app into sandbox isolation. When false the viewer runs the app same-origin with its full session."
+            "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
           },
           "app_path": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsCb46Bbafda"
@@ -75355,7 +75567,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opted this app into sandbox isolation. When false the viewer runs the app same-origin with its full session."
+            "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
           },
           "app_path": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsCb46Bbafda"
@@ -82827,6 +83039,34 @@
           }
         }
       },
+      "GetMcpOAuthServerClient200Response": {
+        "required": [
+          "client_id",
+          "client_name",
+          "redirect_uris",
+          "created_at"
+        ],
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_name": {
+            "type": "string",
+            "description": "The name the client chose when it registered, unverified."
+          },
+          "redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "DiscoverMcpOAuthRequest": {
         "required": [
           "mcp_server_url"
@@ -90293,7 +90533,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -90406,7 +90646,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -90469,7 +90709,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -90532,7 +90772,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -99309,7 +99549,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -99423,7 +99663,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -115514,7 +115754,7 @@
     },
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso557Ba77Bc4": {
       "type": "boolean",
-      "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+      "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
     },
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso7C67F229F9": {
       "type": "array",
@@ -115563,7 +115803,7 @@
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsBd40711Ea1": {
       "type": "boolean",
-      "description": "Publisher opted this app into sandbox isolation. When false the viewer runs the app same-origin with its full session."
+      "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs6F44C2A834": {
       "type": "string"
@@ -137139,7 +137379,7 @@
         },
         "sandbox": {
           "type": "boolean",
-          "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the viewer\u0027s full session (the default, pre-isolation behavior).\n"
+          "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
         },
         "frontend_sdk_scopes": {
           "type": "array",
@@ -137587,7 +137827,7 @@
         },
         "sandbox": {
           "type": "boolean",
-          "description": "Publisher opted this app into sandbox isolation. When false the viewer runs the app same-origin with its full session."
+          "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
         },
         "app_path": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsCb46Bbafda"

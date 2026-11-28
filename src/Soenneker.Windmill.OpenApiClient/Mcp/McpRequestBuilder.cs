@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Windmill.OpenApiClient.Mcp.Gateway;
 using Soenneker.Windmill.OpenApiClient.Mcp.Oauth;
 using Soenneker.Windmill.OpenApiClient.Mcp.W;
 using System.Collections.Generic;
@@ -16,6 +17,11 @@ namespace Soenneker.Windmill.OpenApiClient.Mcp
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class McpRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The gateway property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.GatewayRequestBuilder Gateway
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.GatewayRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The oauth property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Mcp.Oauth.OauthRequestBuilder Oauth
         {

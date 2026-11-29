@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Windmill.OpenApiClient.Tokens.Admin_reliance;
 using Soenneker.Windmill.OpenApiClient.Tokens.Introspect;
 using Soenneker.Windmill.OpenApiClient.Tokens.List;
 using System.Collections.Generic;
@@ -16,6 +17,11 @@ namespace Soenneker.Windmill.OpenApiClient.Tokens
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TokensRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The admin_reliance property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Tokens.Admin_reliance.Admin_relianceRequestBuilder Admin_reliance
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Tokens.Admin_reliance.Admin_relianceRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The introspect property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Tokens.Introspect.IntrospectRequestBuilder Introspect
         {

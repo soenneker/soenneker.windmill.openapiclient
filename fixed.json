@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1.889.1",
+    "version": "1.890.0",
     "x-logo": {
       "url": "https://windmill.dev/img/windmill.svg"
     }
@@ -10088,6 +10088,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/IntrospectToken200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tokens/admin_reliance": {
+      "post": {
+        "tags": [
+          "token"
+        ],
+        "summary": "what a token would lose without its owner\u0027s workspace admin rights",
+        "description": "For each workspace the caller administers among \u0060workspace_ids\u0060 (every one when\nomitted), what a token with these scopes reaches only through the caller\u0027s admin\nrole: folders they are not a member of, other users\u0027 items not shared with them,\nresources the runnables the scopes name reference, and admin-only\nactions the scopes allow. Workspaces with nothing to report are left out. Refused to\na credential that is scoped or withholds admin rights.\n",
+        "operationId": "GetTokenAdminReliance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetTokenAdminRelianceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "what each workspace would lose",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTokenAdminReliance200ResponseSchema"
                 }
               }
             }
@@ -50796,6 +50828,29 @@
           }
         }
       },
+      "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA4616933Db": {
+        "required": [
+          "runnable_kind",
+          "runnable_path",
+          "kind",
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "runnable_kind": {
+            "type": "string"
+          },
+          "runnable_path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
       "YamlPathsUsersTokensListGetResponses200ContentApplicationJsonSchemaItemsPropertiesRis5F54B7578B": {
         "enum": [
           "superadmin",
@@ -70248,6 +70303,26 @@
           }
         }
       },
+      "GetTokenAdminRelianceRequest": {
+        "type": "object",
+        "properties": {
+          "workspace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "read_only": {
+            "type": "boolean"
+          }
+        }
+      },
       "CreateTokenRequest": {
         "type": "object",
         "properties": {
@@ -84556,6 +84631,12 @@
           "$ref": "#/components/schemas/ListAvailableScopes200ResponseSchemaItem"
         }
       },
+      "GetTokenAdminReliance200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetTokenAdminReliance200ResponseSchemaItem"
+        }
+      },
       "CreateToken201PlainResponseSchema": {
         "type": "string"
       },
@@ -93310,6 +93391,60 @@
             "items": {
               "$ref": "#/components/schemas/YamlPathsTokensListScopesGetResponses200ContentApplicationJsonSchemaItemsPropertiesScB449278Fa4"
             }
+          }
+        }
+      },
+      "GetTokenAdminReliance200ResponseSchemaItem": {
+        "required": [
+          "workspace_id",
+          "username",
+          "folders",
+          "folders_total",
+          "folders_write",
+          "other_users_items",
+          "assets",
+          "admin_only"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "description": "the caller\u0027s username in the workspace"
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "folders within the scopes the caller cannot read, or write to when \u0060folders_write\u0060 (first 50)"
+          },
+          "folders_total": {
+            "type": "integer"
+          },
+          "folders_write": {
+            "type": "boolean",
+            "description": "the folders are ones the caller cannot write to (the token can change items),\nrather than ones they cannot read\n"
+          },
+          "other_users_items": {
+            "type": "integer",
+            "description": "items under other users\u0027 paths not shared with the caller"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA4616933Db"
+            },
+            "description": "resources the runnables named by the scopes reference"
+          },
+          "admin_only": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "admin-only actions the scopes allow"
           }
         }
       },
@@ -112667,6 +112802,63 @@
     "YamlPathsTokensIntrospectGetResponses200ContentApplicationJsonSchemaPropertiesRouteProF04E5F70E1": {
       "type": "string",
       "description": "why the route layer refuses the token, when it does"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieDe31Fd40A1": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie118210D256": {
+      "type": "string",
+      "description": "the caller\u0027s username in the workspace"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie5D4C82Ac60": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "folders within the scopes the caller cannot read, or write to when \u0060folders_write\u0060 (first 50)"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie4D637B0D9B": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieEa7Ccd33Cc": {
+      "type": "integer"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA9Ca506837": {
+      "type": "boolean",
+      "description": "the folders are ones the caller cannot write to (the token can change items),\nrather than ones they cannot read\n"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie4Ffd549Fd4": {
+      "type": "integer",
+      "description": "items under other users\u0027 paths not shared with the caller"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieF7E9020F9F": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA4616933Db"
+      },
+      "description": "resources the runnables named by the scopes reference"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie694201F026": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie5B38641B3A": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie4478C756D0": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie8E9F5A333C": {
+      "type": "string"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie721E7C55C8": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "admin-only actions the scopes allow"
+    },
+    "YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertie5Be537Fb0E": {
+      "type": "string"
     },
     "YamlPathsUsersTokensCreatePostRequestBodyContentApplicationJsonSchemaPropertiesLabel508C4A0215": {
       "type": "string"
@@ -137491,6 +137683,60 @@
         }
       }
     },
+    "TokenAdminReliance": {
+      "required": [
+        "workspace_id",
+        "username",
+        "folders",
+        "folders_total",
+        "folders_write",
+        "other_users_items",
+        "assets",
+        "admin_only"
+      ],
+      "type": "object",
+      "properties": {
+        "workspace_id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string",
+          "description": "the caller\u0027s username in the workspace"
+        },
+        "folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "folders within the scopes the caller cannot read, or write to when \u0060folders_write\u0060 (first 50)"
+        },
+        "folders_total": {
+          "type": "integer"
+        },
+        "folders_write": {
+          "type": "boolean",
+          "description": "the folders are ones the caller cannot write to (the token can change items),\nrather than ones they cannot read\n"
+        },
+        "other_users_items": {
+          "type": "integer",
+          "description": "items under other users\u0027 paths not shared with the caller"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA4616933Db"
+          },
+          "description": "resources the runnables named by the scopes reference"
+        },
+        "admin_only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "admin-only actions the scopes allow"
+        }
+      }
+    },
     "TokenIntrospection": {
       "required": [
         "kind",
@@ -146241,6 +146487,12 @@
         "$ref": "#/components/schemas/ListAvailableScopes200ResponseItem"
       }
     },
+    "GetTokenAdminReliance200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetTokenAdminReliance200ResponseItem"
+      }
+    },
     "CreateToken201PlainResponse": {
       "type": "string"
     },
@@ -150479,6 +150731,60 @@
           "items": {
             "$ref": "#/components/schemas/YamlPathsTokensListScopesGetResponses200ContentApplicationJsonSchemaItemsPropertiesScB449278Fa4"
           }
+        }
+      }
+    },
+    "GetTokenAdminReliance200ResponseItem": {
+      "required": [
+        "workspace_id",
+        "username",
+        "folders",
+        "folders_total",
+        "folders_write",
+        "other_users_items",
+        "assets",
+        "admin_only"
+      ],
+      "type": "object",
+      "properties": {
+        "workspace_id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string",
+          "description": "the caller\u0027s username in the workspace"
+        },
+        "folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "folders within the scopes the caller cannot read, or write to when \u0060folders_write\u0060 (first 50)"
+        },
+        "folders_total": {
+          "type": "integer"
+        },
+        "folders_write": {
+          "type": "boolean",
+          "description": "the folders are ones the caller cannot write to (the token can change items),\nrather than ones they cannot read\n"
+        },
+        "other_users_items": {
+          "type": "integer",
+          "description": "items under other users\u0027 paths not shared with the caller"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsTokensAdminReliancePostResponses200ContentApplicationJsonSchemaItemsPropertieA4616933Db"
+          },
+          "description": "resources the runnables named by the scopes reference"
+        },
+        "admin_only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "admin-only actions the scopes allow"
         }
       }
     },

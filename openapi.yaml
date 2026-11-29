@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.889.1
+  version: 1.890.0
   title: Windmill API
   contact:
     name: Windmill Team
@@ -2388,7 +2388,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &ref_798
+                items: &ref_800
                   type: object
                   properties:
                     workspace_id:
@@ -2664,7 +2664,7 @@ paths:
                             visibility:
                               type: object
                               description: Pages a role sees. Not enforced.
-                              properties: &ref_780
+                              properties: &ref_782
                                 runs:
                                   type: boolean
                                 schedules:
@@ -2685,7 +2685,7 @@ paths:
                                   type: boolean
                                 workers:
                                   type: boolean
-                              required: &ref_781
+                              required: &ref_783
                                 - runs
                                 - schedules
                                 - resources
@@ -4532,11 +4532,11 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_766
+                  properties: &ref_768
                     name:
                       type: string
                     value: {}
-                  required: &ref_767
+                  required: &ref_769
                     - name
                     - value
   /settings/github_app_stale_webhooks:
@@ -5668,7 +5668,7 @@ paths:
                   description: >-
                     a GitLab project a token can sync, as the resource form
                     needs it
-                  properties: &ref_747
+                  properties: &ref_749
                     path_with_namespace:
                       type: string
                       description: >-
@@ -5678,7 +5678,7 @@ paths:
                       type: string
                     default_branch:
                       type: string
-                  required: &ref_748
+                  required: &ref_750
                     - path_with_namespace
                     - http_url_to_repo
   /w/{workspace}/git_sync/credential/origin:
@@ -6463,12 +6463,12 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_786
+                properties: &ref_788
                   roles:
                     type: array
                     items:
                       type: object
-                      properties: &ref_784
+                      properties: &ref_786
                         name:
                           type: string
                         label:
@@ -6484,7 +6484,7 @@ paths:
                             - workspace
                         overridden:
                           type: boolean
-                      required: &ref_785
+                      required: &ref_787
                         - name
                         - label
                         - capabilities
@@ -6497,7 +6497,7 @@ paths:
                       instance does not define adds a workspace-only role (EE).
                     additionalProperties: &ref_54
                       type: object
-                      properties: &ref_783
+                      properties: &ref_785
                         label:
                           type: string
                         capabilities:
@@ -6505,7 +6505,7 @@ paths:
                           description: >-
                             A partial RoleCapabilities; an unset key falls
                             through to the layer below.
-                          properties: &ref_782
+                          properties: &ref_784
                             code:
                               type: boolean
                             flows:
@@ -6544,7 +6544,7 @@ paths:
                     type: object
                     properties: *ref_52
                     required: *ref_53
-                required: &ref_787
+                required: &ref_789
                   - roles
                   - overrides
                   - custom_roles_enabled
@@ -6610,7 +6610,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: &ref_788
+                required: &ref_790
                   - all_ahead_items_visible
                   - all_behind_items_visible
                   - skipped_comparison
@@ -6618,7 +6618,7 @@ paths:
                   - summary
                   - hidden_ahead
                   - hidden_behind
-                properties: &ref_789
+                properties: &ref_791
                   all_ahead_items_visible:
                     type: boolean
                     description: >-
@@ -6639,7 +6639,7 @@ paths:
                     description: List of differences found between workspaces
                     items:
                       type: object
-                      required: &ref_792
+                      required: &ref_794
                         - kind
                         - path
                         - ahead
@@ -6647,7 +6647,7 @@ paths:
                         - has_changes
                         - exists_in_source
                         - exists_in_fork
-                      properties: &ref_793
+                      properties: &ref_795
                         kind:
                           type: string
                           enum:
@@ -6756,7 +6756,7 @@ paths:
                   summary:
                     description: Summary statistics of the comparison
                     type: object
-                    required: &ref_794
+                    required: &ref_796
                       - total_diffs
                       - total_ahead
                       - total_behind
@@ -6771,7 +6771,7 @@ paths:
                       - triggers_changed
                       - datatable_migrations_changed
                       - conflicts
-                    properties: &ref_795
+                    properties: &ref_797
                       total_diffs:
                         type: integer
                         description: Total number of items with differences
@@ -6846,10 +6846,10 @@ paths:
                           otherwise)
                         items:
                           type: object
-                          required: &ref_790
+                          required: &ref_792
                             - kind
                             - path
-                          properties: &ref_791
+                          properties: &ref_793
                             kind:
                               type: string
                               description: Type of the hidden item
@@ -7066,12 +7066,12 @@ paths:
                         type: array
                         items:
                           type: object
-                          properties: &ref_743
+                          properties: &ref_745
                             pattern:
                               type: string
                             allow:
                               type: string
-                          required: &ref_744
+                          required: &ref_746
                             - pattern
                             - allow
                       secondary_storage:
@@ -7672,12 +7672,12 @@ paths:
                                 enum: *ref_68
                             auto_pull:
                               type: object
-                              properties: &ref_752
+                              properties: &ref_754
                                 enabled:
                                   type: boolean
                                 mode:
                                   type: string
-                                  enum: &ref_749
+                                  enum: &ref_751
                                     - auto
                                     - webhook
                                     - polling
@@ -7708,7 +7708,7 @@ paths:
                                     type: string
                                 last_pull_status:
                                   type: object
-                                  properties: &ref_750
+                                  properties: &ref_752
                                     synced_sha:
                                       type: string
                                     at:
@@ -7721,7 +7721,7 @@ paths:
                                       type: boolean
                                     error:
                                       type: string
-                                  required: &ref_751
+                                  required: &ref_753
                                     - at
                                     - success
                                 enabled_by:
@@ -7730,7 +7730,7 @@ paths:
                                     Email of the admin automatic pulls apply
                                     changes as. Set by the server when the
                                     settings are saved.
-                              required: &ref_753
+                              required: &ref_755
                                 - enabled
                             promotion_open_prs:
                               type: boolean
@@ -7751,7 +7751,7 @@ paths:
                               description: >-
                                 server-owned, what the repo's own credential
                                 reports about itself
-                              properties: &ref_745
+                              properties: &ref_747
                                 provider:
                                   type: string
                                   enum:
@@ -7777,7 +7777,7 @@ paths:
                                   format: int64
                                 error:
                                   type: string
-                              required: &ref_746
+                              required: &ref_748
                                 - provider
                                 - rotatable
                                 - checked_at
@@ -7887,7 +7887,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_742
+                properties: &ref_744
                   target:
                     type: object
                     properties: &ref_70
@@ -9356,7 +9356,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_726
+                properties: &ref_728
                   value:
                     description: the resolved resource, rendered into profiles.yml
                   target:
@@ -9366,7 +9366,7 @@ paths:
                     description: >-
                       decides whether the value is translated into a
                       profiles.yml target or already is one
-                required: &ref_727
+                required: &ref_729
                   - value
   /w/{workspace}/dbt/warehouse_exists/{name}:
     get:
@@ -9499,13 +9499,13 @@ paths:
 
                         a trailing `FILTER (WHERE filter)`.
                       type: object
-                      required: &ref_807
+                      required: &ref_809
                         - script_path
                         - table_path
                         - kind
                         - name
                         - expr
-                      properties: &ref_808
+                      properties: &ref_810
                         script_path:
                           type: string
                           description: >-
@@ -10174,10 +10174,10 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_730
+                  required: &ref_732
                     - datatable_name
                     - schemas
-                  properties: &ref_731
+                  properties: &ref_733
                     datatable_name:
                       type: string
                     schemas:
@@ -10288,7 +10288,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_732
+                  required: &ref_734
                     - datatable_name
                     - schemas
                     - instance
@@ -10298,7 +10298,7 @@ paths:
                     - can_create_schema
                     - creatable_schemas
                     - migrations_enabled
-                  properties: &ref_733
+                  properties: &ref_735
                     datatable_name:
                       type: string
                     schemas:
@@ -10383,12 +10383,12 @@ paths:
             application/json:
               schema:
                 type: object
-                required: &ref_734
+                required: &ref_736
                   - datatable_name
                   - schema_name
                   - table_name
                   - columns
-                properties: &ref_735
+                properties: &ref_737
                   datatable_name:
                     type: string
                   schema_name:
@@ -10681,12 +10681,12 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: &ref_728
+                      required: &ref_730
                         - timestamp
                         - name
                         - code_up
                         - status
-                      properties: &ref_729
+                      properties: &ref_731
                         timestamp:
                           type: integer
                           format: int64
@@ -11877,7 +11877,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_722
+                  properties: &ref_724
                     name:
                       type: string
                     description:
@@ -11901,7 +11901,7 @@ paths:
                           - value
                           - label
                           - requires_resource_path
-                  required: &ref_723
+                  required: &ref_725
                     - name
                     - scopes
   /tokens/introspect:
@@ -11946,7 +11946,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_716
+                properties: &ref_718
                   kind:
                     type: string
                     enum:
@@ -12011,7 +12011,7 @@ paths:
                     format: uuid
                   workspace:
                     type: object
-                    properties: &ref_718
+                    properties: &ref_720
                       workspace_id:
                         type: string
                       usable:
@@ -12040,12 +12040,12 @@ paths:
                             - name
                             - write
                             - owner
-                    required: &ref_719
+                    required: &ref_721
                       - workspace_id
                       - usable
                   route:
                     type: object
-                    properties: &ref_720
+                    properties: &ref_722
                       method:
                         type: string
                       path:
@@ -12055,17 +12055,125 @@ paths:
                       reason:
                         description: why the route layer refuses the token, when it does
                         type: string
-                    required: &ref_721
+                    required: &ref_723
                       - method
                       - path
                       - allowed
-                required: &ref_717
+                required: &ref_719
                   - kind
                   - email
                   - username
                   - read_only
                   - admin_withheld
                   - super_admin
+  /tokens/admin_reliance:
+    post:
+      summary: what a token would lose without its owner's workspace admin rights
+      description: >
+        For each workspace the caller administers among `workspace_ids` (every
+        one when
+
+        omitted), what a token with these scopes reaches only through the
+        caller's admin
+
+        role: folders they are not a member of, other users' items not shared
+        with them,
+
+        resources the runnables the scopes name reference, and admin-only
+
+        actions the scopes allow. Workspaces with nothing to report are left
+        out. Refused to
+
+        a credential that is scoped or withholds admin rights.
+      operationId: getTokenAdminReliance
+      tags:
+        - token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workspace_ids:
+                  type: array
+                  items:
+                    type: string
+                scopes:
+                  type: array
+                  items:
+                    type: string
+                read_only:
+                  type: boolean
+      responses:
+        '200':
+          description: what each workspace would lose
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties: &ref_716
+                    workspace_id:
+                      type: string
+                    username:
+                      description: the caller's username in the workspace
+                      type: string
+                    folders:
+                      description: >-
+                        folders within the scopes the caller cannot read, or
+                        write to when `folders_write` (first 50)
+                      type: array
+                      items:
+                        type: string
+                    folders_total:
+                      type: integer
+                    folders_write:
+                      description: >
+                        the folders are ones the caller cannot write to (the
+                        token can change items),
+
+                        rather than ones they cannot read
+                      type: boolean
+                    other_users_items:
+                      description: >-
+                        items under other users' paths not shared with the
+                        caller
+                      type: integer
+                    assets:
+                      description: resources the runnables named by the scopes reference
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          runnable_kind:
+                            type: string
+                          runnable_path:
+                            type: string
+                          kind:
+                            type: string
+                          path:
+                            type: string
+                        required:
+                          - runnable_kind
+                          - runnable_path
+                          - kind
+                          - path
+                    admin_only:
+                      description: admin-only actions the scopes allow
+                      type: array
+                      items:
+                        type: string
+                  required: &ref_717
+                    - workspace_id
+                    - username
+                    - folders
+                    - folders_total
+                    - folders_write
+                    - other_users_items
+                    - assets
+                    - admin_only
   /users/tokens/create:
     post:
       summary: create token
@@ -13713,12 +13821,12 @@ paths:
                   description: >-
                     A workspace protection rule defining restrictions and bypass
                     permissions
-                  required: &ref_813
+                  required: &ref_815
                     - name
                     - rules
                     - bypass_groups
                     - bypass_users
-                  properties: &ref_814
+                  properties: &ref_816
                     name:
                       type: string
                       description: Unique name for the protection rule
@@ -13730,7 +13838,7 @@ paths:
                       description: Configuration of protection restrictions
                       items: &ref_103
                         type: string
-                        enum: &ref_815
+                        enum: &ref_817
                           - DisableDirectDeployment
                           - DisableWorkspaceForking
                           - RestrictDeployToDeployers
@@ -13964,11 +14072,11 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_816
+                  required: &ref_818
                     - username
                     - email
                     - is_admin
-                  properties: &ref_817
+                  properties: &ref_819
                     username:
                       type: string
                     email:
@@ -14023,10 +14131,10 @@ paths:
                         type: array
                         items:
                           type: object
-                          required: &ref_818
+                          required: &ref_820
                             - username
                             - email
-                          properties: &ref_819
+                          properties: &ref_821
                             username:
                               type: string
                             email:
@@ -16840,7 +16948,7 @@ paths:
                         description: >-
                           The flow structure containing modules and optional
                           preprocessor/failure handlers
-                        properties: &ref_889
+                        properties: &ref_891
                           modules:
                             type: array
                             description: >-
@@ -17499,7 +17607,7 @@ paths:
                                                       description: >-
                                                         Complete AI provider configuration with
                                                         resource reference and model selection
-                                                      properties: &ref_872
+                                                      properties: &ref_874
                                                         kind:
                                                           type: string
                                                           description: Supported AI provider types
@@ -17537,7 +17645,7 @@ paths:
                                                             that support extended thinking.
                                                             Optional; unset leaves the provider
                                                             default.
-                                                      required: &ref_873
+                                                      required: &ref_875
                                                         - kind
                                                         - resource
                                                         - model
@@ -17650,7 +17758,7 @@ paths:
                                                   description: >-
                                                     Static memory configuration passed
                                                     directly to the AI agent
-                                                  properties: &ref_878
+                                                  properties: &ref_880
                                                     value:
                                                       description: >-
                                                         Managed memory, stored by Windmill and
@@ -17659,7 +17767,7 @@ paths:
                                                         `memory_id`. While it is off, a step can
                                                         supply its history in
                                                         `previous_messages`.
-                                                      oneOf: &ref_876
+                                                      oneOf: &ref_878
                                                         - type: object
                                                           description: No conversation memory/context
                                                           properties: &ref_432
@@ -17765,7 +17873,7 @@ paths:
                                                               items:
                                                                 type: object
                                                                 description: A single message in conversation history
-                                                                properties: &ref_874
+                                                                properties: &ref_876
                                                                   role:
                                                                     type: string
                                                                     enum:
@@ -17774,13 +17882,13 @@ paths:
                                                                       - system
                                                                   content:
                                                                     type: string
-                                                                required: &ref_875
+                                                                required: &ref_877
                                                                   - role
                                                                   - content
                                                           required: &ref_441
                                                             - kind
                                                             - messages
-                                                      discriminator: &ref_877
+                                                      discriminator: &ref_879
                                                         propertyName: kind
                                                         mapping:
                                                           'off': '#/components/schemas/MemoryOff'
@@ -17792,7 +17900,7 @@ paths:
                                                       type: string
                                                       enum:
                                                         - static
-                                                  required: &ref_879
+                                                  required: &ref_881
                                                     - type
                                                     - value
                                                 - type: object
@@ -18143,12 +18251,12 @@ paths:
                                                   The implementation of a tool. Can be a
                                                   flow module (script/flow) or an MCP tool
                                                   reference
-                                                oneOf: &ref_887
+                                                oneOf: &ref_889
                                                   - description: >-
                                                       A tool implemented as a flow module
                                                       (script, flow, etc.). The AI can call
                                                       this like any other flow module
-                                                    allOf: &ref_880
+                                                    allOf: &ref_882
                                                       - type: object
                                                         properties:
                                                           tool_type:
@@ -18182,7 +18290,7 @@ paths:
                                                       Reference to an external MCP (Model
                                                       Context Protocol) tool. The AI can call
                                                       tools from MCP servers
-                                                    properties: &ref_881
+                                                    properties: &ref_883
                                                       tool_type:
                                                         type: string
                                                         enum:
@@ -18206,7 +18314,7 @@ paths:
                                                           MCP server
                                                         items:
                                                           type: string
-                                                    required: &ref_882
+                                                    required: &ref_884
                                                       - tool_type
                                                       - resource_path
                                                   - type: object
@@ -18214,12 +18322,12 @@ paths:
                                                       A tool implemented as a websearch tool.
                                                       The AI can call this like any other
                                                       websearch tool
-                                                    properties: &ref_883
+                                                    properties: &ref_885
                                                       tool_type:
                                                         type: string
                                                         enum:
                                                           - websearch
-                                                    required: &ref_884
+                                                    required: &ref_886
                                                       - tool_type
                                                   - type: object
                                                     description: >-
@@ -18229,7 +18337,7 @@ paths:
                                                       the flow's run page or chat or the
                                                       question times out, then resumes with
                                                       the answer as the tool result.
-                                                    properties: &ref_885
+                                                    properties: &ref_887
                                                       tool_type:
                                                         type: string
                                                         enum:
@@ -18240,9 +18348,9 @@ paths:
                                                           Seconds to wait for an answer before the
                                                           question is reported to the AI as timed
                                                           out. Defaults to 1800.
-                                                    required: &ref_886
+                                                    required: &ref_888
                                                       - tool_type
-                                                discriminator: &ref_888
+                                                discriminator: &ref_890
                                                   propertyName: tool_type
                                                   mapping:
                                                     flowmodule: '#/components/schemas/FlowModuleTool'
@@ -18989,7 +19097,7 @@ paths:
                               required: &ref_234
                                 - start_id
                                 - end_id
-                        required: &ref_890
+                        required: &ref_892
                           - modules
                       schema:
                         type: object
@@ -22269,11 +22377,11 @@ paths:
                         against (as-of the producer's last run, not its latest
                         save).
                       type: object
-                      required: &ref_809
+                      required: &ref_811
                         - kind
                         - asset_path
                         - message
-                      properties: &ref_810
+                      properties: &ref_812
                         kind:
                           type: string
                           enum:
@@ -27069,7 +27177,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_724
+                  properties: &ref_726
                     workspace_id:
                       type: string
                     path:
@@ -27099,7 +27207,7 @@ paths:
                       description: >
                         Labels inherited from the parent folder, computed at
                         read time. Read-only — edit them on the folder.
-                  required: &ref_725
+                  required: &ref_727
                     - workspace_id
                     - path
                     - summary
@@ -31748,7 +31856,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_736
+              properties: &ref_738
                 entrypoint_function:
                   type: string
                   description: Name of the function to execute for dynamic select
@@ -31791,7 +31899,7 @@ paths:
                       required:
                         - source
                         - code
-              required: &ref_737
+              required: &ref_739
                 - entrypoint_function
                 - runnable_ref
       responses:
@@ -40779,7 +40887,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_824
+                  properties: &ref_826
                     service_name:
                       type: string
                       enum: &ref_320
@@ -40811,7 +40919,7 @@ paths:
                         - client_id
                         - client_secret
                         - base_url
-                  required: &ref_825
+                  required: &ref_827
                     - service_name
   /w/{workspace}/native_triggers/integrations/workspace_apps:
     get:
@@ -41010,7 +41118,7 @@ paths:
                   description: >-
                     An account connected for native triggers, stored as an OAuth
                     resource
-                  properties: &ref_827
+                  properties: &ref_829
                     path:
                       type: string
                       description: Path of the resource and variable holding the connection
@@ -41041,7 +41149,7 @@ paths:
                       description: >-
                         Scopes the service's triggers need that the account
                         lacks; absent when unknown
-                  required: &ref_828
+                  required: &ref_830
                     - path
                     - workspace
   /w/{workspace}/native_triggers/integrations/{service_name}/connections/delete:
@@ -41249,13 +41357,13 @@ paths:
               schema:
                 type: object
                 description: Response returned when a native trigger is created
-                properties: &ref_829
+                properties: &ref_831
                   external_id:
                     type: string
                     description: >-
                       The external ID of the created trigger from the external
                       service
-                required: &ref_830
+                required: &ref_832
                   - external_id
   /w/{workspace}/native_triggers/{service_name}/update/{external_id}:
     post:
@@ -41340,7 +41448,7 @@ paths:
                 description: >-
                   Full trigger response containing both Windmill data and
                   external service data
-                properties: &ref_822
+                properties: &ref_824
                   external_id:
                     type: string
                     description: The unique identifier from the external service
@@ -41396,7 +41504,7 @@ paths:
                       Why the external service configuration could not be read.
                       When set, external_data is null and the configuration
                       Windmill stored is returned instead.
-                required: &ref_823
+                required: &ref_825
                   - external_id
                   - workspace_id
                   - service_name
@@ -41552,7 +41660,7 @@ paths:
                 items:
                   type: object
                   description: A native trigger stored in Windmill
-                  properties: &ref_820
+                  properties: &ref_822
                     external_id:
                       type: string
                       description: The unique identifier from the external service
@@ -41593,7 +41701,7 @@ paths:
                       description: >-
                         Path of the connection the trigger acts through on the
                         external service
-                  required: &ref_821
+                  required: &ref_823
                     - external_id
                     - workspace_id
                     - service_name
@@ -41681,7 +41789,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_831
+                  properties: &ref_833
                     id:
                       type: string
                     name:
@@ -41692,7 +41800,7 @@ paths:
                       type: string
                     path:
                       type: string
-                  required: &ref_832
+                  required: &ref_834
                     - id
                     - name
                     - path
@@ -41725,7 +41833,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_833
+                  properties: &ref_835
                     id:
                       type: string
                     summary:
@@ -41733,7 +41841,7 @@ paths:
                     primary:
                       type: boolean
                       default: false
-                  required: &ref_834
+                  required: &ref_836
                     - id
                     - summary
   /w/{workspace}/native_triggers/google/drive/files:
@@ -41784,12 +41892,12 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_837
+                properties: &ref_839
                   files:
                     type: array
                     items:
                       type: object
-                      properties: &ref_835
+                      properties: &ref_837
                         id:
                           type: string
                         name:
@@ -41799,13 +41907,13 @@ paths:
                         is_folder:
                           type: boolean
                           default: false
-                      required: &ref_836
+                      required: &ref_838
                         - id
                         - name
                         - mime_type
                   next_page_token:
                     type: string
-                required: &ref_838
+                required: &ref_840
                   - files
   /w/{workspace}/native_triggers/google/drive/shared_drives:
     get:
@@ -41836,12 +41944,12 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_839
+                  properties: &ref_841
                     id:
                       type: string
                     name:
                       type: string
-                  required: &ref_840
+                  required: &ref_842
                     - id
                     - name
   /w/{workspace}/native_triggers/github/repos:
@@ -41873,7 +41981,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_841
+                  properties: &ref_843
                     full_name:
                       type: string
                     name:
@@ -41882,7 +41990,7 @@ paths:
                       type: string
                     private:
                       type: boolean
-                  required: &ref_842
+                  required: &ref_844
                     - full_name
                     - name
                     - owner
@@ -47334,12 +47442,12 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_768
+                  properties: &ref_770
                     name:
                       type: string
                     config:
                       type: object
-                  required: &ref_769
+                  required: &ref_771
                     - name
   /configs/list_autoscaling_events/{worker_group}:
     get:
@@ -47370,7 +47478,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_773
+                  properties: &ref_775
                     id:
                       type: integer
                       format: int64
@@ -47411,7 +47519,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_774
+                properties: &ref_776
                   recording_until:
                     type: string
                     format: date-time
@@ -47426,7 +47534,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_776
+                      properties: &ref_778
                         recorded_at:
                           type: string
                           format: date-time
@@ -47447,12 +47555,12 @@ paths:
                             type: integer
                         decision:
                           type: string
-                      required: &ref_777
+                      required: &ref_779
                         - recorded_at
                         - worker_count
                         - jobs_waiting
                         - decision
-                required: &ref_775
+                required: &ref_777
                   - decision_count
                   - decisions
   /configs/autoscaling_recording/{worker_group}:
@@ -48156,7 +48264,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_778
+                  properties: &ref_780
                     trigger_config: {}
                     trigger_kind:
                       type: string
@@ -48166,7 +48274,7 @@ paths:
                     last_server_ping:
                       type: string
                       format: date-time
-                  required: &ref_779
+                  required: &ref_781
                     - trigger_kind
   /w/{workspace}/capture/list/{runnable_kind}/{path}:
     get:
@@ -49099,21 +49207,21 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_738
+                      properties: &ref_740
                         prefix:
                           type: string
                           description: Full key prefix of the folder, ending with '/'
                         name:
                           type: string
                           description: Last path segment, without the trailing '/'
-                      required: &ref_739
+                      required: &ref_741
                         - prefix
                         - name
                   files:
                     type: array
                     items:
                       type: object
-                      properties: &ref_740
+                      properties: &ref_742
                         key:
                           type: string
                         name:
@@ -49122,7 +49230,7 @@ paths:
                           type: integer
                         last_modified:
                           type: string
-                      required: &ref_741
+                      required: &ref_743
                         - key
                         - name
                   next_page_token:
@@ -49927,46 +50035,46 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_754
+                      properties: &ref_756
                         id:
                           type: string
                         name:
                           type: string
-                      required: &ref_755
-                        - id
-                  scalar_metrics:
-                    type: array
-                    items:
-                      type: object
-                      properties: &ref_756
-                        metric_id:
-                          type: string
-                        value:
-                          type: number
                       required: &ref_757
                         - id
-                        - value
-                  timeseries_metrics:
+                  scalar_metrics:
                     type: array
                     items:
                       type: object
                       properties: &ref_758
                         metric_id:
                           type: string
+                        value:
+                          type: number
+                      required: &ref_759
+                        - id
+                        - value
+                  timeseries_metrics:
+                    type: array
+                    items:
+                      type: object
+                      properties: &ref_760
+                        metric_id:
+                          type: string
                         values:
                           type: array
                           items:
                             type: object
-                            properties: &ref_760
+                            properties: &ref_762
                               timestamp:
                                 type: string
                                 format: date-time
                               value:
                                 type: number
-                            required: &ref_761
+                            required: &ref_763
                               - timestamp
                               - value
-                      required: &ref_759
+                      required: &ref_761
                         - id
                         - values
   /w/{workspace}/job_metrics/set_progress/{id}:
@@ -50111,12 +50219,12 @@ paths:
                 type: array
                 items:
                   type: object
-                  properties: &ref_762
+                  properties: &ref_764
                     concurrency_key:
                       type: string
                     total_running:
                       type: number
-                  required: &ref_763
+                  required: &ref_765
                     - concurrency_key
                     - total_running
   /concurrency_groups/prune/{concurrency_id}:
@@ -50404,7 +50512,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_764
+                properties: &ref_766
                   jobs:
                     type: array
                     items:
@@ -50427,7 +50535,7 @@ paths:
                       Obscured jobs omitted for security because of too specific
                       filtering
                     type: boolean
-                required: &ref_765
+                required: &ref_767
                   - jobs
                   - obscured_jobs
   /srch/w/{workspace}/index/search/job:
@@ -50471,7 +50579,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_770
+                      properties: &ref_772
                         dancer:
                           type: string
                   hit_count:
@@ -50550,7 +50658,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_771
+                      properties: &ref_773
                         ts:
                           description: >-
                             timestamp of the log line itself, not of the file
@@ -50579,7 +50687,7 @@ paths:
                         line_no:
                           description: offset of the line within its file
                           type: integer
-                      required: &ref_772
+                      required: &ref_774
                         - ts
                         - host
                         - level
@@ -51616,13 +51724,13 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_801
+                  required: &ref_803
                     - asset_kind
                     - asset_path
                     - partition
                     - status
                     - materialized_at
-                  properties: &ref_802
+                  properties: &ref_804
                     asset_kind:
                       type: string
                       enum: *ref_405
@@ -51862,11 +51970,11 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_799
+                  required: &ref_801
                     - asset_kind
                     - asset_path
                     - status
-                  properties: &ref_800
+                  properties: &ref_802
                     asset_kind:
                       type: string
                       enum: *ref_405
@@ -51990,11 +52098,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: &ref_803
+                required: &ref_805
                   - producer_path
                   - partition_kind
                   - partitions
-                properties: &ref_804
+                properties: &ref_806
                   producer_path:
                     type: string
                     description: >-
@@ -52052,11 +52160,11 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_805
+                  required: &ref_807
                     - version
                     - columns
                     - captured_at
-                  properties: &ref_806
+                  properties: &ref_808
                     version:
                       type: integer
                       format: int64
@@ -52103,13 +52211,13 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: &ref_811
+                  required: &ref_813
                     - name
                     - size_bytes
                     - file_count
                     - created_at
                     - created_by
-                  properties: &ref_812
+                  properties: &ref_814
                     name:
                       type: string
                     size_bytes:
@@ -52428,7 +52536,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_843
+              properties: &ref_845
                 slug:
                   type: string
                   description: >-
@@ -52443,7 +52551,7 @@ paths:
                   type: string
                 readme:
                   type: string
-              required: &ref_844
+              required: &ref_846
                 - slug
                 - name
                 - summary
@@ -52486,7 +52594,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_845
+              properties: &ref_847
                 summary:
                   type: string
                 app:
@@ -52515,7 +52623,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_846
+              required: &ref_848
                 - summary
                 - app
                 - content
@@ -52560,10 +52668,10 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_849
+              properties: &ref_851
                 flow:
                   type: object
-                  properties: &ref_847
+                  properties: &ref_849
                     summary:
                       type: string
                     description:
@@ -52572,7 +52680,7 @@ paths:
                       type: object
                     schema:
                       type: object
-                  required: &ref_848
+                  required: &ref_850
                     - summary
                     - value
                 apps:
@@ -52591,7 +52699,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_850
+              required: &ref_852
                 - flow
                 - apps
                 - project_slug
@@ -52634,7 +52742,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_851
+              properties: &ref_853
                 app:
                   type: object
                 apps:
@@ -52657,7 +52765,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_852
+              required: &ref_854
                 - app
                 - apps
                 - summary
@@ -52701,7 +52809,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_853
+              properties: &ref_855
                 raw:
                   type: string
                 apps:
@@ -52724,7 +52832,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_854
+              required: &ref_856
                 - raw
                 - apps
                 - summary
@@ -52941,7 +53049,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_855
+              properties: &ref_857
                 recording:
                   type: object
       responses:
@@ -52983,7 +53091,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_858
+              properties: &ref_860
                 name:
                   type: string
                 schema:
@@ -52998,7 +53106,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_859
+              required: &ref_861
                 - name
                 - project_slug
       responses:
@@ -53040,17 +53148,17 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_862
+              properties: &ref_864
                 resources:
                   type: array
                   items:
                     type: object
-                    properties: &ref_860
+                    properties: &ref_862
                       path:
                         type: string
                       resource_type:
                         type: string
-                    required: &ref_861
+                    required: &ref_863
                       - path
                       - resource_type
                 project_slug:
@@ -53061,7 +53169,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_863
+              required: &ref_865
                 - resources
                 - project_slug
       responses:
@@ -53103,12 +53211,12 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_866
+              properties: &ref_868
                 triggers:
                   type: array
                   items:
                     type: object
-                    properties: &ref_864
+                    properties: &ref_866
                       path:
                         type: string
                       kind:
@@ -53129,7 +53237,7 @@ paths:
                         type: integer
                         format: int64
                         nullable: true
-                    required: &ref_865
+                    required: &ref_867
                       - path
                       - kind
                       - config
@@ -53141,7 +53249,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_867
+              required: &ref_869
                 - triggers
                 - project_slug
       responses:
@@ -53183,7 +53291,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_870
+              properties: &ref_872
                 migrations:
                   type: array
                   items:
@@ -53191,7 +53299,7 @@ paths:
                     description: >-
                       one best-effort data table migration attached to a project
                       (per data table)
-                    properties: &ref_868
+                    properties: &ref_870
                       datatable_name:
                         type: string
                       sql:
@@ -53201,7 +53309,7 @@ paths:
                         description: defaults to an empty string when omitted
                       enabled:
                         type: boolean
-                    required: &ref_869
+                    required: &ref_871
                       - datatable_name
                       - sql
                       - enabled
@@ -53213,7 +53321,7 @@ paths:
                   minLength: 3
                   maxLength: 50
                   pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
-              required: &ref_871
+              required: &ref_873
                 - migrations
                 - project_slug
       responses:
@@ -53319,7 +53427,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_856
+              properties: &ref_858
                 logo:
                   description: the logo to set, or null to clear the project's current logo
                   nullable: true
@@ -53336,7 +53444,7 @@ paths:
                   required:
                     - b64
                     - mime
-              required: &ref_857
+              required: &ref_859
                 - logo
       responses:
         '200':
@@ -57127,26 +57235,30 @@ components:
       type: object
       properties: *ref_714
       required: *ref_715
-    TokenIntrospection:
+    TokenAdminReliance:
       type: object
       properties: *ref_716
       required: *ref_717
-    TokenWorkspaceAccess:
+    TokenIntrospection:
       type: object
       properties: *ref_718
       required: *ref_719
-    TokenRouteCheck:
+    TokenWorkspaceAccess:
       type: object
       properties: *ref_720
       required: *ref_721
-    ScopeDomain:
+    TokenRouteCheck:
       type: object
       properties: *ref_722
       required: *ref_723
-    ListableRawApp:
+    ScopeDomain:
       type: object
       properties: *ref_724
       required: *ref_725
+    ListableRawApp:
+      type: object
+      properties: *ref_726
+      required: *ref_727
     AppWithLastVersion:
       type: object
       properties: *ref_205
@@ -57210,8 +57322,8 @@ components:
       additionalProperties: *ref_79
     DbtWarehouseConnection:
       type: object
-      properties: *ref_726
-      required: *ref_727
+      properties: *ref_728
+      required: *ref_729
     LargeFileStorage:
       type: object
       properties: *ref_65
@@ -57229,36 +57341,36 @@ components:
       properties: *ref_90
     DatatableMigrationWithStatus:
       type: object
-      required: *ref_728
-      properties: *ref_729
-    DataTableSchema:
-      type: object
       required: *ref_730
       properties: *ref_731
-    DataTableTables:
+    DataTableSchema:
       type: object
       required: *ref_732
       properties: *ref_733
-    DataTableTableSchema:
+    DataTableTables:
       type: object
       required: *ref_734
       properties: *ref_735
+    DataTableTableSchema:
+      type: object
+      required: *ref_736
+      properties: *ref_737
     DynamicInputData:
       type: object
-      properties: *ref_736
-      required: *ref_737
+      properties: *ref_738
+      required: *ref_739
     WindmillLargeFile:
       type: object
       properties: *ref_398
       required: *ref_399
     StorageFolder:
       type: object
-      properties: *ref_738
-      required: *ref_739
-    StorageFile:
-      type: object
       properties: *ref_740
       required: *ref_741
+    StorageFile:
+      type: object
+      properties: *ref_742
+      required: *ref_743
     WindmillFileMetadata:
       type: object
       properties: *ref_395
@@ -57286,14 +57398,14 @@ components:
       required: *ref_73
     RemoteDeployStatus:
       type: object
-      properties: *ref_742
+      properties: *ref_744
     WorkspaceDefaultScripts:
       type: object
       properties: *ref_96
     S3PermissionRule:
       type: object
-      properties: *ref_743
-      required: *ref_744
+      properties: *ref_745
+      required: *ref_746
     GitRepositorySettings:
       type: object
       properties: *ref_92
@@ -57301,60 +57413,60 @@ components:
     GitCredentialStatus:
       type: object
       description: server-owned, what the repo's own credential reports about itself
-      properties: *ref_745
-      required: *ref_746
+      properties: *ref_747
+      required: *ref_748
     GitlabProject:
       type: object
       description: a GitLab project a token can sync, as the resource form needs it
-      properties: *ref_747
-      required: *ref_748
+      properties: *ref_749
+      required: *ref_750
     AutoPullMode:
       type: string
-      enum: *ref_749
+      enum: *ref_751
     AutoPullStatus:
-      type: object
-      properties: *ref_750
-      required: *ref_751
-    AutoPullSettings:
       type: object
       properties: *ref_752
       required: *ref_753
-    MetricMetadata:
+    AutoPullSettings:
       type: object
       properties: *ref_754
       required: *ref_755
-    ScalarMetric:
+    MetricMetadata:
       type: object
       properties: *ref_756
       required: *ref_757
-    TimeseriesMetric:
+    ScalarMetric:
       type: object
       properties: *ref_758
       required: *ref_759
-    MetricDataPoint:
+    TimeseriesMetric:
       type: object
       properties: *ref_760
       required: *ref_761
+    MetricDataPoint:
+      type: object
+      properties: *ref_762
+      required: *ref_763
     RawScriptForDependencies:
       type: object
       properties: *ref_229
       required: *ref_230
     ConcurrencyGroup:
       type: object
-      properties: *ref_762
-      required: *ref_763
-    ExtendedJobs:
-      type: object
       properties: *ref_764
       required: *ref_765
+    ExtendedJobs:
+      type: object
+      properties: *ref_766
+      required: *ref_767
     ExportedUser:
       type: object
       properties: *ref_12
       required: *ref_13
     GlobalSetting:
       type: object
-      properties: *ref_766
-      required: *ref_767
+      properties: *ref_768
+      required: *ref_769
     InstanceConfig:
       type: object
       description: >-
@@ -57363,30 +57475,30 @@ components:
       properties: *ref_36
     Config:
       type: object
-      properties: *ref_768
-      required: *ref_769
+      properties: *ref_770
+      required: *ref_771
     ExportedInstanceGroup:
       type: object
       properties: *ref_375
       required: *ref_376
     JobSearchHit:
       type: object
-      properties: *ref_770
+      properties: *ref_772
     LogSearchHit:
       type: object
-      properties: *ref_771
-      required: *ref_772
+      properties: *ref_773
+      required: *ref_774
     AutoscalingEvent:
       type: object
-      properties: *ref_773
+      properties: *ref_775
     AutoscalingDiagnostics:
-      type: object
-      properties: *ref_774
-      required: *ref_775
-    AutoscalingDecision:
       type: object
       properties: *ref_776
       required: *ref_777
+    AutoscalingDecision:
+      type: object
+      properties: *ref_778
+      required: *ref_779
     CriticalAlert:
       type: object
       properties: *ref_102
@@ -57399,8 +57511,8 @@ components:
       required: *ref_386
     CaptureConfig:
       type: object
-      properties: *ref_778
-      required: *ref_779
+      properties: *ref_780
+      required: *ref_781
     OperatorSettings:
       nullable: true
       type: object
@@ -57415,8 +57527,8 @@ components:
     RoleVisibility:
       type: object
       description: Pages a role sees. Not enforced.
-      properties: *ref_780
-      required: *ref_781
+      properties: *ref_782
+      required: *ref_783
     RoleCapabilities:
       type: object
       properties: *ref_52
@@ -57426,7 +57538,7 @@ components:
       description: >-
         A partial RoleCapabilities; an unset key falls through to the layer
         below.
-      properties: *ref_782
+      properties: *ref_784
     RoleDefinition:
       type: object
       description: One entry of the `workspace_roles` instance setting.
@@ -57440,12 +57552,12 @@ components:
           description: >-
             A partial RoleCapabilities; an unset key falls through to the layer
             below.
-          properties: *ref_782
+          properties: *ref_784
       required:
         - name
     RoleOverride:
       type: object
-      properties: *ref_783
+      properties: *ref_785
     RoleOverrides:
       type: object
       description: >-
@@ -57454,28 +57566,28 @@ components:
       additionalProperties: *ref_54
     EffectiveRole:
       type: object
-      properties: *ref_784
-      required: *ref_785
-    WorkspaceRoles:
-      type: object
       properties: *ref_786
       required: *ref_787
+    WorkspaceRoles:
+      type: object
+      properties: *ref_788
+      required: *ref_789
     WorkspaceComparison:
       type: object
-      required: *ref_788
-      properties: *ref_789
+      required: *ref_790
+      properties: *ref_791
     HiddenItemsSummary:
       type: object
       required: *ref_57
       properties: *ref_58
     HiddenItem:
       type: object
-      required: *ref_790
-      properties: *ref_791
-    WorkspaceItemDiff:
-      type: object
       required: *ref_792
       properties: *ref_793
+    WorkspaceItemDiff:
+      type: object
+      required: *ref_794
+      properties: *ref_795
     DeployEventKind:
       type: string
       enum: *ref_55
@@ -57506,8 +57618,8 @@ components:
         event has been recorded for that side.
     CompareSummary:
       type: object
-      required: *ref_794
-      properties: *ref_795
+      required: *ref_796
+      properties: *ref_797
     TeamInfo:
       type: object
       required:
@@ -57528,12 +57640,12 @@ components:
           description: List of channels within the team
           items:
             type: object
-            required: &ref_796
+            required: &ref_798
               - channel_id
               - channel_name
               - tenant_id
               - service_url
-            properties: &ref_797
+            properties: &ref_799
               channel_id:
                 type: string
                 description: The unique identifier of the channel
@@ -57553,11 +57665,11 @@ components:
                   https://smba.trafficmanager.net/amer/12345678-1234-1234-1234-123456789012/
     ChannelInfo:
       type: object
-      required: *ref_796
-      properties: *ref_797
+      required: *ref_798
+      properties: *ref_799
     GithubInstallations:
       type: array
-      items: *ref_798
+      items: *ref_800
     WorkspaceGithubInstallation:
       type: object
       properties:
@@ -57608,20 +57720,20 @@ components:
       enum: *ref_405
     AssetProgress:
       type: object
-      required: *ref_799
-      properties: *ref_800
-    MaterializedPartition:
-      type: object
       required: *ref_801
       properties: *ref_802
-    PartitionsInRange:
+    MaterializedPartition:
       type: object
       required: *ref_803
       properties: *ref_804
-    AssetSchemaVersion:
+    PartitionsInRange:
       type: object
       required: *ref_805
       properties: *ref_806
+    AssetSchemaVersion:
+      type: object
+      required: *ref_807
+      properties: *ref_808
     Asset:
       type: object
       properties:
@@ -57644,8 +57756,8 @@ components:
 
         a trailing `FILTER (WHERE filter)`.
       type: object
-      required: *ref_807
-      properties: *ref_808
+      required: *ref_809
+      properties: *ref_810
     ContractWarning:
       description: |
         One save-time schema-contract warning: a consumer reference that does
@@ -57653,17 +57765,17 @@ components:
         `schema_version`/`captured_at` identify the capture the check ran
         against (as-of the producer's last run, not its latest save).
       type: object
-      required: *ref_809
-      properties: *ref_810
-    Volume:
-      type: object
       required: *ref_811
       properties: *ref_812
+    Volume:
+      type: object
+      required: *ref_813
+      properties: *ref_814
     ProtectionRuleset:
       type: object
       description: A workspace protection rule defining restrictions and bypass permissions
-      required: *ref_813
-      properties: *ref_814
+      required: *ref_815
+      properties: *ref_816
     ForkRoleMapping:
       type: object
       description: >-
@@ -57683,7 +57795,7 @@ components:
       required: *ref_214
     ProtectionRuleKind:
       type: string
-      enum: *ref_815
+      enum: *ref_817
     RuleBypasserGroups:
       type: array
       description: Groups that can bypass this ruleset
@@ -57694,12 +57806,12 @@ components:
       items: *ref_105
     DeploymentRequestEligibleDeployer:
       type: object
-      required: *ref_816
-      properties: *ref_817
-    DeploymentRequestAssignee:
-      type: object
       required: *ref_818
       properties: *ref_819
+    DeploymentRequestAssignee:
+      type: object
+      required: *ref_820
+      properties: *ref_821
     DeploymentRequestComment:
       type: object
       required: *ref_109
@@ -57718,19 +57830,19 @@ components:
     NativeTrigger:
       type: object
       description: A native trigger stored in Windmill
-      properties: *ref_820
-      required: *ref_821
+      properties: *ref_822
+      required: *ref_823
     NativeTriggerWithExternal:
       type: object
       description: >-
         Full trigger response containing both Windmill data and external service
         data
-      properties: *ref_822
-      required: *ref_823
-    WorkspaceIntegrations:
-      type: object
       properties: *ref_824
       required: *ref_825
+    WorkspaceIntegrations:
+      type: object
+      properties: *ref_826
+      required: *ref_827
     WorkspaceOAuthConfig:
       type: object
       properties: *ref_321
@@ -57745,7 +57857,7 @@ components:
         request_type:
           type: string
           description: The type of webhook request (define possible values here)
-          enum: &ref_826
+          enum: &ref_828
             - async
             - sync
       required:
@@ -57754,7 +57866,7 @@ components:
     WebhookRequestType:
       type: string
       description: The type of webhook request (define possible values here)
-      enum: *ref_826
+      enum: *ref_828
     NativeTriggerData:
       type: object
       description: Data for creating or updating a native trigger
@@ -57763,13 +57875,13 @@ components:
     NativeTriggerConnection:
       type: object
       description: An account connected for native triggers, stored as an OAuth resource
-      properties: *ref_827
-      required: *ref_828
+      properties: *ref_829
+      required: *ref_830
     CreateTriggerResponse:
       type: object
       description: Response returned when a native trigger is created
-      properties: *ref_829
-      required: *ref_830
+      properties: *ref_831
+      required: *ref_832
     SyncResult:
       type: object
       properties:
@@ -57793,28 +57905,28 @@ components:
         - total_windmill
     NextCloudEventType:
       type: object
-      properties: *ref_831
-      required: *ref_832
-    GoogleCalendarEntry:
-      type: object
       properties: *ref_833
       required: *ref_834
-    GoogleDriveFile:
+    GoogleCalendarEntry:
       type: object
       properties: *ref_835
       required: *ref_836
-    GoogleDriveFilesResponse:
+    GoogleDriveFile:
       type: object
       properties: *ref_837
       required: *ref_838
-    SharedDriveEntry:
+    GoogleDriveFilesResponse:
       type: object
       properties: *ref_839
       required: *ref_840
-    GithubRepoEntry:
+    SharedDriveEntry:
       type: object
       properties: *ref_841
       required: *ref_842
+    GithubRepoEntry:
+      type: object
+      properties: *ref_843
+      required: *ref_844
     HubProjectSlug:
       type: string
       description: >-
@@ -57825,70 +57937,70 @@ components:
       pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
     PublishDraftBody:
       type: object
-      properties: *ref_843
-      required: *ref_844
-    PublishScriptBody:
-      type: object
       properties: *ref_845
       required: *ref_846
-    PublishFlowInner:
+    PublishScriptBody:
       type: object
       properties: *ref_847
       required: *ref_848
-    PublishFlowBody:
+    PublishFlowInner:
       type: object
       properties: *ref_849
       required: *ref_850
-    PublishAppBody:
+    PublishFlowBody:
       type: object
       properties: *ref_851
       required: *ref_852
-    PublishRawAppBody:
+    PublishAppBody:
       type: object
       properties: *ref_853
       required: *ref_854
+    PublishRawAppBody:
+      type: object
+      properties: *ref_855
+      required: *ref_856
     RecordingBody:
       type: object
       properties: *ref_413
       required: *ref_414
     PipelineRecordingBody:
       type: object
-      properties: *ref_855
+      properties: *ref_857
     ProjectLogoBody:
-      type: object
-      properties: *ref_856
-      required: *ref_857
-    PublishResourceTypeBody:
       type: object
       properties: *ref_858
       required: *ref_859
-    PublishResourceBody:
+    PublishResourceTypeBody:
       type: object
       properties: *ref_860
       required: *ref_861
-    PublishResourcesBody:
+    PublishResourceBody:
       type: object
       properties: *ref_862
       required: *ref_863
-    PublishTriggerBody:
+    PublishResourcesBody:
       type: object
       properties: *ref_864
       required: *ref_865
-    PublishTriggersBody:
+    PublishTriggerBody:
       type: object
       properties: *ref_866
       required: *ref_867
+    PublishTriggersBody:
+      type: object
+      properties: *ref_868
+      required: *ref_869
     PublishMigrationBody:
       type: object
       description: >-
         one best-effort data table migration attached to a project (per data
         table)
-      properties: *ref_868
-      required: *ref_869
-    PublishMigrationsBody:
-      type: object
       properties: *ref_870
       required: *ref_871
+    PublishMigrationsBody:
+      type: object
+      properties: *ref_872
+      required: *ref_873
     schemas-StaticTransform:
       type: object
       description: >-
@@ -58002,8 +58114,8 @@ components:
       description: >-
         Complete AI provider configuration with resource reference and model
         selection
-      properties: *ref_872
-      required: *ref_873
+      properties: *ref_874
+      required: *ref_875
     StaticProviderTransform:
       type: object
       description: Static provider configuration passed directly to the AI agent
@@ -58059,8 +58171,8 @@ components:
     MemoryMessage:
       type: object
       description: A single message in conversation history
-      properties: *ref_874
-      required: *ref_875
+      properties: *ref_876
+      required: *ref_877
     MemoryManual:
       type: object
       deprecated: true
@@ -58074,13 +58186,13 @@ components:
         Managed memory, stored by Windmill and replayed with each request. The
         memory is named by a memory id, see `memory_id`. While it is off, a step
         can supply its history in `previous_messages`.
-      oneOf: *ref_876
-      discriminator: *ref_877
+      oneOf: *ref_878
+      discriminator: *ref_879
     StaticMemoryTransform:
       type: object
       description: Static memory configuration passed directly to the AI agent
-      properties: *ref_878
-      required: *ref_879
+      properties: *ref_880
+      required: *ref_881
     MemoryTransform:
       description: >-
         Memory configuration - can be static (MemoryConfig), JavaScript
@@ -58097,35 +58209,35 @@ components:
       description: >-
         A tool implemented as a flow module (script, flow, etc.). The AI can
         call this like any other flow module
-      allOf: *ref_880
+      allOf: *ref_882
     McpToolValue:
       type: object
       description: >-
         Reference to an external MCP (Model Context Protocol) tool. The AI can
         call tools from MCP servers
-      properties: *ref_881
-      required: *ref_882
+      properties: *ref_883
+      required: *ref_884
     WebsearchToolValue:
       type: object
       description: >-
         A tool implemented as a websearch tool. The AI can call this like any
         other websearch tool
-      properties: *ref_883
-      required: *ref_884
+      properties: *ref_885
+      required: *ref_886
     QuestionToolValue:
       type: object
       description: >-
         Built-in tool the AI calls as ask_question: the agent stops, releasing
         its worker, until someone answers from the flow's run page or chat or
         the question times out, then resumes with the answer as the tool result.
-      properties: *ref_885
-      required: *ref_886
+      properties: *ref_887
+      required: *ref_888
     ToolValue:
       description: >-
         The implementation of a tool. Can be a flow module (script/flow) or an
         MCP tool reference
-      oneOf: *ref_887
-      discriminator: *ref_888
+      oneOf: *ref_889
+      discriminator: *ref_890
     AgentTool:
       type: object
       description: >-
@@ -58202,8 +58314,8 @@ components:
       description: >-
         The flow structure containing modules and optional preprocessor/failure
         handlers
-      properties: *ref_889
-      required: *ref_890
+      properties: *ref_891
+      required: *ref_892
     schemas-FlowStatusModule:
       type: object
       properties: *ref_240

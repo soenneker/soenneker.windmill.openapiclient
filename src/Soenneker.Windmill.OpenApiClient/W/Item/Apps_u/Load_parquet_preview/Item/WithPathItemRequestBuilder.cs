@@ -21,7 +21,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Load_parquet_preview.It
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPathItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/load_parquet_preview/{path}?file_key={file_key}{&exp*,limit*,offset*,search_col*,search_term*,sig*,sort_col*,sort_desc*,storage*}", pathParameters)
+        public WithPathItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/load_parquet_preview/{path}?file_key={file_key}{&exp*,filters*,limit*,offset*,search_col*,search_term*,sig*,sort_col*,sort_desc*,storage*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Load_parquet_preview.It
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPathItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/load_parquet_preview/{path}?file_key={file_key}{&exp*,limit*,offset*,search_col*,search_term*,sig*,sort_col*,sort_desc*,storage*}", rawUrl)
+        public WithPathItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/load_parquet_preview/{path}?file_key={file_key}{&exp*,filters*,limit*,offset*,search_col*,search_term*,sig*,sort_col*,sort_desc*,storage*}", rawUrl)
         {
         }
         /// <summary>
@@ -106,6 +106,16 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Load_parquet_preview.It
             [QueryParameter("file_key")]
             public string FileKey { get; set; }
             #pragma warning restore CS1591
+#endif
+            /// <summary>JSON object, column name to filter. A number column takes an optional comparison operator and a number (`&gt;=10`), a boolean column `true` or `false` (a boolean or that string), and any other column a case-insensitive substring, or `=value` for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A `search_term` without a `search_col` matches any column, case-insensitively.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("filters")]
+            public string? Filters { get; set; }
+#nullable restore
+#else
+            [QueryParameter("filters")]
+            public string Filters { get; set; }
 #endif
             #pragma warning disable CS1591
             [QueryParameter("limit")]

@@ -100,7 +100,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Job_helpers.Load_csv_preview.I
             public string CsvSeparator { get; set; }
             #pragma warning restore CS1591
 #endif
-            /// <summary>JSON object, column name to filter. A number column takes an optional comparison operator and a number (`&gt;=10`), a boolean column a boolean, and any other column a case-insensitive substring, or `=value` for an exact match. A `search_term` without a `search_col` matches any column, case-insensitively.</summary>
+            /// <summary>JSON object, column name to filter. A number column takes an optional comparison operator and a number (`&gt;=10`), a boolean column `true` or `false` (a boolean or that string), and any other column a case-insensitive substring, or `=value` for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A `search_term` without a `search_col` matches any column, case-insensitively.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filters")]

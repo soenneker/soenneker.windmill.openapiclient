@@ -21,12 +21,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("action_kind") is { } nullNodeActionKind && nullNodeActionKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActionKind = null;
             if (parseNode.GetChildNode("client_ip") is null) { _explicitNullValueClientIp = default!; _explicitNullProperties?.Remove("client_ip"); }
             else if (parseNode.GetChildNode("client_ip") is { } nullNodeClientIp && nullNodeClientIp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientIp = null;
+            if (parseNode.GetChildNode("forwarded_for") is null) { _explicitNullValueForwardedFor = default!; _explicitNullProperties?.Remove("forwarded_for"); }
+            else if (parseNode.GetChildNode("forwarded_for") is { } nullNodeForwardedFor && nullNodeForwardedFor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForwardedFor = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("operation") is null) { _explicitNullValueOperation = default!; _explicitNullProperties?.Remove("operation"); }
             else if (parseNode.GetChildNode("operation") is { } nullNodeOperation && nullNodeOperation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operation = null;
             if (parseNode.GetChildNode("parameters") is null) { _explicitNullValueParameters = default!; _explicitNullProperties?.Remove("parameters"); }
             else if (parseNode.GetChildNode("parameters") is { } nullNodeParameters && nullNodeParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parameters = null;
+            if (parseNode.GetChildNode("peer_ip") is null) { _explicitNullValuePeerIp = default!; _explicitNullProperties?.Remove("peer_ip"); }
+            else if (parseNode.GetChildNode("peer_ip") is { } nullNodePeerIp && nullNodePeerIp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeerIp = null;
             if (parseNode.GetChildNode("resource") is null) { _explicitNullValueResource = default!; _explicitNullProperties?.Remove("resource"); }
             else if (parseNode.GetChildNode("resource") is { } nullNodeResource && nullNodeResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Resource = null;
             if (parseNode.GetChildNode("span") is null) { _explicitNullValueSpan = default!; _explicitNullProperties?.Remove("span"); }
@@ -46,7 +50,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4? _explicitNullValueActionKind = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy&apos;s address until it is listed. Absent on entries no request stands behind.</summary>
+        /// <summary>Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ClientIp { get => _explicitNullValueClientIp; set { _explicitNullValueClientIp = value; AdditionalData?.Remove("client_ip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_ip"); else _explicitNullProperties?.Remove("client_ip"); } }
@@ -55,6 +59,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public string ClientIp { get => _explicitNullValueClientIp; set { _explicitNullValueClientIp = value; AdditionalData?.Remove("client_ip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_ip"); else _explicitNullProperties?.Remove("client_ip"); } }
         private string _explicitNullValueClientIp = default!;
+#endif
+        /// <summary>The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ForwardedFor { get => _explicitNullValueForwardedFor; set { _explicitNullValueForwardedFor = value; AdditionalData?.Remove("forwarded_for"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forwarded_for"); else _explicitNullProperties?.Remove("forwarded_for"); } }
+        private string? _explicitNullValueForwardedFor = default!;
+#nullable restore
+#else
+        public string ForwardedFor { get => _explicitNullValueForwardedFor; set { _explicitNullValueForwardedFor = value; AdditionalData?.Remove("forwarded_for"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forwarded_for"); else _explicitNullProperties?.Remove("forwarded_for"); } }
+        private string _explicitNullValueForwardedFor = default!;
 #endif
         /// <summary>The id property</summary>
         public int? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
@@ -71,6 +85,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters Parameters { get => _explicitNullValueParameters; set { _explicitNullValueParameters = value; AdditionalData?.Remove("parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameters"); else _explicitNullProperties?.Remove("parameters"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters _explicitNullValueParameters = default!;
+#endif
+        /// <summary>Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PeerIp { get => _explicitNullValuePeerIp; set { _explicitNullValuePeerIp = value; AdditionalData?.Remove("peer_ip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("peer_ip"); else _explicitNullProperties?.Remove("peer_ip"); } }
+        private string? _explicitNullValuePeerIp = default!;
+#nullable restore
+#else
+        public string PeerIp { get => _explicitNullValuePeerIp; set { _explicitNullValuePeerIp = value; AdditionalData?.Remove("peer_ip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("peer_ip"); else _explicitNullProperties?.Remove("peer_ip"); } }
+        private string _explicitNullValuePeerIp = default!;
 #endif
         /// <summary>The resource property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -148,13 +172,15 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "action_kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueActionKind = default; _explicitNullProperties?.Remove("action_kind"); AdditionalData["action_kind"] = unknown; } else { ActionKind = parsed; AdditionalData.Remove("action_kind"); } } },
                 { "client_ip", n => { ClientIp = n.GetStringValue(); } },
+                { "forwarded_for", n => { ForwardedFor = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "operation", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOperation = default; _explicitNullProperties?.Remove("operation"); AdditionalData["operation"] = unknown; } else { Operation = parsed; AdditionalData.Remove("operation"); } } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters>(global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters.CreateFromDiscriminatorValue); } },
+                { "peer_ip", n => { PeerIp = n.GetStringValue(); } },
                 { "resource", n => { Resource = n.GetStringValue(); } },
                 { "span", n => { Span = n.GetStringValue(); } },
                 { "timestamp", n => { Timestamp = n.GetDateTimeOffsetValue(); } },
@@ -172,9 +198,11 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4>("action_kind", ActionKind);
             writer.WriteStringValue("client_ip", ClientIp);
+            writer.WriteStringValue("forwarded_for", ForwardedFor);
             writer.WriteIntValue("id", Id);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd>("operation", Operation);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters>("parameters", Parameters);
+            writer.WriteStringValue("peer_ip", PeerIp);
             writer.WriteStringValue("resource", Resource);
             writer.WriteStringValue("span", Span);
             writer.WriteDateTimeOffsetValue("timestamp", Timestamp);

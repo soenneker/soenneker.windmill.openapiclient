@@ -33,7 +33,7 @@ namespace Soenneker.Windmill.OpenApiClient.Client_ip
         {
         }
         /// <summary>
-        /// The address of the client making the request, as Windmill resolves it for per-IP checks suchas token IP allowlists: forwarding headers are believed only from the proxies inTRUSTED_PROXIES. Behind a proxy that is not listed, this is the proxy&apos;s address. Empty whenthe server cannot tell.
+        /// The address of the client making the request, as token IP allowlists see it: forwardingheaders are believed only from the proxies in TRUSTED_PROXIES, or, when it is unset, fromloopback and the private ranges, never from Cloudflare. Behind a proxy that is not trusted,this is the proxy&apos;s address. Empty when the server cannot tell.
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Soenneker.Windmill.OpenApiClient.Client_ip
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The address of the client making the request, as Windmill resolves it for per-IP checks suchas token IP allowlists: forwarding headers are believed only from the proxies inTRUSTED_PROXIES. Behind a proxy that is not listed, this is the proxy&apos;s address. Empty whenthe server cannot tell.
+        /// The address of the client making the request, as token IP allowlists see it: forwardingheaders are believed only from the proxies in TRUSTED_PROXIES, or, when it is unset, fromloopback and the private ranges, never from Cloudflare. Behind a proxy that is not trusted,this is the proxy&apos;s address. Empty when the server cannot tell.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

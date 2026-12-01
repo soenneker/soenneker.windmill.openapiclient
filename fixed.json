@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1.890.0",
+    "version": "1.894.1",
     "x-logo": {
       "url": "https://windmill.dev/img/windmill.svg"
     }
@@ -49,7 +49,7 @@
           "settings"
         ],
         "summary": "get the caller\u0027s IP address",
-        "description": "The address of the client making the request, as Windmill resolves it for per-IP checks such\nas token IP allowlists: forwarding headers are believed only from the proxies in\nTRUSTED_PROXIES. Behind a proxy that is not listed, this is the proxy\u0027s address. Empty when\nthe server cannot tell.\n",
+        "description": "The address of the client making the request, as token IP allowlists see it: forwarding\nheaders are believed only from the proxies in TRUSTED_PROXIES, or, when it is unset, from\nloopback and the private ranges, never from Cloudflare. Behind a proxy that is not trusted,\nthis is the proxy\u0027s address. Empty when the server cannot tell.\n",
         "operationId": "GetClientIp",
         "responses": {
           "200": {
@@ -3164,6 +3164,50 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetLocal200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/client_ip_trust": {
+      "get": {
+        "tags": [
+          "setting"
+        ],
+        "summary": "whether a whole private range is trusted as proxies",
+        "description": "Any signed-in user. True while a whole private range is trusted as proxies (the default\nwith nothing configured, \u0060private\u0060, or a range such as 10.0.0.0/8): a host on the\ninstance\u0027s private network can then claim an address a token\u0027s allowlist accepts.\n",
+        "operationId": "GetClientIpTrust",
+        "responses": {
+          "200": {
+            "description": "whether a whole private range is trusted as proxies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetClientIpTrust200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/client_ip_diagnostics": {
+      "get": {
+        "tags": [
+          "setting"
+        ],
+        "summary": "what the server believes about the caller\u0027s client IP and the proxies it has seen",
+        "description": "Superadmin only. How the server resolves the client address of this very request, which\nproxies it trusts for token IP allowlists (enforced) and, when it differs by Cloudflare, for\naudit entries and login rate limits (attributed), and the peers whose forwarding headers\nwere not believed, as seen by the server process answering.\n",
+        "operationId": "GetClientIpDiagnostics",
+        "responses": {
+          "200": {
+            "description": "client IP diagnostics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetClientIpDiagnostics200Response"
                 }
               }
             }
@@ -24412,6 +24456,14 @@
             }
           },
           {
+            "name": "filters",
+            "in": "query",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "sig",
             "in": "query",
             "description": "HMAC signature of a presigned S3 object (bypasses the app provenance gate)",
@@ -24531,6 +24583,22 @@
             }
           },
           {
+            "name": "csv_has_header",
+            "in": "query",
+            "description": "Whether the first CSV line names the columns. Defaults to true.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "sig",
             "in": "query",
             "description": "HMAC signature of a presigned S3 object (bypasses the app provenance gate)",
@@ -24610,6 +24678,29 @@
           {
             "name": "storage",
             "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "csv_separator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "csv_has_header",
+            "in": "query",
+            "description": "Whether the first CSV line names the columns. Defaults to true.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
             "schema": {
               "type": "string"
             }
@@ -29165,6 +29256,55 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetCompletedJobResult200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/jobs_u/completed/get_result_shape/{id}": {
+      "get": {
+        "tags": [
+          "job"
+        ],
+        "summary": "get the outline of a completed job\u0027s result",
+        "description": "The JSON length and keys of a completed job\u0027s result, or of the value at \u0060json_path\u0060\nin it, and the same for each of the first 100 elements of a list. Lets a viewer offer\nthe parts of a result too large to send inline without reading all of it.\n",
+        "operationId": "GetCompletedJobResultShape",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "json_path",
+            "in": "query",
+            "description": "dot-separated path into the result, as for getCompletedJobResult",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result outline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCompletedJobResultShape200Response"
                 }
               }
             }
@@ -42285,7 +42425,7 @@
           {
             "name": "filters",
             "in": "query",
-            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column a boolean, and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
             "schema": {
               "type": "string"
             }
@@ -42376,7 +42516,7 @@
           {
             "name": "filters",
             "in": "query",
-            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column a boolean, and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
             "schema": {
               "type": "string"
             }
@@ -42495,7 +42635,7 @@
           {
             "name": "filters",
             "in": "query",
-            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column a boolean, and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+            "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
             "schema": {
               "type": "string"
             }
@@ -47887,6 +48027,194 @@
               "name": "ExternalInstance"
             }
           ]
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert129252263F": {
+        "type": "string",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6701Ddd446": {
+        "type": "string",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertCc8E95A8Cf": {
+        "type": "string",
+        "description": "as audit entries and the login rate limit record it",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6Aa8620777": {
+        "type": "string",
+        "description": "as token IP allowlists see it",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert2548609506": {
+        "type": "string",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF31E9Bab2D": {
+        "required": [
+          "networks",
+          "hosts",
+          "cloudflare"
+        ],
+        "type": "object",
+        "properties": {
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe"
+            }
+          },
+          "cloudflare": {
+            "type": "boolean"
+          }
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe": {
+        "required": [
+          "name",
+          "addresses"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertFd3B51A22F": {
+        "required": [
+          "networks",
+          "hosts",
+          "cloudflare"
+        ],
+        "type": "object",
+        "properties": {
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe"
+            }
+          },
+          "cloudflare": {
+            "type": "boolean"
+          }
+        },
+        "description": "absent when it is the enforced view, which it differs from only by Cloudflare",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert0B7D4C7448": {
+        "required": [
+          "trusted_proxies",
+          "trust_cloudflare",
+          "client_ip_header"
+        ],
+        "type": "object",
+        "properties": {
+          "trusted_proxies": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertE792E54F68"
+          },
+          "trust_cloudflare": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD2Ecb9343A"
+          },
+          "client_ip_header": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD8330C5D1A"
+          }
+        },
+        "description": "what the trust is built from; a value whose environment variable is set cannot be changed from the settings"
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertE792E54F68": {
+        "required": [
+          "from_env"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertEd1B4F2394"
+          },
+          "from_env": {
+            "type": "boolean"
+          }
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertEd1B4F2394": {
+        "type": "string",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD2Ecb9343A": {
+        "required": [
+          "value",
+          "from_env"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          },
+          "from_env": {
+            "type": "boolean"
+          }
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD8330C5D1A": {
+        "required": [
+          "from_env"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert49Cf23E940"
+          },
+          "from_env": {
+            "type": "boolean"
+          }
+        }
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert49Cf23E940": {
+        "type": "string",
+        "nullable": true
+      },
+      "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF7D6415C6E": {
+        "required": [
+          "peer",
+          "attributed_only",
+          "last_seen",
+          "requests"
+        ],
+        "type": "object",
+        "properties": {
+          "peer": {
+            "type": "string"
+          },
+          "attributed_only": {
+            "type": "boolean",
+            "description": "a Cloudflare edge, believed by audit entries and the login rate limit, never by token IP allowlists"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requests": {
+            "type": "integer"
+          }
         }
       },
       "YamlPathsSettingsCriticalAlertsGetResponses200ContentApplicationJsonSchemaPropertiesAl867Acbce08": {
@@ -65990,11 +66318,19 @@
           },
           "client_ip": {
             "type": "string",
-            "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy\u0027s address until it is listed. Absent on entries no request stands behind."
+            "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind."
           },
           "user_agent": {
             "type": "string",
             "description": "User-Agent header of the request."
+          },
+          "peer_ip": {
+            "type": "string",
+            "description": "Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request)."
+          },
+          "forwarded_for": {
+            "type": "string",
+            "description": "The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted."
           }
         }
       },
@@ -67067,6 +67403,66 @@
           "accent_color": {},
           "api_base_url": {},
           "api_base_url_applies_to": {}
+        }
+      },
+      "GetClientIpTrust200Response": {
+        "required": [
+          "private_ranges_trusted"
+        ],
+        "type": "object",
+        "properties": {
+          "private_ranges_trusted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GetClientIpDiagnostics200Response": {
+        "required": [
+          "trusted_proxies_set",
+          "private_ranges_trusted",
+          "configuration",
+          "enforced",
+          "forwarders"
+        ],
+        "type": "object",
+        "properties": {
+          "peer": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert129252263F"
+          },
+          "forwarding_header": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6701Ddd446"
+          },
+          "client_ip": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertCc8E95A8Cf"
+          },
+          "enforced_client_ip": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6Aa8620777"
+          },
+          "trusted_proxies_set": {
+            "type": "boolean"
+          },
+          "private_ranges_trusted": {
+            "type": "boolean",
+            "description": "a whole private range is trusted, so any host on the private network can name its own client address"
+          },
+          "client_ip_header": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert2548609506"
+          },
+          "enforced": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF31E9Bab2D"
+          },
+          "attributed": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertFd3B51A22F"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert0B7D4C7448"
+          },
+          "forwarders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF7D6415C6E"
+            }
+          }
         }
       },
       "TestSmtpRequest": {
@@ -76857,6 +77253,41 @@
           },
           "worker": {
             "type": "string"
+          }
+        }
+      },
+      "GetCompletedJobResultShape200Response": {
+        "required": [
+          "type",
+          "length"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "the JSON type of the value (object, array, string, ...)"
+          },
+          "length": {
+            "type": "integer",
+            "description": "characters in the value\u0027s JSON text"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "up to 20 of the keys, for an object"
+          },
+          "item_count": {
+            "type": "integer",
+            "description": "the number of elements, for a list"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetCompletedJobResultShape200ResponseItemsItem"
+            },
+            "description": "the first 100 elements, for a list"
           }
         }
       },
@@ -91443,6 +91874,23 @@
         "type": "object",
         "description": "The arguments to pass to the script or flow"
       },
+      "GetCompletedJobResultShape200ResponseItemsItem": {
+        "required": [
+          "length"
+        ],
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "integer"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "DeleteCompletedJob200ResponseArgs": {
         "type": "object",
         "description": "The arguments to pass to the script or flow"
@@ -92502,11 +92950,19 @@
           },
           "client_ip": {
             "type": "string",
-            "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy\u0027s address until it is listed. Absent on entries no request stands behind."
+            "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind."
           },
           "user_agent": {
             "type": "string",
             "description": "User-Agent header of the request."
+          },
+          "peer_ip": {
+            "type": "string",
+            "description": "Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request)."
+          },
+          "forwarded_for": {
+            "type": "string",
+            "description": "The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted."
           }
         }
       },
@@ -109410,7 +109866,7 @@
       "TablePreviewFilters": {
         "name": "filters",
         "in": "query",
-        "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column a boolean, and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
+        "description": "JSON object, column name to filter. A number column takes an optional comparison operator and a number (\u0060\u003E=10\u0060), a boolean column \u0060true\u0060 or \u0060false\u0060 (a boolean or that string), and any other column a case-insensitive substring, or \u0060=value\u0060 for an exact match. Any other value on a boolean column, or an unknown column, is a 400. A \u0060search_term\u0060 without a \u0060search_col\u0060 matches any column, case-insensitively.\n",
         "schema": {
           "type": "string"
         }
@@ -110119,11 +110575,19 @@
     },
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie34259A5E1D": {
       "type": "string",
-      "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy\u0027s address until it is listed. Absent on entries no request stands behind."
+      "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind."
     },
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE08756428D": {
       "type": "string",
       "description": "User-Agent header of the request."
+    },
+    "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieAcaa43Ed49": {
+      "type": "string",
+      "description": "Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request)."
+    },
+    "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie5B819Ef565": {
+      "type": "string",
+      "description": "The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted."
     },
     "YamlPathsWWorkspaceAuditListGetParameters1SchemaFdf860B179": {
       "type": "integer"
@@ -111011,6 +111475,100 @@
     },
     "YamlPathsSettingsGlobalKeyGetParameters1SchemaEa92880A15": {
       "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertAee47F3186": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertE588F613D0": {
+      "type": "boolean",
+      "description": "a whole private range is trusted, so any host on the private network can name its own client address"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert321496Ec0A": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert4Abcc9Ed7A": {
+      "type": "string"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert7Fbd363B05": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe"
+      }
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertCe5Bad2B22": {
+      "type": "string"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertBcebb81E2E": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert78B09Cf121": {
+      "type": "string"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertB8938Dbc5E": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertBe58D92396": {
+      "required": [
+        "networks",
+        "hosts",
+        "cloudflare"
+      ],
+      "type": "object",
+      "properties": {
+        "networks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe"
+          }
+        },
+        "cloudflare": {
+          "type": "boolean"
+        }
+      }
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertE58953Ef0E": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertCbece8Ebc8": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertDcd526Df99": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert5D88Ada1A9": {
+      "type": "boolean"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertA04A41E72F": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF7D6415C6E"
+      }
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert8Cfc793989": {
+      "type": "string"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertDc540De029": {
+      "type": "boolean",
+      "description": "a Cloudflare edge, believed by audit entries and the login rate limit, never by token IP allowlists"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3582459Fb5": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD359730E49": {
+      "type": "integer"
     },
     "YamlPathsSettingsCriticalAlertsGetResponses200ContentApplicationJsonSchemaPropertiesAl55Cdeb4Cd7": {
       "type": "integer",
@@ -117983,6 +118541,12 @@
     "YamlPathsWWorkspaceAppsULoadFilePreviewPathGetResponses200ContentApplicationJsonBdbe3F8242": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceAppsULoadParquetPreviewPathGetParameters10SchemaB4A20Ef253": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceAppsULoadCsvPreviewPathGetParameters11SchemaA338Eb756C": {
+      "type": "boolean"
+    },
     "YamlPathsWWorkspaceJobsRestartFIdPostParameters1SchemaD9A04B2627": {
       "type": "string",
       "format": "uuid"
@@ -124047,12 +124611,6 @@
     },
     "YamlPathsWWorkspaceJobHelpersLoadParquetPreviewPathGetParameters9Schema01E8F9Ccd4": {
       "type": "string"
-    },
-    "YamlPathsWWorkspaceJobHelpersLoadParquetPreviewPathGetParameters10Schema0C609Dc66A": {
-      "type": "string"
-    },
-    "YamlPathsWWorkspaceJobHelpersLoadTableCountPathGetParameters7Schema8A6A8Fa69C": {
-      "type": "boolean"
     },
     "YamlPathsWWorkspaceJobMetricsGetIdPostResponses200ContentApplicationJsonSchemaPrEce36Bef5A": {
       "type": "string"
@@ -130718,6 +131276,80 @@
         }
       }
     },
+    "ClientIpTrustView": {
+      "required": [
+        "networks",
+        "hosts",
+        "cloudflare"
+      ],
+      "type": "object",
+      "properties": {
+        "networks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert3B87De9Cfe"
+          }
+        },
+        "cloudflare": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ClientIpDiagnostics": {
+      "required": [
+        "trusted_proxies_set",
+        "private_ranges_trusted",
+        "configuration",
+        "enforced",
+        "forwarders"
+      ],
+      "type": "object",
+      "properties": {
+        "peer": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert129252263F"
+        },
+        "forwarding_header": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6701Ddd446"
+        },
+        "client_ip": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertCc8E95A8Cf"
+        },
+        "enforced_client_ip": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert6Aa8620777"
+        },
+        "trusted_proxies_set": {
+          "type": "boolean"
+        },
+        "private_ranges_trusted": {
+          "type": "boolean",
+          "description": "a whole private range is trusted, so any host on the private network can name its own client address"
+        },
+        "client_ip_header": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert2548609506"
+        },
+        "enforced": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF31E9Bab2D"
+        },
+        "attributed": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertFd3B51A22F"
+        },
+        "configuration": {
+          "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropert0B7D4C7448"
+        },
+        "forwarders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertF7D6415C6E"
+          }
+        }
+      }
+    },
     "AuditLog": {
       "required": [
         "workspace_id",
@@ -130759,11 +131391,19 @@
         },
         "client_ip": {
           "type": "string",
-          "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy\u0027s address until it is listed. Absent on entries no request stands behind."
+          "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind."
         },
         "user_agent": {
           "type": "string",
           "description": "User-Agent header of the request."
+        },
+        "peer_ip": {
+          "type": "string",
+          "description": "Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request)."
+        },
+        "forwarded_for": {
+          "type": "string",
+          "description": "The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted."
         }
       }
     },
@@ -149853,11 +150493,19 @@
         },
         "client_ip": {
           "type": "string",
-          "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable (loopback by default, plus the private ranges on Windmill Cloud), so behind a reverse proxy this is the proxy\u0027s address until it is listed. Absent on entries no request stands behind."
+          "description": "Address of the client that made the request. Forwarding headers are believed only from the proxies listed in the TRUSTED_PROXIES environment variable, or, when it is unset, from loopback and the private ranges, where a reverse proxy usually sits. Any host that reaches the server directly from a private address can then name any address here; peer_ip and forwarded_for tell such an entry apart. Absent on entries no request stands behind."
         },
         "user_agent": {
           "type": "string",
           "description": "User-Agent header of the request."
+        },
+        "peer_ip": {
+          "type": "string",
+          "description": "Address the connection itself came from, when it is not client_ip (the proxy that forwarded the request)."
+        },
+        "forwarded_for": {
+          "type": "string",
+          "description": "The forwarding header as the request carried it (CLIENT_IP_HEADER when set, else X-Forwarded-For), whether or not its sender was trusted."
         }
       }
     },

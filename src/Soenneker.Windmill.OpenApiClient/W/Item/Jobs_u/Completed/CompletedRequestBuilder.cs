@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_maybe;
+using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_shape;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_timing;
 using System.Collections.Generic;
 using System.IO;
@@ -27,6 +28,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_maybe.Get_result_maybeRequestBuilder Get_result_maybe
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_maybe.Get_result_maybeRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The get_result_shape property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_shape.Get_result_shapeRequestBuilder Get_result_shape
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_shape.Get_result_shapeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The get_timing property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_timing.Get_timingRequestBuilder Get_timing

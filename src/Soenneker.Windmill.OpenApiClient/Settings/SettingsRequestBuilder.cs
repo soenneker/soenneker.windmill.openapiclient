@@ -5,6 +5,8 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_backfill;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_backfill_status;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_status;
+using Soenneker.Windmill.OpenApiClient.Settings.Client_ip_diagnostics;
+using Soenneker.Windmill.OpenApiClient.Settings.Client_ip_trust;
 using Soenneker.Windmill.OpenApiClient.Settings.Critical_alerts;
 using Soenneker.Windmill.OpenApiClient.Settings.Customer_portal;
 using Soenneker.Windmill.OpenApiClient.Settings.Datatable_roles;
@@ -71,6 +73,16 @@ namespace Soenneker.Windmill.OpenApiClient.Settings
         public global::Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_status.Audit_logs_s3_statusRequestBuilder Audit_logs_s3_status
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_status.Audit_logs_s3_statusRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The client_ip_diagnostics property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Settings.Client_ip_diagnostics.Client_ip_diagnosticsRequestBuilder Client_ip_diagnostics
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Settings.Client_ip_diagnostics.Client_ip_diagnosticsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The client_ip_trust property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Settings.Client_ip_trust.Client_ip_trustRequestBuilder Client_ip_trust
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Settings.Client_ip_trust.Client_ip_trustRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The critical_alerts property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Settings.Critical_alerts.Critical_alertsRequestBuilder Critical_alerts

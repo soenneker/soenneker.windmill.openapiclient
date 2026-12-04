@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_folders;
+using Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_items;
 using Soenneker.Windmill.OpenApiClient.W.Item.Access.Get;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +17,16 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Access
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AccessRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The browse_folders property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_folders.Browse_foldersRequestBuilder Browse_folders
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_folders.Browse_foldersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The browse_items property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_items.Browse_itemsRequestBuilder Browse_items
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Access.Browse_items.Browse_itemsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The getPath property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Access.Get.GetRequestBuilder GetPath
         {

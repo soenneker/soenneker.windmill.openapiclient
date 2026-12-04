@@ -33,7 +33,7 @@ namespace Soenneker.Windmill.OpenApiClient.VersionNamespace
         {
         }
         /// <summary>
-        /// get backend version
+        /// The edition and version (e.g. `EE v1.893.0`) for an authenticated caller. Withoutcredentials it answers 200 with the edition alone (`EE` or `CE`), so it stays usable as aliveness probe.
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Soenneker.Windmill.OpenApiClient.VersionNamespace
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// get backend version
+        /// The edition and version (e.g. `EE v1.893.0`) for an authenticated caller. Withoutcredentials it answers 200 with the edition alone (`EE` or `CE`), so it stays usable as aliveness probe.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

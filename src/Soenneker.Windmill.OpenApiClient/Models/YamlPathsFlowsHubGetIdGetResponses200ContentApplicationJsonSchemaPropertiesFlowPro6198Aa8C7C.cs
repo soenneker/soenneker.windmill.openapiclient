@@ -53,7 +53,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string ReasoningEffort { get => _explicitNullValueReasoningEffort; set { _explicitNullValueReasoningEffort = value; AdditionalData?.Remove("reasoning_effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning_effort"); else _explicitNullProperties?.Remove("reasoning_effort"); } }
         private string _explicitNullValueReasoningEffort = default!;
 #endif
-        /// <summary>Resource reference in format &apos;$res:{resource_path}&apos; pointing to provider credentials</summary>
+        /// <summary>Resource reference in format &apos;$res:{resource_path}&apos; pointing to provider credentials, or &apos;$ai_settings&apos; to run on the models enabled in the workspace AI settings through the AI proxy</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }

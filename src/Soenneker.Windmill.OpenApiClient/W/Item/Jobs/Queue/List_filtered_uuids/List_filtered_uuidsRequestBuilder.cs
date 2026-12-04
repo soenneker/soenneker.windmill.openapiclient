@@ -21,7 +21,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Queue.List_filtered_uuids
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public List_filtered_uuidsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/queue/list_filtered_uuids{?all_workspaces*,allow_wildcards*,args*,concurrency_key*,created_by*,has_null_parent*,is_not_schedule*,job_kinds*,order_desc*,page*,parent_job*,per_page*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,success*,suspended*,tag*}", pathParameters)
+        public List_filtered_uuidsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/queue/list_filtered_uuids{?all_workspaces*,allow_wildcards*,args*,concurrency_key*,created_by*,has_null_parent*,is_not_schedule*,job_kinds*,order_desc*,page*,parent_job*,per_page*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,success*,suspended*,tag*,trigger_kind*,trigger_path*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Queue.List_filtered_uuids
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public List_filtered_uuidsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/queue/list_filtered_uuids{?all_workspaces*,allow_wildcards*,args*,concurrency_key*,created_by*,has_null_parent*,is_not_schedule*,job_kinds*,order_desc*,page*,parent_job*,per_page*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,success*,suspended*,tag*}", rawUrl)
+        public List_filtered_uuidsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/queue/list_filtered_uuids{?all_workspaces*,allow_wildcards*,args*,concurrency_key*,created_by*,has_null_parent*,is_not_schedule*,job_kinds*,order_desc*,page*,parent_job*,per_page*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,success*,suspended*,tag*,trigger_kind*,trigger_path*}", rawUrl)
         {
         }
         /// <summary>
@@ -229,6 +229,26 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Queue.List_filtered_uuids
 #else
             [QueryParameter("tag")]
             public string Tag { get; set; }
+#endif
+            /// <summary>filter by trigger kind. Supports comma-separated list (e.g. &apos;schedule,webhook&apos;) and negation by prefixing all values with &apos;!&apos; (e.g. &apos;!schedule,!webhook&apos;)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("trigger_kind")]
+            public string? TriggerKind { get; set; }
+#nullable restore
+#else
+            [QueryParameter("trigger_kind")]
+            public string TriggerKind { get; set; }
+#endif
+            /// <summary>filter by trigger path. Supports comma-separated list (e.g. &apos;f/trigger1,f/trigger2&apos;) and negation by prefixing all values with &apos;!&apos; (e.g. &apos;!f/trigger1,!f/trigger2&apos;)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("trigger_path")]
+            public string? TriggerPath { get; set; }
+#nullable restore
+#else
+            [QueryParameter("trigger_path")]
+            public string TriggerPath { get; set; }
 #endif
         }
     }

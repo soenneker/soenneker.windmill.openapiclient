@@ -48,6 +48,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_git_sync_repositor
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_guest_jwt_key;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_instance_groups;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_large_file_storage_config;
+using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_post_fork_script;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_slack_command;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_success_handler;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_teams_command;
@@ -355,6 +356,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Workspaces
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_large_file_storage_config.Edit_large_file_storage_configRequestBuilder Edit_large_file_storage_config
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_large_file_storage_config.Edit_large_file_storage_configRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The edit_post_fork_script property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_post_fork_script.Edit_post_fork_scriptRequestBuilder Edit_post_fork_script
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_post_fork_script.Edit_post_fork_scriptRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The edit_slack_command property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Edit_slack_command.Edit_slack_commandRequestBuilder Edit_slack_command

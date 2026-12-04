@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.List
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ListRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/list{?all_workspaces*,allow_wildcards*,args*,broad_filter*,completed_after*,completed_before*,created_after*,created_after_queue*,created_before*,created_before_queue*,created_by*,excludes_entrypoint_override*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,parent_job*,per_page*,resolved*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,suspended*,tag*,trigger_kind*,worker*}", pathParameters)
+        public ListRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/list{?all_workspaces*,allow_wildcards*,args*,broad_filter*,completed_after*,completed_before*,created_after*,created_after_queue*,created_before*,created_before_queue*,created_by*,excludes_entrypoint_override*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,parent_job*,per_page*,resolved*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,suspended*,tag*,trigger_kind*,trigger_path*,worker*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.List
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ListRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/list{?all_workspaces*,allow_wildcards*,args*,broad_filter*,completed_after*,completed_before*,created_after*,created_after_queue*,created_before*,created_before_queue*,created_by*,excludes_entrypoint_override*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,parent_job*,per_page*,resolved*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,suspended*,tag*,trigger_kind*,worker*}", rawUrl)
+        public ListRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/jobs/list{?all_workspaces*,allow_wildcards*,args*,broad_filter*,completed_after*,completed_before*,created_after*,created_after_queue*,created_before*,created_before_queue*,created_by*,excludes_entrypoint_override*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,parent_job*,per_page*,resolved*,result*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,suspended*,tag*,trigger_kind*,trigger_path*,worker*}", rawUrl)
         {
         }
         /// <summary>
@@ -274,6 +274,16 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.List
 #else
             [QueryParameter("trigger_kind")]
             public string TriggerKind { get; set; }
+#endif
+            /// <summary>filter by trigger path. Supports comma-separated list (e.g. &apos;f/trigger1,f/trigger2&apos;) and negation by prefixing all values with &apos;!&apos; (e.g. &apos;!f/trigger1,!f/trigger2&apos;)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("trigger_path")]
+            public string? TriggerPath { get; set; }
+#nullable restore
+#else
+            [QueryParameter("trigger_path")]
+            public string TriggerPath { get; set; }
 #endif
             /// <summary>filter by worker this job ran on. Supports comma-separated list (e.g. &apos;worker-1,worker-2&apos;) and negation by prefixing all values with &apos;!&apos; (e.g. &apos;!worker-1,!worker-2&apos;)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -25,6 +25,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("metadata_model") is { } nullNodeMetadataModel && nullNodeMetadataModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataModel = null;
             if (parseNode.GetChildNode("providers") is null) { _explicitNullValueProviders = default!; _explicitNullProperties?.Remove("providers"); }
             else if (parseNode.GetChildNode("providers") is { } nullNodeProviders && nullNodeProviders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Providers = null;
+            if (parseNode.GetChildNode("workspace_models_in_flows_disabled") is null) { _explicitNullValueWorkspaceModelsInFlowsDisabled = default!; _explicitNullProperties?.Remove("workspace_models_in_flows_disabled"); }
+            else if (parseNode.GetChildNode("workspace_models_in_flows_disabled") is { } nullNodeWorkspaceModelsInFlowsDisabled && nullNodeWorkspaceModelsInFlowsDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkspaceModelsInFlowsDisabled = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -69,6 +71,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson14885A490D> Providers { get => _explicitNullValueProviders; set { _explicitNullValueProviders = value; AdditionalData?.Remove("providers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("providers"); else _explicitNullProperties?.Remove("providers"); } }
         private List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson14885A490D> _explicitNullValueProviders = default!;
 #endif
+        /// <summary>The workspace_models_in_flows_disabled property</summary>
+        public bool? WorkspaceModelsInFlowsDisabled { get => _explicitNullValueWorkspaceModelsInFlowsDisabled; set { _explicitNullValueWorkspaceModelsInFlowsDisabled = value; AdditionalData?.Remove("workspace_models_in_flows_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workspace_models_in_flows_disabled"); else _explicitNullProperties?.Remove("workspace_models_in_flows_disabled"); } }
+        private bool? _explicitNullValueWorkspaceModelsInFlowsDisabled = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseInstanceAiSummary"/> and sets the default values.
         /// </summary>
@@ -92,12 +97,13 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "code_completion_model", n => { CodeCompletionModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson51044E5392>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson51044E5392.CreateFromDiscriminatorValue); } },
                 { "default_model", n => { DefaultModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson0E2531D453>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson0E2531D453.CreateFromDiscriminatorValue); } },
                 { "metadata_model", n => { MetadataModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson7Fa51A03Dc>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson7Fa51A03Dc.CreateFromDiscriminatorValue); } },
                 { "providers", n => { Providers = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson14885A490D>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson14885A490D.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "workspace_models_in_flows_disabled", n => { WorkspaceModelsInFlowsDisabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -111,6 +117,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson0E2531D453>("default_model", DefaultModel);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson7Fa51A03Dc>("metadata_model", MetadataModel);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson14885A490D>("providers", Providers);
+            writer.WriteBoolValue("workspace_models_in_flows_disabled", WorkspaceModelsInFlowsDisabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

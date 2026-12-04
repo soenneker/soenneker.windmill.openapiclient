@@ -27,6 +27,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("large_file_storage") is { } nullNodeLargeFileStorage && nullNodeLargeFileStorage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LargeFileStorage = null;
             if (parseNode.GetChildNode("mute_critical_alerts") is null) { _explicitNullValueMuteCriticalAlerts = default!; _explicitNullProperties?.Remove("mute_critical_alerts"); }
             else if (parseNode.GetChildNode("mute_critical_alerts") is { } nullNodeMuteCriticalAlerts && nullNodeMuteCriticalAlerts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MuteCriticalAlerts = null;
+            if (parseNode.GetChildNode("post_fork_script") is null) { _explicitNullValuePostForkScript = default!; _explicitNullProperties?.Remove("post_fork_script"); }
+            else if (parseNode.GetChildNode("post_fork_script") is { } nullNodePostForkScript && nullNodePostForkScript.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostForkScript = null;
             if (parseNode.GetChildNode("slack_name") is null) { _explicitNullValueSlackName = default!; _explicitNullProperties?.Remove("slack_name"); }
             else if (parseNode.GetChildNode("slack_name") is { } nullNodeSlackName && nullNodeSlackName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackName = null;
             if (parseNode.GetChildNode("slack_team_id") is null) { _explicitNullValueSlackTeamId = default!; _explicitNullProperties?.Remove("slack_team_id"); }
@@ -79,6 +81,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The mute_critical_alerts property</summary>
         public bool? MuteCriticalAlerts { get => _explicitNullValueMuteCriticalAlerts; set { _explicitNullValueMuteCriticalAlerts = value; AdditionalData?.Remove("mute_critical_alerts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mute_critical_alerts"); else _explicitNullProperties?.Remove("mute_critical_alerts"); } }
         private bool? _explicitNullValueMuteCriticalAlerts = default!;
+        /// <summary>The `script/&lt;path&gt;` or `flow/&lt;path&gt;` every new fork of this workspace runs in itself, as the group `g/post_fork_script`, once its data tables are copied.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PostForkScript { get => _explicitNullValuePostForkScript; set { _explicitNullValuePostForkScript = value; AdditionalData?.Remove("post_fork_script"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_fork_script"); else _explicitNullProperties?.Remove("post_fork_script"); } }
+        private string? _explicitNullValuePostForkScript = default!;
+#nullable restore
+#else
+        public string PostForkScript { get => _explicitNullValuePostForkScript; set { _explicitNullValuePostForkScript = value; AdditionalData?.Remove("post_fork_script"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_fork_script"); else _explicitNullProperties?.Remove("post_fork_script"); } }
+        private string _explicitNullValuePostForkScript = default!;
+#endif
         /// <summary>The slack_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,13 +174,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "add_admins_and_developers_to_forks", n => { AddAdminsAndDevelopersToForks = n.GetBoolValue(); } },
                 { "datatable", n => { Datatable = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseDatatable>(global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseDatatable.CreateFromDiscriminatorValue); } },
                 { "deploy_ui", n => { DeployUi = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseDeployUi>(global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseDeployUi.CreateFromDiscriminatorValue); } },
                 { "large_file_storage", n => { LargeFileStorage = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseLargeFileStorage>(global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseLargeFileStorage.CreateFromDiscriminatorValue); } },
                 { "mute_critical_alerts", n => { MuteCriticalAlerts = n.GetBoolValue(); } },
+                { "post_fork_script", n => { PostForkScript = n.GetStringValue(); } },
                 { "slack_name", n => { SlackName = n.GetStringValue(); } },
                 { "slack_team_id", n => { SlackTeamId = n.GetStringValue(); } },
                 { "teams_team_guid", n => { TeamsTeamGuid = n.GetStringValue(); } },
@@ -189,6 +202,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseDeployUi>("deploy_ui", DeployUi);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetPublicSettings200ResponseLargeFileStorage>("large_file_storage", LargeFileStorage);
             writer.WriteBoolValue("mute_critical_alerts", MuteCriticalAlerts);
+            writer.WriteStringValue("post_fork_script", PostForkScript);
             writer.WriteStringValue("slack_name", SlackName);
             writer.WriteStringValue("slack_team_id", SlackTeamId);
             writer.WriteStringValue("teams_team_guid", TeamsTeamGuid);

@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Concurrency_groups.List_jobs
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public List_jobsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/concurrency_groups/list_jobs{?all_workspaces*,allow_wildcards*,args*,completed_after*,completed_before*,concurrency_key*,created_after_queue*,created_before_queue*,created_by*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,page*,parent_job*,per_page*,resolved*,result*,row_limit*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,tag*,trigger_kind*}", pathParameters)
+        public List_jobsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/concurrency_groups/list_jobs{?all_workspaces*,allow_wildcards*,args*,completed_after*,completed_before*,concurrency_key*,created_after_queue*,created_before_queue*,created_by*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,page*,parent_job*,per_page*,resolved*,result*,row_limit*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,tag*,trigger_kind*,trigger_path*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Concurrency_groups.List_jobs
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public List_jobsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/concurrency_groups/list_jobs{?all_workspaces*,allow_wildcards*,args*,completed_after*,completed_before*,concurrency_key*,created_after_queue*,created_before_queue*,created_by*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,page*,parent_job*,per_page*,resolved*,result*,row_limit*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,tag*,trigger_kind*}", rawUrl)
+        public List_jobsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/concurrency_groups/list_jobs{?all_workspaces*,allow_wildcards*,args*,completed_after*,completed_before*,concurrency_key*,created_after_queue*,created_before_queue*,created_by*,has_null_parent*,is_flow_step*,is_not_schedule*,is_skipped*,job_kinds*,label*,page*,parent_job*,per_page*,resolved*,result*,row_limit*,running*,schedule_path*,scheduled_for_before_now*,script_hash*,script_path_exact*,script_path_start*,started_after*,started_before*,status*,success*,tag*,trigger_kind*,trigger_path*}", rawUrl)
         {
         }
         /// <summary>
@@ -271,6 +271,16 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Concurrency_groups.List_jobs
 #else
             [QueryParameter("trigger_kind")]
             public string TriggerKind { get; set; }
+#endif
+            /// <summary>filter by trigger path. Supports comma-separated list (e.g. &apos;f/trigger1,f/trigger2&apos;) and negation by prefixing all values with &apos;!&apos; (e.g. &apos;!f/trigger1,!f/trigger2&apos;)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("trigger_path")]
+            public string? TriggerPath { get; set; }
+#nullable restore
+#else
+            [QueryParameter("trigger_path")]
+            public string TriggerPath { get; set; }
 #endif
         }
     }

@@ -57,6 +57,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("operator_settings") is { } nullNodeOperatorSettings && nullNodeOperatorSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OperatorSettings = null;
             if (parseNode.GetChildNode("plan") is null) { _explicitNullValuePlan = default!; _explicitNullProperties?.Remove("plan"); }
             else if (parseNode.GetChildNode("plan") is { } nullNodePlan && nullNodePlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Plan = null;
+            if (parseNode.GetChildNode("post_fork_script") is null) { _explicitNullValuePostForkScript = default!; _explicitNullProperties?.Remove("post_fork_script"); }
+            else if (parseNode.GetChildNode("post_fork_script") is { } nullNodePostForkScript && nullNodePostForkScript.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostForkScript = null;
             if (parseNode.GetChildNode("public_app_execution_limit_per_minute") is null) { _explicitNullValuePublicAppExecutionLimitPerMinute = default!; _explicitNullProperties?.Remove("public_app_execution_limit_per_minute"); }
             else if (parseNode.GetChildNode("public_app_execution_limit_per_minute") is { } nullNodePublicAppExecutionLimitPerMinute && nullNodePublicAppExecutionLimitPerMinute.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublicAppExecutionLimitPerMinute = null;
             if (parseNode.GetChildNode("slack_command_script") is null) { _explicitNullValueSlackCommandScript = default!; _explicitNullProperties?.Remove("slack_command_script"); }
@@ -270,6 +272,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Plan { get => _explicitNullValuePlan; set { _explicitNullValuePlan = value; AdditionalData?.Remove("plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plan"); else _explicitNullProperties?.Remove("plan"); } }
         private string _explicitNullValuePlan = default!;
 #endif
+        /// <summary>The `script/&lt;path&gt;` or `flow/&lt;path&gt;` every new fork of this workspace runs in itself, as the group `g/post_fork_script`, once its data tables are copied.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PostForkScript { get => _explicitNullValuePostForkScript; set { _explicitNullValuePostForkScript = value; AdditionalData?.Remove("post_fork_script"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_fork_script"); else _explicitNullProperties?.Remove("post_fork_script"); } }
+        private string? _explicitNullValuePostForkScript = default!;
+#nullable restore
+#else
+        public string PostForkScript { get => _explicitNullValuePostForkScript; set { _explicitNullValuePostForkScript = value; AdditionalData?.Remove("post_fork_script"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_fork_script"); else _explicitNullProperties?.Remove("post_fork_script"); } }
+        private string _explicitNullValuePostForkScript = default!;
+#endif
         /// <summary>Rate limit for public app executions per minute per server. NULL or 0 means disabled.</summary>
         public int? PublicAppExecutionLimitPerMinute { get => _explicitNullValuePublicAppExecutionLimitPerMinute; set { _explicitNullValuePublicAppExecutionLimitPerMinute = value; AdditionalData?.Remove("public_app_execution_limit_per_minute"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_app_execution_limit_per_minute"); else _explicitNullProperties?.Remove("public_app_execution_limit_per_minute"); } }
         private int? _explicitNullValuePublicAppExecutionLimitPerMinute = default!;
@@ -436,7 +448,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(35)
+            return new Dictionary<string, Action<IParseNode>>(36)
             {
                 { "add_admins_and_developers_to_forks", n => { AddAdminsAndDevelopersToForks = n.GetBoolValue(); } },
                 { "ai_config", n => { AiConfig = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseAiConfig>(global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseAiConfig.CreateFromDiscriminatorValue); } },
@@ -458,6 +470,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "mute_critical_alerts", n => { MuteCriticalAlerts = n.GetBoolValue(); } },
                 { "operator_settings", n => { OperatorSettings = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseOperatorSettings>(global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseOperatorSettings.CreateFromDiscriminatorValue); } },
                 { "plan", n => { Plan = n.GetStringValue(); } },
+                { "post_fork_script", n => { PostForkScript = n.GetStringValue(); } },
                 { "public_app_execution_limit_per_minute", n => { PublicAppExecutionLimitPerMinute = n.GetIntValue(); } },
                 { "slack_command_script", n => { SlackCommandScript = n.GetStringValue(); } },
                 { "slack_name", n => { SlackName = n.GetStringValue(); } },
@@ -502,6 +515,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteBoolValue("mute_critical_alerts", MuteCriticalAlerts);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseOperatorSettings>("operator_settings", OperatorSettings);
             writer.WriteStringValue("plan", Plan);
+            writer.WriteStringValue("post_fork_script", PostForkScript);
             writer.WriteIntValue("public_app_execution_limit_per_minute", PublicAppExecutionLimitPerMinute);
             writer.WriteStringValue("slack_command_script", SlackCommandScript);
             writer.WriteStringValue("slack_name", SlackName);

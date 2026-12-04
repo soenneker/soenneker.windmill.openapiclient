@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Client;
+using Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Workspace_access;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server
         public global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Client.ClientRequestBuilder Client
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Client.ClientRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workspace_access property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Workspace_access.Workspace_accessRequestBuilder Workspace_access
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.Workspace_access.Workspace_accessRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Mcp.Gateway.Oauth.Server.ServerRequestBuilder"/> and sets the default values.

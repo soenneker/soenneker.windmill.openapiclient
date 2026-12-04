@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1.895.0",
+    "version": "EE",
     "x-logo": {
       "url": "https://windmill.dev/img/windmill.svg"
     }
@@ -28,6 +28,7 @@
           "settings"
         ],
         "summary": "get backend version",
+        "description": "The edition and version (e.g. \u0060EE v1.893.0\u0060) for an authenticated caller. Without\ncredentials it answers 200 with the edition alone (\u0060EE\u0060 or \u0060CE\u0060), so it stays usable as a\nliveness probe.\n",
         "operationId": "BackendVersion",
         "responses": {
           "200": {
@@ -449,6 +450,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "span",
+            "in": "query",
+            "description": "only the entries made with this token, by its prefix",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -9533,6 +9542,49 @@
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/EditAddAdminsAndDevelopersToForks200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/workspaces/edit_post_fork_script": {
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "set the script or flow every new fork of this workspace runs",
+        "description": "Every fork created from this workspace then runs it in itself, with no arguments, once its data tables are copied, as the group \u0060g/post_fork_script\u0060 (created with no access; grant it what the script needs), or as the user a script is set to run as. It is not checked to exist when saved: a fork that lacks it reports a warning instead of running it. The fork is kept whatever the script does. The setting is copied into each fork, so forks of a fork run it too. Workspace-admin gated.",
+        "operationId": "EditPostForkScript",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The script or flow, or none to run nothing",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditPostForkScriptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "status",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditPostForkScript200PlainResponseSchema"
                 }
               }
             }
@@ -23049,7 +23101,7 @@
           }
         },
         "x-mcp-tool": true,
-        "x-mcp-instructions": "Returns the app\u0027s whole \u0060value\u0060, which is what updateApp needs: it takes the whole thing, not a patch. A big enough app is truncated by the tool-result limit; sending that back fails the build rather than deploying something partial, so edit those in the app editor or with the CLI. \u0060raw_app\u0060 says whether this is a full-code app (its value holds \u0060files\u0060/\u0060runnables\u0060) or a low-code one (a \u0060grid\u0060), and only a full-code app can be deployed through MCP.",
+        "x-mcp-instructions": "Returns the app\u0027s whole \u0060value\u0060 and its \u0060policy\u0060, which is what updateApp needs: it takes the whole thing, not a patch. A big enough app is truncated by the tool-result limit; sending that back fails the build rather than deploying something partial, so edit those in the app editor or with the CLI. \u0060raw_app\u0060 says whether this is a full-code app (its value holds \u0060files\u0060/\u0060runnables\u0060) or a low-code one (a \u0060grid\u0060), and only a full-code app can be deployed through MCP.",
         "x-mcp-tool-include-query-params": []
       }
     },
@@ -23862,7 +23914,7 @@
         },
         "x-mcp-tool": true,
         "x-mcp-tool-name": "updateApp",
-        "x-mcp-instructions": "Use this to change a raw (full-code) app \u2014 an app whose \u0060raw_app\u0060 field is true. Send the whole \u0060value\u0060 (\u0060files\u0060, \u0060runnables\u0060, \u0060data\u0060), not a patch: read the current one with getAppByPath first and edit it. The sources are compiled on a worker by the same build the editor and the CLI run, so a compile error comes back as the error of this call. Compiling runs the app\u0027s own dependencies on a worker, so this tool can execute code there. Low-code apps are legacy and have no MCP tool at all \u2014 they are edited in their editor.",
+        "x-mcp-instructions": "Use this to change a raw (full-code) app \u2014 an app whose \u0060raw_app\u0060 field is true. Send the whole \u0060value\u0060 (\u0060files\u0060, \u0060runnables\u0060, \u0060data\u0060), not a patch: read the current one with getAppByPath first and edit it. Send the \u0060policy\u0060 getAppByPath returned with it: an app that runs as someone else refuses a value sent without its policy unless you are an admin or in wm_deployers, and a deploy with its policy makes the app run as you. The sources are compiled on a worker by the same build the editor and the CLI run, so a compile error comes back as the error of this call. Compiling runs the app\u0027s own dependencies on a worker, so this tool can execute code there. Low-code apps are legacy and have no MCP tool at all \u2014 they are edited in their editor.",
         "x-mcp-tool-include-fields": [
           "path",
           "value",
@@ -26774,6 +26826,23 @@
             }
           },
           {
+            "name": "trigger_path",
+            "in": "query",
+            "description": "filter by trigger path. Supports comma-separated list (e.g. \u0027f/trigger1,f/trigger2\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!f/trigger1,!f/trigger2\u0027)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trigger_kind",
+            "in": "query",
+            "description": "filter by trigger kind. Supports comma-separated list (e.g. \u0027schedule,webhook\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!schedule,!webhook\u0027)",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "JobTriggerKindParam"
+          },
+          {
             "name": "script_hash",
             "in": "query",
             "description": "mask to filter exact matching path",
@@ -27068,6 +27137,23 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "trigger_path",
+            "in": "query",
+            "description": "filter by trigger path. Supports comma-separated list (e.g. \u0027f/trigger1,f/trigger2\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!f/trigger1,!f/trigger2\u0027)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trigger_kind",
+            "in": "query",
+            "description": "filter by trigger kind. Supports comma-separated list (e.g. \u0027schedule,webhook\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!schedule,!webhook\u0027)",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "JobTriggerKindParam"
           },
           {
             "name": "script_hash",
@@ -28141,6 +28227,14 @@
             "name": "schedule_path",
             "in": "query",
             "description": "mask to filter by schedule path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trigger_path",
+            "in": "query",
+            "description": "filter by trigger path. Supports comma-separated list (e.g. \u0027f/trigger1,f/trigger2\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!f/trigger1,!f/trigger2\u0027)",
             "schema": {
               "type": "string"
             }
@@ -40552,6 +40646,115 @@
         }
       }
     },
+    "/w/{workspace}/access/browse_folders": {
+      "get": {
+        "tags": [
+          "granular_acl"
+        ],
+        "summary": "list the folders the caller can read, with the principal\u0027s direct grant on each",
+        "operationId": "BrowseAccessFolders",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "principal",
+            "in": "query",
+            "description": "\u0060u/\u003Cusername\u003E\u0060 or \u0060g/\u003Cgroup\u003E\u0060",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "folders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowseAccessFolders200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/access/browse_items": {
+      "get": {
+        "tags": [
+          "granular_acl"
+        ],
+        "summary": "list items the caller can read, with the principal\u0027s direct grant on each",
+        "operationId": "BrowseAccessItems",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "principal",
+            "in": "query",
+            "description": "\u0060u/\u003Cusername\u003E\u0060 or \u0060g/\u003Cgroup\u003E\u0060",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "description": "only paths starting with this, e.g. \u0060f/billing/\u0060",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "a page of 100 items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowseAccessItems200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/w/{workspace}/acls/get/{kind}/{path}": {
       "get": {
         "tags": [
@@ -43486,6 +43689,14 @@
             }
           },
           {
+            "name": "trigger_path",
+            "in": "query",
+            "description": "filter by trigger path. Supports comma-separated list (e.g. \u0027f/trigger1,f/trigger2\u0027) and negation by prefixing all values with \u0027!\u0027 (e.g. \u0027!f/trigger1,!f/trigger2\u0027)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "script_hash",
             "in": "query",
             "description": "mask to filter exact matching path",
@@ -44917,6 +45128,86 @@
         }
       }
     },
+    "/mcp/gateway/oauth/server/workspace_access": {
+      "get": {
+        "tags": [
+          "mcp_oauth"
+        ],
+        "summary": "list what an MCP connection gets in each workspace",
+        "description": "For each workspace the caller is a member of, what a connection asking for everything gets\nthere once their role and the workspace\u0027s rules have narrowed it.\n",
+        "operationId": "ListMcpWorkspaceAccess",
+        "parameters": [
+          {
+            "name": "super_admin",
+            "in": "query",
+            "description": "As a connection carrying the caller\u0027s superadmin rights, in every workspace of the instance.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "admin",
+            "in": "query",
+            "description": "As a connection carrying the caller\u0027s workspace admin rights, which decide whether the deploy rules hold an admin member. The role\u0027s MCP setting applies either way.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "with_counts",
+            "in": "query",
+            "description": "Count the scripts and flows offered as tools.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the workspaces and their access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMcpWorkspaceAccess200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp/runnable_tools": {
+      "get": {
+        "tags": [
+          "mcp_oauth"
+        ],
+        "summary": "list the scripts and flows a role offers as MCP tools in a workspace",
+        "description": "What a sign-in bound to the workspace lists where the caller\u0027s role offers scripts and\nflows as tools, with their arguments; empty under any other role. Listed with the rights\nthe caller\u0027s credential carries in the workspace.\n",
+        "operationId": "ListMcpRunnableTools",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the tools",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/mcp/gateway/oauth/server/client/{clientId}": {
       "get": {
         "tags": [
@@ -46322,472 +46613,6 @@
           }
         },
         "description": "Server readiness status"
-      },
-      "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd": {
-        "enum": [
-          "jobs.run",
-          "jobs.run.script",
-          "jobs.run.preview",
-          "jobs.run.flow",
-          "jobs.run.flow_preview",
-          "jobs.run.script_hub",
-          "jobs.run.dependencies",
-          "jobs.run.identity",
-          "jobs.run.noop",
-          "jobs.flow_dependencies",
-          "jobs",
-          "jobs.cancel",
-          "jobs.force_cancel",
-          "jobs.run_now",
-          "jobs.disapproval",
-          "jobs.delete",
-          "account.delete",
-          "ai.request",
-          "resources.create",
-          "resources.update",
-          "resources.delete",
-          "resource_types.create",
-          "resource_types.update",
-          "resource_types.delete",
-          "resource_types.sync",
-          "schedule.create",
-          "schedule.setenabled",
-          "schedule.edit",
-          "schedule.delete",
-          "scripts.create",
-          "scripts.update",
-          "scripts.archive",
-          "scripts.delete",
-          "users.create",
-          "users.delete",
-          "users.update",
-          "users.login",
-          "users.login_failure",
-          "users.logout",
-          "users.accept_invite",
-          "users.decline_invite",
-          "users.token.create",
-          "users.token.delete",
-          "users.add_to_workspace",
-          "users.add_global",
-          "users.setpassword",
-          "users.impersonate",
-          "users.leave_workspace",
-          "oauth.login",
-          "oauth.login_failure",
-          "oauth.signup",
-          "variables.create",
-          "variables.delete",
-          "variables.update",
-          "flows.create",
-          "flows.update",
-          "flows.delete",
-          "flows.archive",
-          "apps.create",
-          "apps.update",
-          "apps.delete",
-          "folder.create",
-          "folder.update",
-          "folder.delete",
-          "folder.add_owner",
-          "folder.remove_owner",
-          "group.create",
-          "group.delete",
-          "group.edit",
-          "group.adduser",
-          "group.removeuser",
-          "igroup.create",
-          "igroup.delete",
-          "igroup.adduser",
-          "igroup.removeuser",
-          "instance_groups.jit_adduser",
-          "instance_groups.jit_removeuser",
-          "variables.decrypt_secret",
-          "workspaces.read_encryption_key",
-          "workspaces.edit_command_script",
-          "workspaces.edit_deploy_to",
-          "workspaces.edit_auto_invite_domain",
-          "workspaces.edit_webhook",
-          "workspaces.edit_copilot_config",
-          "workspaces.edit_error_handler",
-          "workspaces.edit_variable_expiration_handler",
-          "workspaces.create",
-          "workspaces.update",
-          "workspaces.archive",
-          "workspaces.unarchive",
-          "workspaces.delete"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "jobs.run",
-              "name": "JobsRun"
-            },
-            {
-              "value": "jobs.run.script",
-              "name": "JobsRunScript"
-            },
-            {
-              "value": "jobs.run.preview",
-              "name": "JobsRunPreview"
-            },
-            {
-              "value": "jobs.run.flow",
-              "name": "JobsRunFlow"
-            },
-            {
-              "value": "jobs.run.flow_preview",
-              "name": "JobsRunFlowPreview"
-            },
-            {
-              "value": "jobs.run.script_hub",
-              "name": "JobsRunScriptHub"
-            },
-            {
-              "value": "jobs.run.dependencies",
-              "name": "JobsRunDependencies"
-            },
-            {
-              "value": "jobs.run.identity",
-              "name": "JobsRunIdentity"
-            },
-            {
-              "value": "jobs.run.noop",
-              "name": "JobsRunNoop"
-            },
-            {
-              "value": "jobs.flow_dependencies",
-              "name": "JobsFlowDependencies"
-            },
-            {
-              "value": "jobs",
-              "name": "Jobs"
-            },
-            {
-              "value": "jobs.cancel",
-              "name": "JobsCancel"
-            },
-            {
-              "value": "jobs.force_cancel",
-              "name": "JobsForceCancel"
-            },
-            {
-              "value": "jobs.run_now",
-              "name": "JobsRunNow"
-            },
-            {
-              "value": "jobs.disapproval",
-              "name": "JobsDisapproval"
-            },
-            {
-              "value": "jobs.delete",
-              "name": "JobsDelete"
-            },
-            {
-              "value": "account.delete",
-              "name": "AccountDelete"
-            },
-            {
-              "value": "ai.request",
-              "name": "AiRequest"
-            },
-            {
-              "value": "resources.create",
-              "name": "ResourcesCreate"
-            },
-            {
-              "value": "resources.update",
-              "name": "ResourcesUpdate"
-            },
-            {
-              "value": "resources.delete",
-              "name": "ResourcesDelete"
-            },
-            {
-              "value": "resource_types.create",
-              "name": "ResourceTypesCreate"
-            },
-            {
-              "value": "resource_types.update",
-              "name": "ResourceTypesUpdate"
-            },
-            {
-              "value": "resource_types.delete",
-              "name": "ResourceTypesDelete"
-            },
-            {
-              "value": "resource_types.sync",
-              "name": "ResourceTypesSync"
-            },
-            {
-              "value": "schedule.create",
-              "name": "ScheduleCreate"
-            },
-            {
-              "value": "schedule.setenabled",
-              "name": "ScheduleSetenabled"
-            },
-            {
-              "value": "schedule.edit",
-              "name": "ScheduleEdit"
-            },
-            {
-              "value": "schedule.delete",
-              "name": "ScheduleDelete"
-            },
-            {
-              "value": "scripts.create",
-              "name": "ScriptsCreate"
-            },
-            {
-              "value": "scripts.update",
-              "name": "ScriptsUpdate"
-            },
-            {
-              "value": "scripts.archive",
-              "name": "ScriptsArchive"
-            },
-            {
-              "value": "scripts.delete",
-              "name": "ScriptsDelete"
-            },
-            {
-              "value": "users.create",
-              "name": "UsersCreate"
-            },
-            {
-              "value": "users.delete",
-              "name": "UsersDelete"
-            },
-            {
-              "value": "users.update",
-              "name": "UsersUpdate"
-            },
-            {
-              "value": "users.login",
-              "name": "UsersLogin"
-            },
-            {
-              "value": "users.login_failure",
-              "name": "UsersLoginFailure"
-            },
-            {
-              "value": "users.logout",
-              "name": "UsersLogout"
-            },
-            {
-              "value": "users.accept_invite",
-              "name": "UsersAcceptInvite"
-            },
-            {
-              "value": "users.decline_invite",
-              "name": "UsersDeclineInvite"
-            },
-            {
-              "value": "users.token.create",
-              "name": "UsersTokenCreate"
-            },
-            {
-              "value": "users.token.delete",
-              "name": "UsersTokenDelete"
-            },
-            {
-              "value": "users.add_to_workspace",
-              "name": "UsersAddToWorkspace"
-            },
-            {
-              "value": "users.add_global",
-              "name": "UsersAddGlobal"
-            },
-            {
-              "value": "users.setpassword",
-              "name": "UsersSetpassword"
-            },
-            {
-              "value": "users.impersonate",
-              "name": "UsersImpersonate"
-            },
-            {
-              "value": "users.leave_workspace",
-              "name": "UsersLeaveWorkspace"
-            },
-            {
-              "value": "oauth.login",
-              "name": "OAuthLogin"
-            },
-            {
-              "value": "oauth.login_failure",
-              "name": "OAuthLoginFailure"
-            },
-            {
-              "value": "oauth.signup",
-              "name": "OAuthSignup"
-            },
-            {
-              "value": "variables.create",
-              "name": "VariablesCreate"
-            },
-            {
-              "value": "variables.delete",
-              "name": "VariablesDelete"
-            },
-            {
-              "value": "variables.update",
-              "name": "VariablesUpdate"
-            },
-            {
-              "value": "flows.create",
-              "name": "FlowsCreate"
-            },
-            {
-              "value": "flows.update",
-              "name": "FlowsUpdate"
-            },
-            {
-              "value": "flows.delete",
-              "name": "FlowsDelete"
-            },
-            {
-              "value": "flows.archive",
-              "name": "FlowsArchive"
-            },
-            {
-              "value": "apps.create",
-              "name": "AppsCreate"
-            },
-            {
-              "value": "apps.update",
-              "name": "AppsUpdate"
-            },
-            {
-              "value": "apps.delete",
-              "name": "AppsDelete"
-            },
-            {
-              "value": "folder.create",
-              "name": "FolderCreate"
-            },
-            {
-              "value": "folder.update",
-              "name": "FolderUpdate"
-            },
-            {
-              "value": "folder.delete",
-              "name": "FolderDelete"
-            },
-            {
-              "value": "folder.add_owner",
-              "name": "FolderAddOwner"
-            },
-            {
-              "value": "folder.remove_owner",
-              "name": "FolderRemoveOwner"
-            },
-            {
-              "value": "group.create",
-              "name": "GroupCreate"
-            },
-            {
-              "value": "group.delete",
-              "name": "GroupDelete"
-            },
-            {
-              "value": "group.edit",
-              "name": "GroupEdit"
-            },
-            {
-              "value": "group.adduser",
-              "name": "GroupAdduser"
-            },
-            {
-              "value": "group.removeuser",
-              "name": "GroupRemoveuser"
-            },
-            {
-              "value": "igroup.create",
-              "name": "IgroupCreate"
-            },
-            {
-              "value": "igroup.delete",
-              "name": "IgroupDelete"
-            },
-            {
-              "value": "igroup.adduser",
-              "name": "IgroupAdduser"
-            },
-            {
-              "value": "igroup.removeuser",
-              "name": "IgroupRemoveuser"
-            },
-            {
-              "value": "instance_groups.jit_adduser",
-              "name": "InstanceGroupsJitAdduser"
-            },
-            {
-              "value": "instance_groups.jit_removeuser",
-              "name": "InstanceGroupsJitRemoveuser"
-            },
-            {
-              "value": "variables.decrypt_secret",
-              "name": "VariablesDecryptSecret"
-            },
-            {
-              "value": "workspaces.read_encryption_key",
-              "name": "WorkspacesReadEncryptionKey"
-            },
-            {
-              "value": "workspaces.edit_command_script",
-              "name": "WorkspacesEditCommandScript"
-            },
-            {
-              "value": "workspaces.edit_deploy_to",
-              "name": "WorkspacesEditDeployTo"
-            },
-            {
-              "value": "workspaces.edit_auto_invite_domain",
-              "name": "WorkspacesEditAutoInviteDomain"
-            },
-            {
-              "value": "workspaces.edit_webhook",
-              "name": "WorkspacesEditWebhook"
-            },
-            {
-              "value": "workspaces.edit_copilot_config",
-              "name": "WorkspacesEditCopilotConfig"
-            },
-            {
-              "value": "workspaces.edit_error_handler",
-              "name": "WorkspacesEditErrorHandler"
-            },
-            {
-              "value": "workspaces.edit_variable_expiration_handler",
-              "name": "WorkspacesEditVariableExpirationHandler"
-            },
-            {
-              "value": "workspaces.create",
-              "name": "WorkspacesCreate"
-            },
-            {
-              "value": "workspaces.update",
-              "name": "WorkspacesUpdate"
-            },
-            {
-              "value": "workspaces.archive",
-              "name": "WorkspacesArchive"
-            },
-            {
-              "value": "workspaces.unarchive",
-              "name": "WorkspacesUnarchive"
-            },
-            {
-              "value": "workspaces.delete",
-              "name": "WorkspacesDelete"
-            }
-          ]
-        }
       },
       "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4": {
         "enum": [
@@ -48447,6 +48272,9 @@
           "capabilities": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B"
           },
+          "mcp": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9"
+          },
           "source": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3"
           },
@@ -48497,6 +48325,74 @@
           }
         }
       },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9": {
+        "required": [
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+          },
+          "instructions": {
+            "maxLength": 2000,
+            "type": "string",
+            "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+          }
+        },
+        "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff": {
+        "enum": [
+          "follow_role",
+          "read_run",
+          "read_only",
+          "runnables",
+          "off"
+        ],
+        "type": "string",
+        "description": "\u0060follow_role\u0060 sets no limit, and lifts the instance\u0027s when a workspace states it. \u0060runnables\u0060 offers the listed scripts and flows as tools and nothing else, and is only accepted in a workspace\u0027s overrides.",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "follow_role",
+              "name": "FollowRole"
+            },
+            {
+              "value": "read_run",
+              "name": "ReadRun"
+            },
+            {
+              "value": "read_only",
+              "name": "ReadOnlyValue"
+            },
+            {
+              "value": "runnables",
+              "name": "Runnables"
+            },
+            {
+              "value": "off",
+              "name": "Off"
+            }
+          ]
+        }
+      },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3": {
         "enum": [
           "instance",
@@ -48526,6 +48422,9 @@
           },
           "capabilities": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert5859C740Fd"
+          },
+          "mcp": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB931Eaf9D4"
           }
         }
       },
@@ -48612,6 +48511,68 @@
             }
           ]
         }
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB931Eaf9D4": {
+        "required": [
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+          },
+          "instructions": {
+            "maxLength": 2000,
+            "type": "string",
+            "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+          }
+        },
+        "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264": {
+        "required": [
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+          },
+          "instructions": {
+            "maxLength": 2000,
+            "type": "string",
+            "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+          }
+        },
+        "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
       },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert89017233Ac": {
         "type": "string",
@@ -49137,6 +49098,13 @@
           "migrations_enabled": {
             "type": "boolean",
             "description": "Whether the SQL migrations feature is opted in for this data table"
+          },
+          "schema_only_tables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tables a fork\u0027s copy with data copies without their rows, as \u0060[schema.]name\u0060 patterns where \u0060*\u0060 matches any characters and an unqualified name matches in every schema."
           },
           "forked_from": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetPublicSettingsGetResponses200ContentApplicationJson41835Ab741"
@@ -53127,7 +53095,7 @@
           },
           "resource": {
             "type": "string",
-            "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials"
+            "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials, or \u0027$ai_settings\u0027 to run on the models enabled in the workspace AI settings through the AI proxy"
           },
           "model": {
             "type": "string",
@@ -59332,6 +59300,7 @@
           "sqs",
           "gcp",
           "azure",
+          "nextcloud",
           "google",
           "github",
           "asset",
@@ -59400,6 +59369,10 @@
             {
               "value": "azure",
               "name": "Azure"
+            },
+            {
+              "value": "nextcloud",
+              "name": "Nextcloud"
             },
             {
               "value": "google",
@@ -59855,6 +59828,7 @@
           "sqs",
           "gcp",
           "azure",
+          "nextcloud",
           "google",
           "github",
           "asset",
@@ -59923,6 +59897,10 @@
             {
               "value": "azure",
               "name": "Azure"
+            },
+            {
+              "value": "nextcloud",
+              "name": "Nextcloud"
             },
             {
               "value": "google",
@@ -64237,6 +64215,14 @@
               "type": "string"
             },
             "description": "the \u0060u/\u003Cuser\u003E\u0060 or \u0060g/\u003Cgroup\u003E\u0060 grants on the folder that reach the principal"
+          },
+          "grant": {
+            "type": "boolean",
+            "description": "the principal\u0027s own entry on the folder; absent when none, false for read, true for write"
+          },
+          "blocked": {
+            "type": "string",
+            "description": "why the caller cannot change the principal\u0027s own entry; set only where there is one"
           }
         }
       },
@@ -64263,6 +64249,10 @@
             "items": {
               "$ref": "#/components/schemas/YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesItCe774Effbf"
             }
+          },
+          "blocked": {
+            "type": "string",
+            "description": "why the caller cannot change the principal\u0027s own grant; set only where there is one"
           }
         }
       },
@@ -65704,6 +65694,47 @@
         "format": "date-time",
         "nullable": true
       },
+      "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5C607B92Ce": {
+        "enum": [
+          "build_and_run",
+          "run_and_edit",
+          "read_and_run",
+          "read_only",
+          "runnables",
+          "off"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5C607B92Ce",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "build_and_run",
+              "name": "BuildAndRun"
+            },
+            {
+              "value": "run_and_edit",
+              "name": "RunAndEdit"
+            },
+            {
+              "value": "read_and_run",
+              "name": "ReadAndRun"
+            },
+            {
+              "value": "read_only",
+              "name": "ReadOnlyValue"
+            },
+            {
+              "value": "runnables",
+              "name": "Runnables"
+            },
+            {
+              "value": "off",
+              "name": "Off"
+            }
+          ]
+        }
+      },
       "YamlPathsWWorkspaceHubFlowsPostRequestBodyContentApplicationJsonSchemaPropertiesFlowF3A62Bfb23": {
         "required": [
           "summary",
@@ -66302,7 +66333,8 @@
             "type": "string"
           },
           "operation": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd"
+            "type": "string",
+            "description": "what was done, as \u0060\u003Cdomain\u003E.\u003Caction\u003E\u0060 (e.g. \u0060jobs.run.script\u0060, \u0060jobs.suspend_resume\u0060)"
           },
           "action_kind": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4"
@@ -66315,6 +66347,14 @@
           },
           "span": {
             "type": "string"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of the token whose prefix is in span, while that token still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
           },
           "client_ip": {
             "type": "string",
@@ -67222,6 +67262,13 @@
           },
           "error": {
             "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "what a completed fork goes without, such as objects its data table copies could not carry"
           }
         }
       },
@@ -68929,6 +68976,7 @@
         "required": [
           "roles",
           "overrides",
+          "instance_mcp",
           "custom_roles_enabled",
           "my_capabilities"
         ],
@@ -68942,6 +68990,9 @@
           },
           "overrides": {
             "$ref": "#/components/schemas/ListWorkspaceRoles200ResponseOverrides"
+          },
+          "instance_mcp": {
+            "$ref": "#/components/schemas/ListWorkspaceRoles200ResponseInstanceMcp"
           },
           "custom_roles_enabled": {
             "type": "boolean",
@@ -69059,6 +69110,10 @@
           "add_admins_and_developers_to_forks": {
             "type": "boolean",
             "description": "Whether every new fork of this workspace starts with its admins and developers as members, keeping their role."
+          },
+          "post_fork_script": {
+            "type": "string",
+            "description": "The \u0060script/\u003Cpath\u003E\u0060 or \u0060flow/\u003Cpath\u003E\u0060 every new fork of this workspace runs in itself, as the group \u0060g/post_fork_script\u0060, once its data tables are copied."
           }
         }
       },
@@ -69178,6 +69233,10 @@
           "add_admins_and_developers_to_forks": {
             "type": "boolean",
             "description": "Whether every new fork of this workspace starts with its admins and developers as members, keeping their role."
+          },
+          "post_fork_script": {
+            "type": "string",
+            "description": "The \u0060script/\u003Cpath\u003E\u0060 or \u0060flow/\u003Cpath\u003E\u0060 every new fork of this workspace runs in itself, as the group \u0060g/post_fork_script\u0060, once its data tables are copied."
           }
         }
       },
@@ -69587,6 +69646,10 @@
           },
           "web_search": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean",
+            "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
           }
         }
       },
@@ -69719,6 +69782,10 @@
           },
           "web_search": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean",
+            "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
           }
         }
       },
@@ -70408,6 +70475,15 @@
         "properties": {
           "add_admins_and_developers_to_forks": {
             "type": "boolean"
+          }
+        }
+      },
+      "EditPostForkScriptRequest": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "\u0060script/\u003Cpath\u003E\u0060 or \u0060flow/\u003Cpath\u003E\u0060; omit or null to run nothing"
           }
         }
       },
@@ -75226,6 +75302,13 @@
             "items": {
               "$ref": "#/components/schemas/CallAiSessionTool200ResponseEffectsItem"
             }
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallAiSessionTool200ResponseImagesItem"
+            },
+            "description": "images the model reads after the tool results, sent only when the context\u0027s reads_images is set"
           }
         }
       },
@@ -77251,6 +77334,18 @@
             "type": "string",
             "description": "Path of the trigger, schedule or app that started the job, if any"
           },
+          "token_prefix": {
+            "type": "string",
+            "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of that token, while it still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+          },
           "worker": {
             "type": "string"
           }
@@ -77500,6 +77595,18 @@
           "trigger_path": {
             "type": "string",
             "description": "Path of the trigger, schedule or app that started the job, if any"
+          },
+          "token_prefix": {
+            "type": "string",
+            "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of that token, while it still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
           },
           "worker": {
             "type": "string"
@@ -82652,6 +82759,24 @@
           }
         }
       },
+      "BrowseAccessItems200Response": {
+        "required": [
+          "items",
+          "has_more"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowseAccessItems200ResponseItemsItem"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
       "AddGranularAclsRequest": {
         "required": [
           "owner"
@@ -85014,6 +85139,9 @@
       "EditAddAdminsAndDevelopersToForks200PlainResponseSchema": {
         "type": "string"
       },
+      "EditPostForkScript200PlainResponseSchema": {
+        "type": "string"
+      },
       "EditGuestJwtKey200PlainResponseSchema": {
         "type": "string"
       },
@@ -87205,6 +87333,12 @@
         "type": "string",
         "description": "Minimum semantic version across all workers (e.g. \u00221.583.0\u0022)"
       },
+      "BrowseAccessFolders200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BrowseAccessFolders200ResponseSchemaItem"
+        }
+      },
       "GetGranularAcls200ResponseSchema": {
         "type": "object",
         "additionalProperties": {
@@ -87456,6 +87590,18 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ListMcpTools200ResponseSchemaItem"
+        }
+      },
+      "ListMcpWorkspaceAccess200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ListMcpWorkspaceAccess200ResponseSchemaItem"
+        }
+      },
+      "ListMcpRunnableTools200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseSchemaItem"
         }
       },
       "McpOAuthCallback200HtmlResponseSchema": {
@@ -88063,6 +88209,13 @@
         },
         "description": "A workspace\u0027s overrides keyed by role name; a name the instance does not define adds a workspace-only role (EE)."
       },
+      "ListWorkspaceRoles200ResponseInstanceMcp": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264"
+        },
+        "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
+      },
       "GetPublicSettings200ResponseLargeFileStorage": {
         "type": "object",
         "properties": {
@@ -88196,6 +88349,10 @@
           },
           "web_search": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean",
+            "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
           }
         }
       },
@@ -88582,6 +88739,10 @@
           },
           "web_search": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean",
+            "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
           }
         }
       },
@@ -88605,6 +88766,9 @@
           },
           "code_completion_model": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson51044E5392"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean"
           }
         }
       },
@@ -88647,6 +88811,9 @@
           },
           "code_completion_model": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson51044E5392"
+          },
+          "workspace_models_in_flows_disabled": {
+            "type": "boolean"
           }
         }
       },
@@ -90770,6 +90937,22 @@
       "CallAiSessionTool200ResponseEffectsItem": {
         "type": "object"
       },
+      "CallAiSessionTool200ResponseImagesItem": {
+        "required": [
+          "data",
+          "mime_type"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "standard base64"
+          },
+          "mime_type": {
+            "type": "string"
+          }
+        }
+      },
       "ListAiSessionBackups200ResponseSessionsItem": {
         "required": [
           "id",
@@ -92407,6 +92590,29 @@
         },
         "description": "The integration to run, as in the worker group\u0027s autoscaling config"
       },
+      "BrowseAccessItems200ResponseItemsItem": {
+        "required": [
+          "kind",
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "grant": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "blocked": {
+            "type": "string",
+            "description": "why the caller cannot change this grant"
+          }
+        }
+      },
       "SetCaptureConfigRequestTriggerConfig": {
         "type": "object"
       },
@@ -92934,7 +93140,8 @@
             "type": "string"
           },
           "operation": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd"
+            "type": "string",
+            "description": "what was done, as \u0060\u003Cdomain\u003E.\u003Caction\u003E\u0060 (e.g. \u0060jobs.run.script\u0060, \u0060jobs.suspend_resume\u0060)"
           },
           "action_kind": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4"
@@ -92947,6 +93154,14 @@
           },
           "span": {
             "type": "string"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of the token whose prefix is in span, while that token still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
           },
           "client_ip": {
             "type": "string",
@@ -95842,6 +96057,18 @@
             "type": "string",
             "description": "Path of the trigger, schedule or app that started the job, if any"
           },
+          "token_prefix": {
+            "type": "string",
+            "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of that token, while it still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+          },
           "worker": {
             "type": "string"
           }
@@ -96017,6 +96244,18 @@
           "trigger_path": {
             "type": "string",
             "description": "Path of the trigger, schedule or app that started the job, if any"
+          },
+          "token_prefix": {
+            "type": "string",
+            "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+          },
+          "token_label": {
+            "type": "string",
+            "description": "Label of that token, while it still exists"
+          },
+          "token_owner": {
+            "type": "string",
+            "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
           },
           "worker": {
             "type": "string"
@@ -99313,6 +99552,30 @@
           }
         }
       },
+      "BrowseAccessFolders200ResponseSchemaItem": {
+        "required": [
+          "name",
+          "target_owner"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "grant": {
+            "type": "boolean",
+            "description": "the principal\u0027s entry in the folder\u0027s extra_perms; absent when none, false for read, true for write",
+            "nullable": true
+          },
+          "target_owner": {
+            "type": "boolean"
+          },
+          "blocked": {
+            "type": "string",
+            "description": "why the caller cannot change this grant"
+          }
+        }
+      },
       "GetCaptureConfigs200ResponseSchemaItem": {
         "required": [
           "trigger_kind"
@@ -99703,6 +99966,58 @@
           },
           "body_schema": {
             "$ref": "#/components/schemas/ListMcpTools200ResponseSchemaItemBodySchema"
+          }
+        }
+      },
+      "ListMcpWorkspaceAccess200ResponseSchemaItem": {
+        "required": [
+          "id",
+          "name",
+          "access",
+          "restricted",
+          "admin"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "access": {
+            "$ref": "#/components/schemas/YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5C607B92Ce"
+          },
+          "runnables": {
+            "type": "integer",
+            "description": "With \u0060runnables\u0060, how many scripts and flows are offered."
+          },
+          "restricted": {
+            "type": "boolean",
+            "description": "With \u0060build_and_run\u0060, whether the caller\u0027s role still authors only some kinds, or the deploy rules block the caller."
+          },
+          "admin": {
+            "type": "boolean",
+            "description": "The caller is an admin of this workspace, rights a connection may carry or not."
+          }
+        }
+      },
+      "ListMcpRunnableTools200ResponseSchemaItem": {
+        "required": [
+          "name",
+          "description",
+          "parameters"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseSchemaItemParameters"
           }
         }
       },
@@ -100856,6 +101171,10 @@
         "type": "object",
         "description": "JSON schema for request body",
         "nullable": true
+      },
+      "ListMcpRunnableTools200ResponseSchemaItemParameters": {
+        "type": "object",
+        "description": "The JSON Schema of its arguments."
       },
       "DataTableSchemaSchemasAdditionalPropertiesAdditionalProperties": {
         "type": "object",
@@ -105347,6 +105666,7 @@
           "sqs",
           "gcp",
           "azure",
+          "nextcloud",
           "google",
           "github",
           "asset",
@@ -105417,6 +105737,10 @@
               "name": "Azure"
             },
             {
+              "value": "nextcloud",
+              "name": "Nextcloud"
+            },
+            {
               "value": "google",
               "name": "Google"
             },
@@ -105459,6 +105783,7 @@
           "sqs",
           "gcp",
           "azure",
+          "nextcloud",
           "google",
           "github",
           "asset",
@@ -105527,6 +105852,10 @@
             {
               "value": "azure",
               "name": "Azure"
+            },
+            {
+              "value": "nextcloud",
+              "name": "Nextcloud"
             },
             {
               "value": "google",
@@ -108524,6 +108853,18 @@
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
               },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+              },
               "worker": {
                 "type": "string"
               },
@@ -108680,6 +109021,18 @@
               "trigger_path": {
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
+              },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
               },
               "worker": {
                 "type": "string"
@@ -108929,6 +109282,18 @@
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
               },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+              },
               "worker": {
                 "type": "string"
               },
@@ -109085,6 +109450,18 @@
               "trigger_path": {
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
+              },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
               },
               "worker": {
                 "type": "string"
@@ -109268,6 +109645,18 @@
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
               },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+              },
               "worker": {
                 "type": "string"
               },
@@ -109424,6 +109813,18 @@
               "trigger_path": {
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
+              },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
               },
               "worker": {
                 "type": "string"
@@ -109607,6 +110008,18 @@
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
               },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+              },
               "worker": {
                 "type": "string"
               },
@@ -109763,6 +110176,18 @@
               "trigger_path": {
                 "type": "string",
                 "description": "Path of the trigger, schedule or app that started the job, if any"
+              },
+              "token_prefix": {
+                "type": "string",
+                "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+              },
+              "token_label": {
+                "type": "string",
+                "description": "Label of that token, while it still exists"
+              },
+              "token_owner": {
+                "type": "string",
+                "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
               },
               "worker": {
                 "type": "string"
@@ -110564,6 +110989,10 @@
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieDc640445B4": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd": {
+      "type": "string",
+      "description": "what was done, as \u0060\u003Cdomain\u003E.\u003Caction\u003E\u0060 (e.g. \u0060jobs.run.script\u0060, \u0060jobs.suspend_resume\u0060)"
+    },
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie2C387Ba370": {
       "type": "string"
     },
@@ -110572,6 +111001,14 @@
     },
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie83A314Ceaf": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieBf2B866088": {
+      "type": "string",
+      "description": "Label of the token whose prefix is in span, while that token still exists"
+    },
+    "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie22724E6Bca": {
+      "type": "string",
+      "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
     },
     "YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie34259A5E1D": {
       "type": "string",
@@ -111877,6 +112314,31 @@
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert4A51685A78": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert40F8Eb3B7C": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertE1Ddce3334": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC658Cd1863": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert4A472Aeb1C": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC588077B60": {
+      "maxLength": 2000,
+      "type": "string",
+      "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+    },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert5Fdad3925C": {
       "type": "boolean"
     },
@@ -111913,6 +112375,13 @@
     },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertF0D1F2B2Bb": {
       "type": "boolean"
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertCd33E8024B": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264"
+      },
+      "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
     },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert8Fd1B4500F": {
       "type": "boolean",
@@ -112118,6 +112587,16 @@
       "type": "boolean",
       "description": "Whether the SQL migrations feature is opted in for this data table"
     },
+    "YamlPathsWWorkspaceWorkspacesGetPublicSettingsGetResponses200ContentApplicationJsonBaf019F8F5": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tables a fork\u0027s copy with data copies without their rows, as \u0060[schema.]name\u0060 patterns where \u0060*\u0060 matches any characters and an unqualified name matches in every schema."
+    },
+    "YamlPathsWWorkspaceWorkspacesGetPublicSettingsGetResponses200ContentApplicationJsonBb021Afc39": {
+      "type": "string"
+    },
     "YamlPathsWWorkspaceWorkspacesGetPublicSettingsGetResponses200ContentApplicationJsonAe824B6370": {
       "type": "object",
       "description": "Schema snapshot at fork time"
@@ -112277,6 +112756,10 @@
     },
     "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaC9A43191F1": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema08A00E2A92": {
+      "type": "boolean",
+      "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
     },
     "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema0544Ae1666": {
       "type": "string",
@@ -112600,6 +113083,9 @@
     },
     "YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJsonDa589359F6": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJsonDa1A8297B1": {
+      "type": "boolean"
     },
     "YamlPathsWWorkspaceWorkspacesEditErrorHandlerPostRequestBodyContentApplicationJsonScEffc133098": {
       "type": "string",
@@ -115205,7 +115691,7 @@
     },
     "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro0F713F2F74": {
       "type": "string",
-      "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials"
+      "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials, or \u0027$ai_settings\u0027 to run on the models enabled in the workspace AI settings through the AI proxy"
     },
     "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE636E24C4E": {
       "type": "string",
@@ -119549,19 +120035,23 @@
       "type": "string",
       "description": "Path of the trigger, schedule or app that started the job, if any"
     },
+    "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr6168Bf333E": {
+      "type": "string",
+      "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+    },
+    "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPrA5F0C43B06": {
+      "type": "string",
+      "description": "Label of that token, while it still exists"
+    },
+    "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr56754B67C4": {
+      "type": "string",
+      "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+    },
     "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr7Dfebec3E3": {
       "type": "string"
     },
     "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters3Schema8Bb5968E4E": {
       "type": "string"
-    },
-    "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters12Schema4783D9A6C9": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters13SchemaDf9Dccee35": {
-      "type": "string",
-      "format": "date-time"
     },
     "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters14Schema7250E161Cf": {
       "type": "string",
@@ -119576,6 +120066,14 @@
       "format": "date-time"
     },
     "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters17SchemaBe333C209B": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters18SchemaEb43720881": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "YamlPathsWWorkspaceJobsListFilteredUuidsGetParameters19SchemaF647D3B42F": {
       "type": "string",
       "format": "date-time"
     },
@@ -119713,6 +120211,18 @@
     "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemAe2Fcb26B6": {
       "type": "string",
       "description": "Path of the trigger, schedule or app that started the job, if any"
+    },
+    "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItem06Cb31A21C": {
+      "type": "string",
+      "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+    },
+    "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItem56938D0F82": {
+      "type": "string",
+      "description": "Label of that token, while it still exists"
+    },
+    "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItem98D9D7E34C": {
+      "type": "string",
+      "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
     },
     "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItem3F0Ccdd017": {
       "type": "string"
@@ -120178,6 +120688,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -120354,6 +120876,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         }
@@ -120506,6 +121040,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -120646,6 +121192,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -124475,6 +125033,14 @@
     "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesFoBb9520A565": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesFoE674De26Af": {
+      "type": "boolean",
+      "description": "the principal\u0027s own entry on the folder; absent when none, false for read, true for write"
+    },
+    "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesFo96Cd94B63C": {
+      "type": "string",
+      "description": "why the caller cannot change the principal\u0027s own entry; set only where there is one"
+    },
     "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesItF0Ebd5Ea0A": {
       "type": "array",
       "items": {
@@ -124504,6 +125070,10 @@
     },
     "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesIt5627Eea89C": {
       "type": "boolean"
+    },
+    "YamlPathsWWorkspaceAccessGetGetResponses200ContentApplicationJsonSchemaPropertiesItFfeb4B67Fe": {
+      "type": "string",
+      "description": "why the caller cannot change the principal\u0027s own grant; set only where there is one"
     },
     "YamlPathsWWorkspaceCaptureGetConfigsRunnableKindPathGetResponses200ContentAppliFdc221F037": {},
     "YamlPathsWWorkspaceCaptureGetConfigsRunnableKindPathGetResponses200ContentAppliBbfb846974": {
@@ -125085,6 +125655,24 @@
       "type": "object",
       "description": "JSON schema for request body",
       "nullable": true
+    },
+    "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSchE0F06A62D3": {
+      "type": "string"
+    },
+    "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch2860D2Cd12": {
+      "type": "string"
+    },
+    "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5962008Ee9": {
+      "type": "integer",
+      "description": "With \u0060runnables\u0060, how many scripts and flows are offered."
+    },
+    "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch54730C52Cc": {
+      "type": "boolean",
+      "description": "With \u0060build_and_run\u0060, whether the caller\u0027s role still authors only some kinds, or the deploy rules block the caller."
+    },
+    "YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch758F00A126": {
+      "type": "boolean",
+      "description": "The caller is an admin of this workspace, rights a connection may carry or not."
     },
     "YamlPathsWWorkspaceHubPublishDraftPostParameters1SchemaEab63E27F5": {
       "type": "string"
@@ -126060,7 +126648,7 @@
         },
         "resource": {
           "type": "string",
-          "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials"
+          "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials, or \u0027$ai_settings\u0027 to run on the models enabled in the workspace AI settings through the AI proxy"
         },
         "model": {
           "type": "string",
@@ -128360,6 +128948,10 @@
         },
         "web_search": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B"
+        },
+        "workspace_models_in_flows_disabled": {
+          "type": "boolean",
+          "description": "Refuses the calls of AI agent and AI decision steps on \u0060$ai_settings\u0060 (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance\u0027s providers."
         }
       }
     },
@@ -128796,6 +129388,9 @@
         },
         "code_completion_model": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesEditCopilotConfigPostResponses200ContentApplicationJson51044E5392"
+        },
+        "workspace_models_in_flows_disabled": {
+          "type": "boolean"
         }
       }
     },
@@ -129697,6 +130292,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         }
@@ -129869,6 +130476,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -131375,7 +131994,8 @@
           "type": "string"
         },
         "operation": {
-          "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd"
+          "type": "string",
+          "description": "what was done, as \u0060\u003Cdomain\u003E.\u003Caction\u003E\u0060 (e.g. \u0060jobs.run.script\u0060, \u0060jobs.suspend_resume\u0060)"
         },
         "action_kind": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4"
@@ -131388,6 +132008,14 @@
         },
         "span": {
           "type": "string"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of the token whose prefix is in span, while that token still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "client_ip": {
           "type": "string",
@@ -132782,6 +133410,7 @@
         "sqs",
         "gcp",
         "azure",
+        "nextcloud",
         "google",
         "github",
         "asset",
@@ -132850,6 +133479,10 @@
           {
             "value": "azure",
             "name": "Azure"
+          },
+          {
+            "value": "nextcloud",
+            "name": "Nextcloud"
           },
           {
             "value": "google",
@@ -140266,6 +140899,70 @@
       },
       "description": "A partial RoleCapabilities; an unset key falls through to the layer below."
     },
+    "McpWorkspaceAccess": {
+      "required": [
+        "id",
+        "name",
+        "access",
+        "restricted",
+        "admin"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "access": {
+          "$ref": "#/components/schemas/YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5C607B92Ce"
+        },
+        "runnables": {
+          "type": "integer",
+          "description": "With \u0060runnables\u0060, how many scripts and flows are offered."
+        },
+        "restricted": {
+          "type": "boolean",
+          "description": "With \u0060build_and_run\u0060, whether the caller\u0027s role still authors only some kinds, or the deploy rules block the caller."
+        },
+        "admin": {
+          "type": "boolean",
+          "description": "The caller is an admin of this workspace, rights a connection may carry or not."
+        }
+      }
+    },
+    "McpRoleSetting": {
+      "required": [
+        "access"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+        },
+        "instructions": {
+          "maxLength": 2000,
+          "type": "string",
+          "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+        }
+      },
+      "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
+    },
     "RoleDefinition": {
       "required": [
         "name"
@@ -140280,6 +140977,9 @@
         },
         "capabilities": {
           "$ref": "#/components/schemas/RoleDefinitionCapabilities"
+        },
+        "mcp": {
+          "$ref": "#/components/schemas/RoleDefinitionMcp"
         }
       },
       "description": "One entry of the \u0060workspace_roles\u0060 instance setting."
@@ -140292,6 +140992,9 @@
         },
         "capabilities": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert5859C740Fd"
+        },
+        "mcp": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB931Eaf9D4"
         }
       }
     },
@@ -140321,6 +141024,9 @@
         "capabilities": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B"
         },
+        "mcp": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9"
+        },
         "source": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3"
         },
@@ -140333,6 +141039,7 @@
       "required": [
         "roles",
         "overrides",
+        "instance_mcp",
         "custom_roles_enabled",
         "my_capabilities"
       ],
@@ -140346,6 +141053,9 @@
         },
         "overrides": {
           "$ref": "#/components/schemas/WorkspaceRolesOverrides"
+        },
+        "instance_mcp": {
+          "$ref": "#/components/schemas/WorkspaceRolesInstanceMcp"
         },
         "custom_roles_enabled": {
           "type": "boolean",
@@ -142729,7 +143439,7 @@
         },
         "resource": {
           "type": "string",
-          "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials"
+          "description": "Resource reference in format \u0027$res:{resource_path}\u0027 pointing to provider credentials, or \u0027$ai_settings\u0027 to run on the models enabled in the workspace AI settings through the AI proxy"
         },
         "model": {
           "type": "string",
@@ -146238,6 +146948,37 @@
       },
       "description": "A partial RoleCapabilities; an unset key falls through to the layer below."
     },
+    "RoleDefinitionMcp": {
+      "required": [
+        "access"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert79Ac743Cff"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "With \u0060runnables\u0060, script paths, \u0060*\u0060 or an exact path or a \u0060\u003Cprefix\u003E/*\u0060 subtree."
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "With \u0060runnables\u0060, flow paths, as for scripts."
+        },
+        "instructions": {
+          "maxLength": 2000,
+          "type": "string",
+          "description": "With \u0060runnables\u0060, sent to the AI client when it connects, after the server\u0027s own instructions. A request to the model, not a permission."
+        }
+      },
+      "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
+    },
     "TeamInfoChannelsItem": {
       "required": [
         "channel_id",
@@ -147077,6 +147818,9 @@
       "type": "string"
     },
     "EditAddAdminsAndDevelopersToForks200PlainResponse": {
+      "type": "string"
+    },
+    "EditPostForkScript200PlainResponse": {
       "type": "string"
     },
     "EditGuestJwtKey200PlainResponse": {
@@ -148969,6 +149713,12 @@
       "type": "string",
       "description": "Minimum semantic version across all workers (e.g. \u00221.583.0\u0022)"
     },
+    "BrowseAccessFolders200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/BrowseAccessFolders200ResponseItem"
+      }
+    },
     "GetGranularAcls200Response": {
       "type": "object",
       "additionalProperties": {
@@ -149146,6 +149896,18 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ListMcpTools200ResponseItem"
+      }
+    },
+    "ListMcpWorkspaceAccess200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ListMcpWorkspaceAccess200ResponseItem"
+      }
+    },
+    "ListMcpRunnableTools200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseItem"
       }
     },
     "McpOAuthCallback200HtmlResponse": {
@@ -150314,6 +151076,13 @@
       },
       "description": "A workspace\u0027s overrides keyed by role name; a name the instance does not define adds a workspace-only role (EE)."
     },
+    "WorkspaceRolesInstanceMcp": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264"
+      },
+      "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
+    },
     "HiddenItemsSummaryByKind": {
       "type": "object",
       "additionalProperties": {
@@ -150477,7 +151246,8 @@
           "type": "string"
         },
         "operation": {
-          "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd"
+          "type": "string",
+          "description": "what was done, as \u0060\u003Cdomain\u003E.\u003Caction\u003E\u0060 (e.g. \u0060jobs.run.script\u0060, \u0060jobs.suspend_resume\u0060)"
         },
         "action_kind": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4"
@@ -150490,6 +151260,14 @@
         },
         "span": {
           "type": "string"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of the token whose prefix is in span, while that token still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "client_ip": {
           "type": "string",
@@ -153374,6 +154152,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         }
@@ -153549,6 +154339,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -156845,6 +157647,30 @@
         }
       }
     },
+    "BrowseAccessFolders200ResponseItem": {
+      "required": [
+        "name",
+        "target_owner"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "grant": {
+          "type": "boolean",
+          "description": "the principal\u0027s entry in the folder\u0027s extra_perms; absent when none, false for read, true for write",
+          "nullable": true
+        },
+        "target_owner": {
+          "type": "boolean"
+        },
+        "blocked": {
+          "type": "string",
+          "description": "why the caller cannot change this grant"
+        }
+      }
+    },
     "GetCaptureConfigs200ResponseItem": {
       "required": [
         "trigger_kind"
@@ -157235,6 +158061,58 @@
         },
         "body_schema": {
           "$ref": "#/components/schemas/ListMcpTools200ResponseItemBodySchema"
+        }
+      }
+    },
+    "ListMcpWorkspaceAccess200ResponseItem": {
+      "required": [
+        "id",
+        "name",
+        "access",
+        "restricted",
+        "admin"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "access": {
+          "$ref": "#/components/schemas/YamlPathsMcpGatewayOAuthServerWorkspaceAccessGetResponses200ContentApplicationJsonSch5C607B92Ce"
+        },
+        "runnables": {
+          "type": "integer",
+          "description": "With \u0060runnables\u0060, how many scripts and flows are offered."
+        },
+        "restricted": {
+          "type": "boolean",
+          "description": "With \u0060build_and_run\u0060, whether the caller\u0027s role still authors only some kinds, or the deploy rules block the caller."
+        },
+        "admin": {
+          "type": "boolean",
+          "description": "The caller is an admin of this workspace, rights a connection may carry or not."
+        }
+      }
+    },
+    "ListMcpRunnableTools200ResponseItem": {
+      "required": [
+        "name",
+        "description",
+        "parameters"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseItemParameters"
         }
       }
     },
@@ -157674,6 +158552,10 @@
       "type": "object",
       "description": "JSON schema for request body",
       "nullable": true
+    },
+    "ListMcpRunnableTools200ResponseItemParameters": {
+      "type": "object",
+      "description": "The JSON Schema of its arguments."
     },
     "StaticValueType": {
       "enum": [
@@ -159503,6 +160385,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -159652,6 +160546,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -159828,6 +160734,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -159977,6 +160895,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -160531,6 +161461,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -160680,6 +161622,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -160856,6 +161810,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -161005,6 +161971,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -161181,6 +162159,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -161330,6 +162320,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -161506,6 +162508,18 @@
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
         },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+        },
         "worker": {
           "type": "string"
         },
@@ -161655,6 +162669,18 @@
         "trigger_path": {
           "type": "string",
           "description": "Path of the trigger, schedule or app that started the job, if any"
+        },
+        "token_prefix": {
+          "type": "string",
+          "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+        },
+        "token_label": {
+          "type": "string",
+          "description": "Label of that token, while it still exists"
+        },
+        "token_owner": {
+          "type": "string",
+          "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
         },
         "worker": {
           "type": "string"
@@ -163905,6 +164931,18 @@
               "type": "string",
               "description": "Path of the trigger, schedule or app that started the job, if any"
             },
+            "token_prefix": {
+              "type": "string",
+              "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+            },
+            "token_label": {
+              "type": "string",
+              "description": "Label of that token, while it still exists"
+            },
+            "token_owner": {
+              "type": "string",
+              "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+            },
             "worker": {
               "type": "string"
             },
@@ -164061,6 +165099,18 @@
             "trigger_path": {
               "type": "string",
               "description": "Path of the trigger, schedule or app that started the job, if any"
+            },
+            "token_prefix": {
+              "type": "string",
+              "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+            },
+            "token_label": {
+              "type": "string",
+              "description": "Label of that token, while it still exists"
+            },
+            "token_owner": {
+              "type": "string",
+              "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
             },
             "worker": {
               "type": "string"
@@ -164870,6 +165920,18 @@
               "type": "string",
               "description": "Path of the trigger, schedule or app that started the job, if any"
             },
+            "token_prefix": {
+              "type": "string",
+              "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+            },
+            "token_label": {
+              "type": "string",
+              "description": "Label of that token, while it still exists"
+            },
+            "token_owner": {
+              "type": "string",
+              "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
+            },
             "worker": {
               "type": "string"
             },
@@ -165026,6 +166088,18 @@
             "trigger_path": {
               "type": "string",
               "description": "Path of the trigger, schedule or app that started the job, if any"
+            },
+            "token_prefix": {
+              "type": "string",
+              "description": "Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job"
+            },
+            "token_label": {
+              "type": "string",
+              "description": "Label of that token, while it still exists"
+            },
+            "token_owner": {
+              "type": "string",
+              "description": "Workspace username of that token\u0027s owner, while the token and the user still exist"
             },
             "worker": {
               "type": "string"

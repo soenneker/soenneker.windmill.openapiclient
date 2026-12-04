@@ -98,6 +98,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("success") is { } nullNodeSuccess && nullNodeSuccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Success = null;
             if (parseNode.GetChildNode("tag") is null) { _explicitNullValueTag = default!; _explicitNullProperties?.Remove("tag"); }
             else if (parseNode.GetChildNode("tag") is { } nullNodeTag && nullNodeTag.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tag = null;
+            if (parseNode.GetChildNode("token_label") is null) { _explicitNullValueTokenLabel = default!; _explicitNullProperties?.Remove("token_label"); }
+            else if (parseNode.GetChildNode("token_label") is { } nullNodeTokenLabel && nullNodeTokenLabel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenLabel = null;
+            if (parseNode.GetChildNode("token_owner") is null) { _explicitNullValueTokenOwner = default!; _explicitNullProperties?.Remove("token_owner"); }
+            else if (parseNode.GetChildNode("token_owner") is { } nullNodeTokenOwner && nullNodeTokenOwner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenOwner = null;
+            if (parseNode.GetChildNode("token_prefix") is null) { _explicitNullValueTokenPrefix = default!; _explicitNullProperties?.Remove("token_prefix"); }
+            else if (parseNode.GetChildNode("token_prefix") is { } nullNodeTokenPrefix && nullNodeTokenPrefix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenPrefix = null;
             if (parseNode.GetChildNode("trigger_kind") is null) { _explicitNullValueTriggerKind = default!; _explicitNullProperties?.Remove("trigger_kind"); }
             else if (parseNode.GetChildNode("trigger_kind") is { } nullNodeTriggerKind && nullNodeTriggerKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TriggerKind = null;
             if (parseNode.GetChildNode("trigger_path") is null) { _explicitNullValueTriggerPath = default!; _explicitNullProperties?.Remove("trigger_path"); }
@@ -358,6 +364,36 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Tag { get => _explicitNullValueTag; set { _explicitNullValueTag = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag"); else _explicitNullProperties?.Remove("tag"); } }
         private string _explicitNullValueTag = default!;
 #endif
+        /// <summary>Label of that token, while it still exists</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenLabel { get => _explicitNullValueTokenLabel; set { _explicitNullValueTokenLabel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_label"); else _explicitNullProperties?.Remove("token_label"); } }
+        private string? _explicitNullValueTokenLabel = default!;
+#nullable restore
+#else
+        public string TokenLabel { get => _explicitNullValueTokenLabel; set { _explicitNullValueTokenLabel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_label"); else _explicitNullProperties?.Remove("token_label"); } }
+        private string _explicitNullValueTokenLabel = default!;
+#endif
+        /// <summary>Workspace username of that token&apos;s owner, while the token and the user still exist</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenOwner { get => _explicitNullValueTokenOwner; set { _explicitNullValueTokenOwner = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_owner"); else _explicitNullProperties?.Remove("token_owner"); } }
+        private string? _explicitNullValueTokenOwner = default!;
+#nullable restore
+#else
+        public string TokenOwner { get => _explicitNullValueTokenOwner; set { _explicitNullValueTokenOwner = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_owner"); else _explicitNullProperties?.Remove("token_owner"); } }
+        private string _explicitNullValueTokenOwner = default!;
+#endif
+        /// <summary>Prefix of the token whose request started the job. Only returned by getJob, to a caller with read access to the job</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenPrefix { get => _explicitNullValueTokenPrefix; set { _explicitNullValueTokenPrefix = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_prefix"); else _explicitNullProperties?.Remove("token_prefix"); } }
+        private string? _explicitNullValueTokenPrefix = default!;
+#nullable restore
+#else
+        public string TokenPrefix { get => _explicitNullValueTokenPrefix; set { _explicitNullValueTokenPrefix = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_prefix"); else _explicitNullProperties?.Remove("token_prefix"); } }
+        private string _explicitNullValueTokenPrefix = default!;
+#endif
         /// <summary>job trigger kind (schedule, http, websocket...)</summary>
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82? TriggerKind { get => _explicitNullValueTriggerKind; set { _explicitNullValueTriggerKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger_kind"); else _explicitNullProperties?.Remove("trigger_kind"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82? _explicitNullValueTriggerKind = default!;
@@ -462,6 +498,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "started_at", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "tag", n => { Tag = n.GetStringValue(); } },
+                { "token_label", n => { TokenLabel = n.GetStringValue(); } },
+                { "token_owner", n => { TokenOwner = n.GetStringValue(); } },
+                { "token_prefix", n => { TokenPrefix = n.GetStringValue(); } },
                 { "trigger_kind", n => { TriggerKind = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82>(); } },
                 { "trigger_path", n => { TriggerPath = n.GetStringValue(); } },
                 { "visible_to_owner", n => { VisibleToOwner = n.GetBoolValue(); } },
@@ -518,6 +557,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("started_at", StartedAt);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("tag", Tag);
+            writer.WriteStringValue("token_label", TokenLabel);
+            writer.WriteStringValue("token_owner", TokenOwner);
+            writer.WriteStringValue("token_prefix", TokenPrefix);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82>("trigger_kind", TriggerKind);
             writer.WriteStringValue("trigger_path", TriggerPath);
             writer.WriteBoolValue("visible_to_owner", VisibleToOwner);

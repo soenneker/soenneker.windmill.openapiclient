@@ -19,6 +19,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("effects") is null) { _explicitNullValueEffects = default!; _explicitNullProperties?.Remove("effects"); }
             else if (parseNode.GetChildNode("effects") is { } nullNodeEffects && nullNodeEffects.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Effects = null;
+            if (parseNode.GetChildNode("images") is null) { _explicitNullValueImages = default!; _explicitNullProperties?.Remove("images"); }
+            else if (parseNode.GetChildNode("images") is { } nullNodeImages && nullNodeImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Images = null;
             if (parseNode.GetChildNode("is_error") is null) { _explicitNullValueIsError = default!; _explicitNullProperties?.Remove("is_error"); }
             else if (parseNode.GetChildNode("is_error") is { } nullNodeIsError && nullNodeIsError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsError = null;
             if (parseNode.GetChildNode("text") is null) { _explicitNullValueText = default!; _explicitNullProperties?.Remove("text"); }
@@ -36,6 +38,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseEffectsItem> Effects { get => _explicitNullValueEffects; set { _explicitNullValueEffects = value; AdditionalData?.Remove("effects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effects"); else _explicitNullProperties?.Remove("effects"); } }
         private List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseEffectsItem> _explicitNullValueEffects = default!;
+#endif
+        /// <summary>images the model reads after the tool results, sent only when the context&apos;s reads_images is set</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem>? Images { get => _explicitNullValueImages; set { _explicitNullValueImages = value; AdditionalData?.Remove("images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("images"); else _explicitNullProperties?.Remove("images"); } }
+        private List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem>? _explicitNullValueImages = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem> Images { get => _explicitNullValueImages; set { _explicitNullValueImages = value; AdditionalData?.Remove("images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("images"); else _explicitNullProperties?.Remove("images"); } }
+        private List<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem> _explicitNullValueImages = default!;
 #endif
         /// <summary>The is_error property</summary>
         public bool? IsError { get => _explicitNullValueIsError; set { _explicitNullValueIsError = value; AdditionalData?.Remove("is_error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_error"); else _explicitNullProperties?.Remove("is_error"); } }
@@ -73,9 +85,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "effects", n => { Effects = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseEffectsItem>(global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseEffectsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "images", n => { Images = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem>(global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "is_error", n => { IsError = n.GetBoolValue(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
             };
@@ -88,6 +101,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseEffectsItem>("effects", Effects);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.CallAiSessionTool200ResponseImagesItem>("images", Images);
             writer.WriteBoolValue("is_error", IsError);
             writer.WriteStringValue("text", Text);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

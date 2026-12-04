@@ -37,6 +37,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("span") is { } nullNodeSpan && nullNodeSpan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Span = null;
             if (parseNode.GetChildNode("timestamp") is null) { _explicitNullValueTimestamp = default!; _explicitNullProperties?.Remove("timestamp"); }
             else if (parseNode.GetChildNode("timestamp") is { } nullNodeTimestamp && nullNodeTimestamp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Timestamp = null;
+            if (parseNode.GetChildNode("token_label") is null) { _explicitNullValueTokenLabel = default!; _explicitNullProperties?.Remove("token_label"); }
+            else if (parseNode.GetChildNode("token_label") is { } nullNodeTokenLabel && nullNodeTokenLabel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenLabel = null;
+            if (parseNode.GetChildNode("token_owner") is null) { _explicitNullValueTokenOwner = default!; _explicitNullProperties?.Remove("token_owner"); }
+            else if (parseNode.GetChildNode("token_owner") is { } nullNodeTokenOwner && nullNodeTokenOwner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenOwner = null;
             if (parseNode.GetChildNode("user_agent") is null) { _explicitNullValueUserAgent = default!; _explicitNullProperties?.Remove("user_agent"); }
             else if (parseNode.GetChildNode("user_agent") is { } nullNodeUserAgent && nullNodeUserAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserAgent = null;
             if (parseNode.GetChildNode("username") is null) { _explicitNullValueUsername = default!; _explicitNullProperties?.Remove("username"); }
@@ -73,9 +77,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The id property</summary>
         public int? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private int? _explicitNullValueId = default!;
-        /// <summary>The operation property</summary>
-        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd? Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
-        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd? _explicitNullValueOperation = default!;
+        /// <summary>what was done, as `&lt;domain&gt;.&lt;action&gt;` (e.g. `jobs.run.script`, `jobs.suspend_resume`)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
+        private string? _explicitNullValueOperation = default!;
+#nullable restore
+#else
+        public string Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
+        private string _explicitNullValueOperation = default!;
+#endif
         /// <summary>The parameters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,6 +130,26 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The timestamp property</summary>
         public DateTimeOffset? Timestamp { get => _explicitNullValueTimestamp; set { _explicitNullValueTimestamp = value; AdditionalData?.Remove("timestamp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp"); else _explicitNullProperties?.Remove("timestamp"); } }
         private DateTimeOffset? _explicitNullValueTimestamp = default!;
+        /// <summary>Label of the token whose prefix is in span, while that token still exists</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenLabel { get => _explicitNullValueTokenLabel; set { _explicitNullValueTokenLabel = value; AdditionalData?.Remove("token_label"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_label"); else _explicitNullProperties?.Remove("token_label"); } }
+        private string? _explicitNullValueTokenLabel = default!;
+#nullable restore
+#else
+        public string TokenLabel { get => _explicitNullValueTokenLabel; set { _explicitNullValueTokenLabel = value; AdditionalData?.Remove("token_label"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_label"); else _explicitNullProperties?.Remove("token_label"); } }
+        private string _explicitNullValueTokenLabel = default!;
+#endif
+        /// <summary>Workspace username of that token&apos;s owner, while the token and the user still exist</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenOwner { get => _explicitNullValueTokenOwner; set { _explicitNullValueTokenOwner = value; AdditionalData?.Remove("token_owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_owner"); else _explicitNullProperties?.Remove("token_owner"); } }
+        private string? _explicitNullValueTokenOwner = default!;
+#nullable restore
+#else
+        public string TokenOwner { get => _explicitNullValueTokenOwner; set { _explicitNullValueTokenOwner = value; AdditionalData?.Remove("token_owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_owner"); else _explicitNullProperties?.Remove("token_owner"); } }
+        private string _explicitNullValueTokenOwner = default!;
+#endif
         /// <summary>User-Agent header of the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -172,18 +203,20 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "action_kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertie76C2962Eb4>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueActionKind = default; _explicitNullProperties?.Remove("action_kind"); AdditionalData["action_kind"] = unknown; } else { ActionKind = parsed; AdditionalData.Remove("action_kind"); } } },
                 { "client_ip", n => { ClientIp = n.GetStringValue(); } },
                 { "forwarded_for", n => { ForwardedFor = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "operation", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOperation = default; _explicitNullProperties?.Remove("operation"); AdditionalData["operation"] = unknown; } else { Operation = parsed; AdditionalData.Remove("operation"); } } },
+                { "operation", n => { Operation = n.GetStringValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters>(global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters.CreateFromDiscriminatorValue); } },
                 { "peer_ip", n => { PeerIp = n.GetStringValue(); } },
                 { "resource", n => { Resource = n.GetStringValue(); } },
                 { "span", n => { Span = n.GetStringValue(); } },
                 { "timestamp", n => { Timestamp = n.GetDateTimeOffsetValue(); } },
+                { "token_label", n => { TokenLabel = n.GetStringValue(); } },
+                { "token_owner", n => { TokenOwner = n.GetStringValue(); } },
                 { "user_agent", n => { UserAgent = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetStringValue(); } },
@@ -200,12 +233,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("client_ip", ClientIp);
             writer.WriteStringValue("forwarded_for", ForwardedFor);
             writer.WriteIntValue("id", Id);
-            writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAuditGetIdGetResponses200ContentApplicationJsonSchemaPropertieE4F385Dbdd>("operation", Operation);
+            writer.WriteStringValue("operation", Operation);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListAuditLogs200ResponseSchemaItemParameters>("parameters", Parameters);
             writer.WriteStringValue("peer_ip", PeerIp);
             writer.WriteStringValue("resource", Resource);
             writer.WriteStringValue("span", Span);
             writer.WriteDateTimeOffsetValue("timestamp", Timestamp);
+            writer.WriteStringValue("token_label", TokenLabel);
+            writer.WriteStringValue("token_owner", TokenOwner);
             writer.WriteStringValue("user_agent", UserAgent);
             writer.WriteStringValue("username", Username);
             writer.WriteStringValue("workspace_id", WorkspaceId);

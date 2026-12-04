@@ -63,6 +63,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         #pragma warning disable CS1591
         Azure,
         #pragma warning restore CS1591
+        [EnumMember(Value = "nextcloud")]
+        #pragma warning disable CS1591
+        Nextcloud,
+        #pragma warning restore CS1591
         [EnumMember(Value = "google")]
         #pragma warning disable CS1591
         Google,

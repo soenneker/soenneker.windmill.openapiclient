@@ -43,6 +43,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("sessions_storage_disabled") is { } nullNodeSessionsStorageDisabled && nullNodeSessionsStorageDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionsStorageDisabled = null;
             if (parseNode.GetChildNode("web_search") is null) { _explicitNullValueWebSearch = default!; _explicitNullProperties?.Remove("web_search"); }
             else if (parseNode.GetChildNode("web_search") is { } nullNodeWebSearch && nullNodeWebSearch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebSearch = null;
+            if (parseNode.GetChildNode("workspace_models_in_flows_disabled") is null) { _explicitNullValueWorkspaceModelsInFlowsDisabled = default!; _explicitNullProperties?.Remove("workspace_models_in_flows_disabled"); }
+            else if (parseNode.GetChildNode("workspace_models_in_flows_disabled") is { } nullNodeWorkspaceModelsInFlowsDisabled && nullNodeWorkspaceModelsInFlowsDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkspaceModelsInFlowsDisabled = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -156,6 +158,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B WebSearch { get => _explicitNullValueWebSearch; set { _explicitNullValueWebSearch = value; AdditionalData?.Remove("web_search"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_search"); else _explicitNullProperties?.Remove("web_search"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B _explicitNullValueWebSearch = default!;
 #endif
+        /// <summary>Refuses the calls of AI agent and AI decision steps on `$ai_settings` (saved agents and eval judges included); other callers of the AI proxy are not restricted. Set on the instance, it applies to the workspaces running on the instance&apos;s providers.</summary>
+        public bool? WorkspaceModelsInFlowsDisabled { get => _explicitNullValueWorkspaceModelsInFlowsDisabled; set { _explicitNullValueWorkspaceModelsInFlowsDisabled = value; AdditionalData?.Remove("workspace_models_in_flows_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workspace_models_in_flows_disabled"); else _explicitNullProperties?.Remove("workspace_models_in_flows_disabled"); } }
+        private bool? _explicitNullValueWorkspaceModelsInFlowsDisabled = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfig"/> and sets the default values.
         /// </summary>
@@ -179,7 +184,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "code_completion_model", n => { CodeCompletionModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaD25F6Accf8>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaD25F6Accf8.CreateFromDiscriminatorValue); } },
                 { "context_window_per_model", n => { ContextWindowPerModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigContextWindowPerModel>(global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigContextWindowPerModel.CreateFromDiscriminatorValue); } },
@@ -194,6 +199,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "sessions_retention_days", n => { SessionsRetentionDays = n.GetIntValue(); } },
                 { "sessions_storage_disabled", n => { SessionsStorageDisabled = n.GetBoolValue(); } },
                 { "web_search", n => { WebSearch = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B.CreateFromDiscriminatorValue); } },
+                { "workspace_models_in_flows_disabled", n => { WorkspaceModelsInFlowsDisabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -216,6 +222,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteIntValue("sessions_retention_days", SessionsRetentionDays);
             writer.WriteBoolValue("sessions_storage_disabled", SessionsStorageDisabled);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema50E236E60B>("web_search", WebSearch);
+            writer.WriteBoolValue("workspace_models_in_flows_disabled", WorkspaceModelsInFlowsDisabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

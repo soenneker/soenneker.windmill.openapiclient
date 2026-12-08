@@ -134,7 +134,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Queue.List
             /// <summary>The parent job that is at the origin and responsible for the execution of this script if any</summary>
             [QueryParameter("parent_job")]
             public Guid? ParentJob { get; set; }
-            /// <summary>number of items to return for a given page (default 30, max 100)</summary>
+            /// <summary>number of items to return for a given page (default 1000, max 10000 on most listings)</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
             /// <summary>filter on jobs containing those result as a json subset (@&gt; in postgres)</summary>

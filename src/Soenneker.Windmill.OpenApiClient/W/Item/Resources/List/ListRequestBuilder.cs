@@ -142,7 +142,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Resources.List
             [QueryParameter("path_start")]
             public string PathStart { get; set; }
 #endif
-            /// <summary>number of items to return for a given page (default 30, max 100)</summary>
+            /// <summary>number of items to return for a given page (default 1000, max 10000 on most listings)</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
             /// <summary>resource_types to list from, separated by &apos;,&apos;,</summary>

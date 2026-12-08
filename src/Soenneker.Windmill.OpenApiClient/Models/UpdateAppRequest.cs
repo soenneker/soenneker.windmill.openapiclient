@@ -25,6 +25,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("deployment_message") is { } nullNodeDeploymentMessage && nullNodeDeploymentMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeploymentMessage = null;
             if (parseNode.GetChildNode("execution_mode") is null) { _explicitNullValueExecutionMode = default!; _explicitNullProperties?.Remove("execution_mode"); }
             else if (parseNode.GetChildNode("execution_mode") is { } nullNodeExecutionMode && nullNodeExecutionMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExecutionMode = null;
+            if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
+            else if (parseNode.GetChildNode("icon") is { } nullNodeIcon && nullNodeIcon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Icon = null;
             if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
             else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
             if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
@@ -69,6 +71,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Changes who may open the app and leaves the rest of the deployed policy, its run-as user included, as it is. Applied under the same lock as a deploy, so neither overwrites the other. Cannot be sent with `policy`, which states its own mode. When the app runs as another user, refused to a caller who is neither an admin nor in &apos;wm_deployers&apos;, and to an operator with builder rights even in &apos;wm_deployers&apos;; they change the mode by deploying.</summary>
         public global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestExecutionMode? ExecutionMode { get => _explicitNullValueExecutionMode; set { _explicitNullValueExecutionMode = value; AdditionalData?.Remove("execution_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("execution_mode"); else _explicitNullProperties?.Remove("execution_mode"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestExecutionMode? _explicitNullValueExecutionMode = default!;
+        /// <summary>Absent keeps the icon; null removes it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon? _explicitNullValueIcon = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon _explicitNullValueIcon = default!;
+#endif
         /// <summary>The labels property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -148,12 +160,13 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "allow_kind_change", n => { AllowKindChange = n.GetBoolValue(); } },
                 { "custom_path", n => { CustomPath = n.GetStringValue(); } },
                 { "deployment_message", n => { DeploymentMessage = n.GetStringValue(); } },
                 { "execution_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestExecutionMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueExecutionMode = default; _explicitNullProperties?.Remove("execution_mode"); AdditionalData["execution_mode"] = unknown; } else { ExecutionMode = parsed; AdditionalData.Remove("execution_mode"); } } },
+                { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon>(global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon.CreateFromDiscriminatorValue); } },
                 { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "policy", n => { Policy = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestPolicy>(global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestPolicy.CreateFromDiscriminatorValue); } },
@@ -174,6 +187,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("custom_path", CustomPath);
             writer.WriteStringValue("deployment_message", DeploymentMessage);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestExecutionMode>("execution_mode", ExecutionMode);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestIcon>("icon", Icon);
             writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteStringValue("path", Path);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAppRequestPolicy>("policy", Policy);

@@ -129,7 +129,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Kafka_triggers.List
             public string PathStart { get; set; }
             #pragma warning restore CS1591
 #endif
-            /// <summary>number of items to return for a given page (default 30, max 100)</summary>
+            /// <summary>number of items to return for a given page (default 1000, max 10000 on most listings)</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
         }

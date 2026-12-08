@@ -346,7 +346,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -800,7 +800,7 @@
         "operationId": "Logout",
         "responses": {
           "200": {
-            "description": "clear cookies and clear token (if applicable)",
+            "description": "clear cookies and clear token (if applicable). When the session signed in through an SSO provider configured with a \u0060logout_url\u0060, the body is that provider\u0027s sign-out URL (OIDC RP-initiated logout) for the browser to open\n",
             "headers": {
               "Set-Cookie": {
                 "schema": {
@@ -2259,7 +2259,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -6069,7 +6069,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -10666,7 +10666,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -11390,7 +11390,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -13626,7 +13626,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -15178,7 +15178,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -16743,7 +16743,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -19448,7 +19448,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -19566,7 +19566,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -19710,7 +19710,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -20486,7 +20486,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -20882,7 +20882,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -21284,7 +21284,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -21704,7 +21704,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -22804,7 +22804,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -23232,6 +23232,53 @@
         }
       }
     },
+    "/w/{workspace}/apps/icon/{path}": {
+      "get": {
+        "tags": [
+          "app"
+        ],
+        "summary": "get the app\u0027s uploaded icon image",
+        "description": "Kept by the browser for a year when \u0060v\u0060 is the image\u0027s current hash, as the app list returns it; revalidated on every load otherwise.",
+        "operationId": "GetAppIcon",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the icon image",
+            "content": {
+              "image/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppIcon200MediaResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/w/{workspace}/apps/history/p/{path}": {
       "get": {
         "tags": [
@@ -23267,7 +23314,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -26539,7 +26586,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -26989,7 +27036,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -27264,7 +27311,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -27744,7 +27791,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -27831,7 +27878,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -27919,7 +27966,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -28386,7 +28433,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -31322,7 +31369,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -31450,7 +31497,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -31856,7 +31903,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -32260,7 +32307,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -32665,7 +32712,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -33145,7 +33192,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -33550,7 +33597,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -34569,7 +34616,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -35210,7 +35257,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -35615,7 +35662,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -36020,7 +36067,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -36693,7 +36740,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -37897,7 +37944,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -38302,7 +38349,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -38832,7 +38879,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39196,7 +39243,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39243,7 +39290,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39306,7 +39353,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39353,7 +39400,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39764,7 +39811,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -39803,7 +39850,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -40242,7 +40289,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -41105,7 +41152,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -41359,7 +41406,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -41488,7 +41535,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -43825,7 +43872,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "number of items to return for a given page (default 30, max 100)",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
             "schema": {
               "type": "integer"
             }
@@ -46648,6 +46695,10 @@
           "group": {
             "type": "string",
             "description": "The instance group name (when source is \u0027instance_group\u0027)"
+          },
+          "self_joined": {
+            "type": "boolean",
+            "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
           }
         },
         "nullable": true
@@ -54864,6 +54915,54 @@
           ]
         }
       },
+      "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+      },
+      "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698": {
+        "enum": [
+          "lucide",
+          "image"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "lucide",
+              "name": "Lucide"
+            },
+            {
+              "value": "image",
+              "name": "Image"
+            }
+          ]
+        }
+      },
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsE57E93Dd9F": {
         "type": "string",
         "description": "Scoped token for the app. For sandboxed low-code apps this is the embed token handed to the opaque iframe. For a raw app it is the viewer-scoped frontend SDK token, returned only when the app is sandboxed, its policy declares frontend_sdk_scopes, and the request carries sdk_consent=true. Absent for anonymous viewers and whenever no token is needed.\n",
@@ -54897,6 +54996,33 @@
         "type": "string",
         "description": "The caller\u0027s own email, returned alongside sdk_scopes so the viewer can key its stored \u0022do not ask again\u0022 per person.\n",
         "nullable": true
+      },
+      "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
       },
       "YamlPathsWWorkspaceScriptsListGetResponses200ContentApplicationJsonSchemaItemsPrope72D7Ef54E1": {
         "enum": [
@@ -56321,6 +56447,33 @@
         "type": "boolean",
         "nullable": true
       },
+      "YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+      },
       "YamlPathsWWorkspaceFlowsListGetResponses200ContentApplicationJsonSchemaItemsAllOf072B68046B7": {
         "type": "array",
         "items": {
@@ -57010,6 +57163,33 @@
             }
           ]
         }
+      },
+      "YamlPathsWWorkspaceAppsListGetResponses200ContentApplicationJsonSchemaItemsProperti378A45B718": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
       },
       "YamlPathsWWorkspaceAppsListGetResponses200ContentApplicationJsonSchemaItemsProperti45Abedfc27": {
         "type": "object",
@@ -72614,6 +72794,9 @@
               "type": "string"
             },
             "default": []
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
           }
         }
       },
@@ -72649,6 +72832,9 @@
           },
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
           }
         }
       },
@@ -75747,6 +75933,9 @@
               "type": "string"
             }
           },
+          "icon": {
+            "$ref": "#/components/schemas/CreateAppRequestIcon"
+          },
           "skip_draft_deletion": {
             "type": "boolean",
             "description": "When true (set by the CLI / git sync), deploying this app does not delete an existing user draft at the same path."
@@ -75836,6 +76025,9 @@
             },
             "default": []
           },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+          },
           "is_draft": {
             "type": "boolean"
           },
@@ -75914,6 +76106,9 @@
           },
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
           }
         }
       },
@@ -75984,6 +76179,9 @@
               "type": "string"
             },
             "default": []
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
           }
         }
       },
@@ -76099,6 +76297,9 @@
               "type": "string"
             },
             "default": []
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
           }
         }
       },
@@ -76134,6 +76335,9 @@
           },
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
           }
         }
       },
@@ -76204,6 +76408,9 @@
               "type": "string"
             },
             "default": []
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
           }
         }
       },
@@ -76238,6 +76445,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "icon": {
+            "$ref": "#/components/schemas/UpdateAppRequestIcon"
           },
           "skip_draft_deletion": {
             "type": "boolean",
@@ -76304,6 +76514,9 @@
               "type": "string"
             }
           },
+          "icon": {
+            "$ref": "#/components/schemas/CreateAppRawSourceRequestIcon"
+          },
           "skip_draft_deletion": {
             "type": "boolean",
             "description": "When true (set by the CLI / git sync), deploying this app does not delete an existing user draft at the same path."
@@ -76343,6 +76556,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "icon": {
+            "$ref": "#/components/schemas/UpdateAppRawSourceRequestIcon"
           },
           "skip_draft_deletion": {
             "type": "boolean",
@@ -86216,6 +86432,10 @@
       "MintPreviewSdkToken200PlainResponseSchema": {
         "type": "string"
       },
+      "GetAppIcon200MediaResponseSchema": {
+        "type": "string",
+        "format": "binary"
+      },
       "GetAppHistoryByPath200ResponseSchema": {
         "type": "array",
         "items": {
@@ -90311,6 +90531,9 @@
             "type": "integer",
             "format": "int64"
           },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F"
+          },
           "agent_memory": {
             "description": "agent-only. The agent\u0027s \u0060memory\u0060 setting."
           },
@@ -90319,7 +90542,7 @@
             "description": "agent-only. Whether the agent is workspace-specific, which keeps it out of deploys to other workspaces."
           }
         },
-        "description": "A row in the merged runnables listing. \u0060type\u0060 is the discriminator;\nkind-specific fields (hash/language/kind for scripts, execution_mode/\nversion for apps, agent_memory/ws_specific for agents) are present only\nfor that kind. An agent is an \u0060ai_agent\u0060 resource whose description is\nreported as \u0060summary\u0060. \u0060edited_at\u0060 is the unified last-updated time (a\nscript\u0027s created_at, a flow/app/agent\u0027s edit time).\n"
+        "description": "A row in the merged runnables listing. \u0060type\u0060 is the discriminator;\nkind-specific fields (hash/language/kind for scripts, execution_mode/\nversion/icon for apps, agent_memory/ws_specific for agents) are present only\nfor that kind. An agent is an \u0060ai_agent\u0060 resource whose description is\nreported as \u0060summary\u0060. \u0060edited_at\u0060 is the unified last-updated time (a\nscript\u0027s created_at, a flow/app/agent\u0027s edit time).\n"
       },
       "CountRunnablesByOwner200ResponseCounts": {
         "type": "object",
@@ -91239,6 +91462,33 @@
           }
         }
       },
+      "CreateAppRequestIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+      },
       "CreateAppRawFormDataRequestApp": {
         "required": [
           "path",
@@ -91273,6 +91523,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "icon": {
+            "$ref": "#/components/schemas/CreateAppRawFormDataRequestAppIcon"
           },
           "skip_draft_deletion": {
             "type": "boolean",
@@ -91352,6 +91605,34 @@
           }
         }
       },
+      "UpdateAppRequestIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "Absent keeps the icon; null removes it.",
+        "nullable": true
+      },
       "CreateAppRawSourceRequestValue": {
         "required": [
           "files"
@@ -91414,6 +91695,33 @@
             "description": "Raw apps: author-declared scopes for the frontend SDK token. Takes effect only when \u0060sandbox\u0060 is also true \u2014 an unsandboxed bundle runs with the viewer\u0027s own session, so no token is advertised or minted for it and this list stays inert. On a sandboxed app a non-empty list lets viewers mint (after consenting) a short-lived token carrying their own identity restricted to these scopes, handed to the app bundle so \u0060windmill-client\u0060 calls run as the viewer. Must be a subset of the server\u0027s curated allowlist (jobs:run, jobs:read, users:read, resources:read, variables:read, flow_conversations:read, flow_conversations:write). Every such token can call whoami without consent, whether \u0060users:read\u0060 is declared or not.\n"
           }
         }
+      },
+      "CreateAppRawSourceRequestIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
       },
       "UpdateAppRawSourceRequestValue": {
         "required": [
@@ -91478,6 +91786,34 @@
           }
         }
       },
+      "UpdateAppRawSourceRequestIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "Absent keeps the icon; null removes it.",
+        "nullable": true
+      },
       "UpdateAppRawFormDataRequestApp": {
         "type": "object",
         "properties": {
@@ -91506,6 +91842,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "icon": {
+            "$ref": "#/components/schemas/UpdateAppRawFormDataRequestAppIcon"
           },
           "skip_draft_deletion": {
             "type": "boolean",
@@ -95854,6 +96193,9 @@
               "type": "string"
             },
             "default": []
+          },
+          "icon": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceAppsListGetResponses200ContentApplicationJsonSchemaItemsProperti378A45B718"
           },
           "is_draft": {
             "type": "boolean",
@@ -100466,6 +100808,33 @@
           }
         }
       },
+      "CreateAppRawFormDataRequestAppIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+      },
       "UpdateAppRequestPolicyTriggerables": {
         "type": "object",
         "additionalProperties": {
@@ -100579,6 +100948,34 @@
             "description": "Raw apps: author-declared scopes for the frontend SDK token. Takes effect only when \u0060sandbox\u0060 is also true \u2014 an unsandboxed bundle runs with the viewer\u0027s own session, so no token is advertised or minted for it and this list stays inert. On a sandboxed app a non-empty list lets viewers mint (after consenting) a short-lived token carrying their own identity restricted to these scopes, handed to the app bundle so \u0060windmill-client\u0060 calls run as the viewer. Must be a subset of the server\u0027s curated allowlist (jobs:run, jobs:read, users:read, resources:read, variables:read, flow_conversations:read, flow_conversations:write). Every such token can call whoami without consent, whether \u0060users:read\u0060 is declared or not.\n"
           }
         }
+      },
+      "UpdateAppRawFormDataRequestAppIcon": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+          },
+          "name": {
+            "type": "string",
+            "description": "Lucide icon name, kebab-case."
+          },
+          "color": {
+            "type": "string",
+            "description": "Background color, \u0060#rrggbb\u0060."
+          },
+          "src": {
+            "type": "string",
+            "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+          },
+          "hash": {
+            "type": "string"
+          }
+        },
+        "description": "Absent keeps the icon; null removes it.",
+        "nullable": true
       },
       "ExecuteComponentRequestRawCodeModules": {
         "type": "object",
@@ -110454,7 +110851,7 @@
       "PerPage": {
         "name": "per_page",
         "in": "query",
-        "description": "number of items to return for a given page (default 30, max 100)",
+        "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
         "schema": {
           "type": "integer"
         }
@@ -111224,6 +111621,10 @@
         "group": {
           "type": "string",
           "description": "The instance group name (when source is \u0027instance_group\u0027)"
+        },
+        "self_joined": {
+          "type": "boolean",
+          "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
         }
       }
     },
@@ -111234,6 +111635,10 @@
     "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProF9A3B0C1Bf": {
       "type": "string",
       "description": "The instance group name (when source is \u0027instance_group\u0027)"
+    },
+    "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaPro2Ca7D4Bd5A": {
+      "type": "boolean",
+      "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
     },
     "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaPro3Dfed4D3C5": {
       "type": "boolean"
@@ -117028,6 +117433,21 @@
       "default": []
     },
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoB1950976B4": {
+      "type": "string"
+    },
+    "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoFb577D763E": {
+      "type": "string",
+      "description": "Lucide icon name, kebab-case."
+    },
+    "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso4B906D0156": {
+      "type": "string",
+      "description": "Background color, \u0060#rrggbb\u0060."
+    },
+    "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso4A4E5E27Ce": {
+      "type": "string",
+      "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+    },
+    "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso10Ba4Cead6": {
       "type": "string"
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetParameters1Schema2E6Fea46D2": {
@@ -129599,6 +130019,9 @@
           "type": "integer",
           "format": "int64"
         },
+        "icon": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F"
+        },
         "agent_memory": {
           "description": "agent-only. The agent\u0027s \u0060memory\u0060 setting."
         },
@@ -129607,7 +130030,7 @@
           "description": "agent-only. Whether the agent is workspace-specific, which keeps it out of deploys to other workspaces."
         }
       },
-      "description": "A row in the merged runnables listing. \u0060type\u0060 is the discriminator;\nkind-specific fields (hash/language/kind for scripts, execution_mode/\nversion for apps, agent_memory/ws_specific for agents) are present only\nfor that kind. An agent is an \u0060ai_agent\u0060 resource whose description is\nreported as \u0060summary\u0060. \u0060edited_at\u0060 is the unified last-updated time (a\nscript\u0027s created_at, a flow/app/agent\u0027s edit time).\n"
+      "description": "A row in the merged runnables listing. \u0060type\u0060 is the discriminator;\nkind-specific fields (hash/language/kind for scripts, execution_mode/\nversion/icon for apps, agent_memory/ws_specific for agents) are present only\nfor that kind. An agent is an \u0060ai_agent\u0060 resource whose description is\nreported as \u0060summary\u0060. \u0060edited_at\u0060 is the unified last-updated time (a\nscript\u0027s created_at, a flow/app/agent\u0027s edit time).\n"
     },
     "ListableScript": {
       "required": [
@@ -130969,6 +131392,10 @@
         "group": {
           "type": "string",
           "description": "The instance group name (when source is \u0027instance_group\u0027)"
+        },
+        "self_joined": {
+          "type": "boolean",
+          "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
         }
       }
     },
@@ -138855,6 +139282,33 @@
         }
       }
     },
+    "AppIcon": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoBdb1F4F698"
+        },
+        "name": {
+          "type": "string",
+          "description": "Lucide icon name, kebab-case."
+        },
+        "color": {
+          "type": "string",
+          "description": "Background color, \u0060#rrggbb\u0060."
+        },
+        "src": {
+          "type": "string",
+          "description": "Base64 PNG, JPEG or WebP data URL, up to 64 KB."
+        },
+        "hash": {
+          "type": "string"
+        }
+      },
+      "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+    },
     "ListableApp": {
       "required": [
         "id",
@@ -138905,6 +139359,9 @@
             "type": "string"
           },
           "default": []
+        },
+        "icon": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceAppsListGetResponses200ContentApplicationJsonSchemaItemsProperti378A45B718"
         },
         "is_draft": {
           "type": "boolean",
@@ -139285,6 +139742,9 @@
             "type": "string"
           },
           "default": []
+        },
+        "icon": {
+          "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
         }
       }
     },
@@ -139359,6 +139819,9 @@
         },
         "viewer_email": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
+        },
+        "icon": {
+          "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
         }
       }
     },
@@ -148636,6 +149099,10 @@
     "MintPreviewSdkToken200PlainResponse": {
       "type": "string"
     },
+    "GetAppIcon200MediaResponse": {
+      "type": "string",
+      "format": "binary"
+    },
     "GetAppHistoryByPath200Response": {
       "type": "array",
       "items": {
@@ -153949,6 +154416,9 @@
             "type": "string"
           },
           "default": []
+        },
+        "icon": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceAppsListGetResponses200ContentApplicationJsonSchemaItemsProperti378A45B718"
         },
         "is_draft": {
           "type": "boolean",

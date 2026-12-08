@@ -150,7 +150,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Runnables.List
             [QueryParameter("path_start")]
             public string PathStart { get; set; }
 #endif
-            /// <summary>number of items to return for a given page (default 30, max 100)</summary>
+            /// <summary>number of items to return for a given page (default 1000, max 10000 on most listings)</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
             /// <summary>case-insensitive fuzzy match on &quot;summary (path)&quot;: the query is split into terms on runs of anything but ASCII letters, digits and apostrophes, and each of the first 8 must appear whole and in order, with anything in between. Terms past the 8th are ignored, so an over-long query matches more rows rather than fewer. Omitted or empty filters nothing; a query holding no ASCII-alphanumeric character at all (a lone space, &quot;_&quot;, or text in a non-Latin script) yields no terms and matches nothing, mirroring the homepage, whose matcher discards those queries too.</summary>

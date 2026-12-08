@@ -21,6 +21,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("app_path") is { } nullNodeAppPath && nullNodeAppPath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AppPath = null;
             if (parseNode.GetChildNode("expiration") is null) { _explicitNullValueExpiration = default!; _explicitNullProperties?.Remove("expiration"); }
             else if (parseNode.GetChildNode("expiration") is { } nullNodeExpiration && nullNodeExpiration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Expiration = null;
+            if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
+            else if (parseNode.GetChildNode("icon") is { } nullNodeIcon && nullNodeIcon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Icon = null;
             if (parseNode.GetChildNode("raw_app") is null) { _explicitNullValueRawApp = default!; _explicitNullProperties?.Remove("raw_app"); }
             else if (parseNode.GetChildNode("raw_app") is { } nullNodeRawApp && nullNodeRawApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RawApp = null;
             if (parseNode.GetChildNode("sandbox") is null) { _explicitNullValueSandbox = default!; _explicitNullProperties?.Remove("sandbox"); }
@@ -50,6 +52,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Expiration of the embed token.</summary>
         public DateTimeOffset? Expiration { get => _explicitNullValueExpiration; set { _explicitNullValueExpiration = value; AdditionalData?.Remove("expiration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiration"); else _explicitNullProperties?.Remove("expiration"); } }
         private DateTimeOffset? _explicitNullValueExpiration = default!;
+        /// <summary>The icon an app&apos;s author picks: a Lucide icon on a color, or an uploaded image.An image carries `src` where the image itself is sent or read whole (create, update,the full get) and `hash` where it is not (the app list, the lite get): the image isthen at `/apps/icon/{path}?v={hash}`. An update may name an image by `hash` alone toset the image the app stores under it: setting a Lucide icon keeps the stored image,and removing the icon (`null`) deletes it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C? _explicitNullValueIcon = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C _explicitNullValueIcon = default!;
+#endif
         /// <summary>Raw apps render single-iframe and skip the opaque-viewer indirection and the embed token entirely. A sandboxed one may still carry a token here: the viewer-scoped frontend SDK token, which is a different credential from the low-code embed token.</summary>
         public bool? RawApp { get => _explicitNullValueRawApp; set { _explicitNullValueRawApp = value; AdditionalData?.Remove("raw_app"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw_app"); else _explicitNullProperties?.Remove("raw_app"); } }
         private bool? _explicitNullValueRawApp = default!;
@@ -119,10 +131,11 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "app_path", n => { AppPath = n.GetStringValue(); } },
                 { "expiration", n => { Expiration = n.GetDateTimeOffsetValue(); } },
+                { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C.CreateFromDiscriminatorValue); } },
                 { "raw_app", n => { RawApp = n.GetBoolValue(); } },
                 { "sandbox", n => { Sandbox = n.GetBoolValue(); } },
                 { "sdk_scopes", n => { SdkScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -140,6 +153,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("app_path", AppPath);
             writer.WriteDateTimeOffsetValue("expiration", Expiration);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>("icon", Icon);
             writer.WriteBoolValue("raw_app", RawApp);
             writer.WriteBoolValue("sandbox", Sandbox);
             writer.WriteCollectionOfPrimitiveValues<string>("sdk_scopes", SdkScopes);

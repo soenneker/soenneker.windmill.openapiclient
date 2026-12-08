@@ -14,6 +14,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Get_data;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Get_latest_version;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.History;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.History_update;
+using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Icon;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List_paths_from_workspace_runnable;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List_search;
@@ -95,6 +96,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.History_update.History_updateRequestBuilder History_update
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.History_update.History_updateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The icon property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Icon.IconRequestBuilder Icon
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Icon.IconRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The list property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.List.ListRequestBuilder List

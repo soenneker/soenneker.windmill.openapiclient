@@ -89,7 +89,7 @@ namespace Soenneker.Windmill.OpenApiClient.Workers.List
             /// <summary>which page to return (start at 1, default 1)</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>number of items to return for a given page (default 30, max 100)</summary>
+            /// <summary>number of items to return for a given page (default 1000, max 10000 on most listings)</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
             /// <summary>number of seconds the worker must have had a last ping more recent of (default to 300)</summary>

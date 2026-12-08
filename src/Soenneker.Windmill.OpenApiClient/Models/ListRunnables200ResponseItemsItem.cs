@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Windmill.OpenApiClient.Models
 {
     /// <summary>
-    /// A row in the merged runnables listing. `type` is the discriminator;kind-specific fields (hash/language/kind for scripts, execution_mode/version for apps, agent_memory/ws_specific for agents) are present onlyfor that kind. An agent is an `ai_agent` resource whose description isreported as `summary`. `edited_at` is the unified last-updated time (ascript&apos;s created_at, a flow/app/agent&apos;s edit time).
+    /// A row in the merged runnables listing. `type` is the discriminator;kind-specific fields (hash/language/kind for scripts, execution_mode/version/icon for apps, agent_memory/ws_specific for agents) are present onlyfor that kind. An agent is an `ai_agent` resource whose description isreported as `summary`. `edited_at` is the unified last-updated time (ascript&apos;s created_at, a flow/app/agent&apos;s edit time).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListRunnables200ResponseItemsItem : IAdditionalDataHolder, IParsable
@@ -42,6 +42,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("has_deploy_errors") is { } nullNodeHasDeployErrors && nullNodeHasDeployErrors.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasDeployErrors = null;
             if (parseNode.GetChildNode("hash") is null) { _explicitNullValueHash = default!; _explicitNullProperties?.Remove("hash"); }
             else if (parseNode.GetChildNode("hash") is { } nullNodeHash && nullNodeHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hash = null;
+            if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
+            else if (parseNode.GetChildNode("icon") is { } nullNodeIcon && nullNodeIcon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Icon = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("inherited_labels") is null) { _explicitNullValueInheritedLabels = default!; _explicitNullProperties?.Remove("inherited_labels"); }
@@ -163,6 +165,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Hash { get => _explicitNullValueHash; set { _explicitNullValueHash = value; AdditionalData?.Remove("hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash"); else _explicitNullProperties?.Remove("hash"); } }
         private string _explicitNullValueHash = default!;
 #endif
+        /// <summary>The icon an app&apos;s author picks: a Lucide icon on a color, or an uploaded image.An image carries `src` where the image itself is sent or read whole (create, update,the full get) and `hash` where it is not (the app list, the lite get): the image isthen at `/apps/icon/{path}?v={hash}`. An update may name an image by `hash` alone toset the image the app stores under it: setting a Lucide icon keeps the stored image,and removing the icon (`null`) deletes it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F? _explicitNullValueIcon = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F _explicitNullValueIcon = default!;
+#endif
         /// <summary>The id property</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
@@ -283,7 +295,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(28)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "agent_memory", n => { AgentMemory = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "archived", n => { Archived = n.GetBoolValue(); } },
@@ -297,6 +309,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "extra_perms", n => { ExtraPerms = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListRunnables200ResponseItemsItemExtraPerms>(global::Soenneker.Windmill.OpenApiClient.Models.ListRunnables200ResponseItemsItemExtraPerms.CreateFromDiscriminatorValue); } },
                 { "has_deploy_errors", n => { HasDeployErrors = n.GetBoolValue(); } },
                 { "hash", n => { Hash = n.GetStringValue(); } },
+                { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "inherited_labels", n => { InheritedLabels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "is_draft", n => { IsDraft = n.GetBoolValue(); } },
@@ -334,6 +347,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListRunnables200ResponseItemsItemExtraPerms>("extra_perms", ExtraPerms);
             writer.WriteBoolValue("has_deploy_errors", HasDeployErrors);
             writer.WriteStringValue("hash", Hash);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceRunnablesListGetResponses200ContentApplicationJsonSchemaPropertieAe3781F41F>("icon", Icon);
             writer.WriteLongValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("inherited_labels", InheritedLabels);
             writer.WriteBoolValue("is_draft", IsDraft);

@@ -21,6 +21,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("domain") is { } nullNodeDomain && nullNodeDomain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Domain = null;
             if (parseNode.GetChildNode("group") is null) { _explicitNullValueGroup = default!; _explicitNullProperties?.Remove("group"); }
             else if (parseNode.GetChildNode("group") is { } nullNodeGroup && nullNodeGroup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Group = null;
+            if (parseNode.GetChildNode("self_joined") is null) { _explicitNullValueSelfJoined = default!; _explicitNullProperties?.Remove("self_joined"); }
+            else if (parseNode.GetChildNode("self_joined") is { } nullNodeSelfJoined && nullNodeSelfJoined.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SelfJoined = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
         }
@@ -47,6 +49,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Group { get => _explicitNullValueGroup; set { _explicitNullValueGroup = value; AdditionalData?.Remove("group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group"); else _explicitNullProperties?.Remove("group"); } }
         private string _explicitNullValueGroup = default!;
 #endif
+        /// <summary>False when another person added the user (source is &apos;manual&apos;); apps then render isolated for them unless they are an admin of the workspace or the app&apos;s author</summary>
+        public bool? SelfJoined { get => _explicitNullValueSelfJoined; set { _explicitNullValueSelfJoined = value; AdditionalData?.Remove("self_joined"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("self_joined"); else _explicitNullProperties?.Remove("self_joined"); } }
+        private bool? _explicitNullValueSelfJoined = default!;
         /// <summary>How the user was added to the workspace</summary>
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProE97E3D1E85? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProE97E3D1E85? _explicitNullValueSource = default!;
@@ -75,10 +80,11 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "domain", n => { Domain = n.GetStringValue(); } },
                 { "group", n => { Group = n.GetStringValue(); } },
+                { "self_joined", n => { SelfJoined = n.GetBoolValue(); } },
                 { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProE97E3D1E85>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
             };
         }
@@ -91,6 +97,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domain", Domain);
             writer.WriteStringValue("group", Group);
+            writer.WriteBoolValue("self_joined", SelfJoined);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProE97E3D1E85>("source", Source);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

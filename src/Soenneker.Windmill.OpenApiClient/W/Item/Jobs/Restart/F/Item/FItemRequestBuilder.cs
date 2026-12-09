@@ -100,7 +100,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Restart.F.Item
             [QueryParameter("include_header")]
             public string IncludeHeader { get; set; }
 #endif
-            /// <summary>make the run invisible to the the flow owner (default false)</summary>
+            /// <summary>make the restarted run invisible to the flow owner (a restarted flow preview keeps it as sent). A restart runs as its caller; for a deployed flow, a restart of one deployed visible to its runner only is invisible to its owner whatever this says, and a token scoped to specific runnables cannot set another value than the deployed one</summary>
             [QueryParameter("invisible_to_owner")]
             public bool? InvisibleToOwner { get; set; }
             /// <summary>The job id to assign to the created job. if missing, job is chosen randomly using the ULID scheme. If a job id already exists in the queue or as a completed job, the request to create one will fail (Bad Request)</summary>
@@ -115,7 +115,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Restart.F.Item
             /// <summary>schedule the script to execute in the number of seconds starting now</summary>
             [QueryParameter("scheduled_in_secs")]
             public int? ScheduledInSecs { get; set; }
-            /// <summary>Override the tag to use</summary>
+            /// <summary>Override the tag to use. A token scoped to specific runnables cannot set it on a run route.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("tag")]

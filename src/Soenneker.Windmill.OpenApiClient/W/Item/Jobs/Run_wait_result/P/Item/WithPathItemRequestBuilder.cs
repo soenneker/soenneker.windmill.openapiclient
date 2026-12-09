@@ -127,7 +127,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Run_wait_result.P.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPathItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl</summary>
+            /// <summary>Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cache_ttl")]
@@ -176,7 +176,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Run_wait_result.P.Item
             /// <summary>skip the preprocessor</summary>
             [QueryParameter("skip_preprocessor")]
             public bool? SkipPreprocessor { get; set; }
-            /// <summary>Override the tag to use</summary>
+            /// <summary>Override the tag to use. A token scoped to specific runnables cannot set it on a run route.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("tag")]
@@ -193,7 +193,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Run_wait_result.P.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPathItemRequestBuilderPostQueryParameters 
         {
-            /// <summary>Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl</summary>
+            /// <summary>Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cache_ttl")]
@@ -232,7 +232,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Run_wait_result.P.Item
             /// <summary>skip the preprocessor</summary>
             [QueryParameter("skip_preprocessor")]
             public bool? SkipPreprocessor { get; set; }
-            /// <summary>Override the tag to use</summary>
+            /// <summary>Override the tag to use. A token scoped to specific runnables cannot set it on a run route.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("tag")]

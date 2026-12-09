@@ -22961,14 +22961,19 @@ paths:
             type: string
             format: uuid
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: &ref_173
             type: string
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: &ref_174
             type: string
@@ -22993,7 +22998,13 @@ paths:
           schema: &ref_233
             type: string
         - name: invisible_to_owner
-          description: make the run invisible to the the script owner (default false)
+          description: >-
+            make the run invisible to the script owner. For a workspace script
+            (not a hub script), a run of one deployed visible to its runner only
+            is invisible to its owner whatever this says, and a run executing as
+            the on-behalf-of identity rather than the caller ignores it; a token
+            scoped to specific runnables cannot set another value than the
+            deployed one
           in: query
           schema:
             type: boolean
@@ -23036,13 +23047,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -23111,13 +23127,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -23785,13 +23806,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -23864,13 +23890,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -23944,13 +23975,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -24024,13 +24060,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -31062,7 +31103,9 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: job_id
@@ -31083,7 +31126,12 @@ paths:
           in: query
           schema: *ref_176
         - name: invisible_to_owner
-          description: make the run invisible to the the flow owner (default false)
+          description: >-
+            make the run invisible to the flow owner. For a deployed flow, a run
+            of one deployed visible to its runner only is invisible to its owner
+            whatever this says, and a run executing as the on-behalf-of identity
+            rather than the caller ignores it; a token scoped to specific
+            runnables cannot set another value than the deployed one
           in: query
           schema:
             type: boolean
@@ -31168,7 +31216,9 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: job_id
@@ -31189,7 +31239,12 @@ paths:
           in: query
           schema: *ref_176
         - name: invisible_to_owner
-          description: make the run invisible to the the flow owner (default false)
+          description: >-
+            make the run invisible to the flow owner. For a deployed flow, a run
+            of one deployed visible to its runner only is invisible to its owner
+            whatever this says, and a run executing as the on-behalf-of identity
+            rather than the caller ignores it; a token scoped to specific
+            runnables cannot set another value than the deployed one
           in: query
           schema:
             type: boolean
@@ -31371,7 +31426,9 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: job_id
@@ -31392,7 +31449,12 @@ paths:
           in: query
           schema: *ref_176
         - name: invisible_to_owner
-          description: make the run invisible to the the flow owner (default false)
+          description: >-
+            make the restarted run invisible to the flow owner (a restarted flow
+            preview keeps it as sent). A restart runs as its caller; for a
+            deployed flow, a restart of one deployed visible to its runner only
+            is invisible to its owner whatever this says, and a token scoped to
+            specific runnables cannot set another value than the deployed one
           in: query
           schema:
             type: boolean
@@ -31502,13 +31564,18 @@ paths:
           in: query
           schema: *ref_172
         - name: tag
-          description: Override the tag to use
+          description: >-
+            Override the tag to use. A token scoped to specific runnables cannot
+            set it on a run route.
           in: query
           schema: *ref_173
         - name: cache_ttl
           description: >-
             Override the cache time to live (in seconds). Can not be used to
-            disable caching, only override with a new cache ttl
+            disable caching, only override with a new cache ttl. A token scoped
+            to specific runnables cannot set it, and it is ignored for a
+            runnable that runs as its deployed on-behalf-of identity rather than
+            the caller.
           in: query
           schema: *ref_174
         - name: job_id
@@ -31538,7 +31605,12 @@ paths:
           in: query
           schema: *ref_176
         - name: invisible_to_owner
-          description: make the run invisible to the the script owner (default false)
+          description: >-
+            make the run invisible to the script owner. For a deployed script, a
+            run of one deployed visible to its runner only is invisible to its
+            owner whatever this says, and a run executing as the on-behalf-of
+            identity rather than the caller ignores it; a token scoped to
+            specific runnables cannot set another value than the deployed one
           in: query
           schema:
             type: boolean
@@ -55008,14 +55080,18 @@ components:
       schema: *ref_172
     WorkerTag:
       name: tag
-      description: Override the tag to use
+      description: >-
+        Override the tag to use. A token scoped to specific runnables cannot set
+        it on a run route.
       in: query
       schema: *ref_173
     CacheTtl:
       name: cache_ttl
       description: >-
         Override the cache time to live (in seconds). Can not be used to disable
-        caching, only override with a new cache ttl
+        caching, only override with a new cache ttl. A token scoped to specific
+        runnables cannot set it, and it is ignored for a runnable that runs as
+        its deployed on-behalf-of identity rather than the caller.
       in: query
       schema: *ref_174
     RunRetry:

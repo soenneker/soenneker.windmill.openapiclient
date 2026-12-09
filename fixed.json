@@ -17545,7 +17545,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -17553,7 +17553,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -17578,7 +17578,7 @@
           {
             "name": "invisible_to_owner",
             "in": "query",
-            "description": "make the run invisible to the the script owner (default false)",
+            "description": "make the run invisible to the script owner. For a workspace script (not a hub script), a run of one deployed visible to its runner only is invisible to its owner whatever this says, and a run executing as the on-behalf-of identity rather than the caller ignores it; a token scoped to specific runnables cannot set another value than the deployed one",
             "schema": {
               "type": "boolean"
             }
@@ -17659,7 +17659,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -17667,7 +17667,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -17765,7 +17765,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -17773,7 +17773,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -18613,7 +18613,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -18621,7 +18621,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -18728,7 +18728,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -18736,7 +18736,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -18842,7 +18842,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -18850,7 +18850,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -18957,7 +18957,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -18965,7 +18965,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -24966,7 +24966,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -24991,7 +24991,7 @@
           {
             "name": "invisible_to_owner",
             "in": "query",
-            "description": "make the run invisible to the the flow owner (default false)",
+            "description": "make the run invisible to the flow owner. For a deployed flow, a run of one deployed visible to its runner only is invisible to its owner whatever this says, and a run executing as the on-behalf-of identity rather than the caller ignores it; a token scoped to specific runnables cannot set another value than the deployed one",
             "schema": {
               "type": "boolean"
             }
@@ -25118,7 +25118,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -25143,7 +25143,7 @@
           {
             "name": "invisible_to_owner",
             "in": "query",
-            "description": "make the run invisible to the the flow owner (default false)",
+            "description": "make the run invisible to the flow owner. For a deployed flow, a run of one deployed visible to its runner only is invisible to its owner whatever this says, and a run executing as the on-behalf-of identity rather than the caller ignores it; a token scoped to specific runnables cannot set another value than the deployed one",
             "schema": {
               "type": "boolean"
             }
@@ -25312,7 +25312,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -25337,7 +25337,7 @@
           {
             "name": "invisible_to_owner",
             "in": "query",
-            "description": "make the run invisible to the the flow owner (default false)",
+            "description": "make the restarted run invisible to the flow owner (a restarted flow preview keeps it as sent). A restart runs as its caller; for a deployed flow, a restart of one deployed visible to its runner only is invisible to its owner whatever this says, and a token scoped to specific runnables cannot set another value than the deployed one",
             "schema": {
               "type": "boolean"
             }
@@ -25440,7 +25440,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Override the tag to use",
+            "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
             "schema": {
               "type": "string"
             }
@@ -25448,7 +25448,7 @@
           {
             "name": "cache_ttl",
             "in": "query",
-            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+            "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
             "schema": {
               "type": "string"
             }
@@ -25481,7 +25481,7 @@
           {
             "name": "invisible_to_owner",
             "in": "query",
-            "description": "make the run invisible to the the script owner (default false)",
+            "description": "make the run invisible to the script owner. For a deployed script, a run of one deployed visible to its runner only is invisible to its owner whatever this says, and a run executing as the on-behalf-of identity rather than the caller ignores it; a token scoped to specific runnables cannot set another value than the deployed one",
             "schema": {
               "type": "boolean"
             }
@@ -110909,7 +110909,7 @@
       "WorkerTag": {
         "name": "tag",
         "in": "query",
-        "description": "Override the tag to use",
+        "description": "Override the tag to use. A token scoped to specific runnables cannot set it on a run route.",
         "schema": {
           "type": "string"
         }
@@ -110917,7 +110917,7 @@
       "CacheTtl": {
         "name": "cache_ttl",
         "in": "query",
-        "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl",
+        "description": "Override the cache time to live (in seconds). Can not be used to disable caching, only override with a new cache ttl. A token scoped to specific runnables cannot set it, and it is ignored for a runnable that runs as its deployed on-behalf-of identity rather than the caller.",
         "schema": {
           "type": "string"
         }

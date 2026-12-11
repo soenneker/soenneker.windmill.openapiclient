@@ -19,6 +19,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("capabilities") is null) { _explicitNullValueCapabilities = default!; _explicitNullProperties?.Remove("capabilities"); }
             else if (parseNode.GetChildNode("capabilities") is { } nullNodeCapabilities && nullNodeCapabilities.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Capabilities = null;
+            if (parseNode.GetChildNode("hub") is null) { _explicitNullValueHub = default!; _explicitNullProperties?.Remove("hub"); }
+            else if (parseNode.GetChildNode("hub") is { } nullNodeHub && nullNodeHub.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hub = null;
             if (parseNode.GetChildNode("label") is null) { _explicitNullValueLabel = default!; _explicitNullProperties?.Remove("label"); }
             else if (parseNode.GetChildNode("label") is { } nullNodeLabel && nullNodeLabel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Label = null;
             if (parseNode.GetChildNode("mcp") is null) { _explicitNullValueMcp = default!; _explicitNullProperties?.Remove("mcp"); }
@@ -42,6 +44,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B Capabilities { get => _explicitNullValueCapabilities; set { _explicitNullValueCapabilities = value; AdditionalData?.Remove("capabilities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("capabilities"); else _explicitNullProperties?.Remove("capabilities"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B _explicitNullValueCapabilities = default!;
+#endif
+        /// <summary>What members of a role without `code` may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. `all` is every integration at `write`, those the Hub adds later included, like a list with `*` at `write`; a list allows its integrations; `{}` allows nothing. Unset falls through to the layer below, and with none set the role allows nothing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040? Hub { get => _explicitNullValueHub; set { _explicitNullValueHub = value; AdditionalData?.Remove("hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hub"); else _explicitNullProperties?.Remove("hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040? _explicitNullValueHub = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040 Hub { get => _explicitNullValueHub; set { _explicitNullValueHub = value; AdditionalData?.Remove("hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hub"); else _explicitNullProperties?.Remove("hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040 _explicitNullValueHub = default!;
 #endif
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -102,9 +114,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B.CreateFromDiscriminatorValue); } },
+                { "hub", n => { Hub = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040.CreateFromDiscriminatorValue); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "mcp", n => { Mcp = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -120,6 +133,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert55Ebe2Df8B>("capabilities", Capabilities);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040>("hub", Hub);
             writer.WriteStringValue("label", Label);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9>("mcp", Mcp);
             writer.WriteStringValue("name", Name);

@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Embed_token.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSecretItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/embed_token/{secret}{?sdk_consent*}", pathParameters)
+        public WithSecretItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/embed_token/{secret}{?isolate*,sdk_consent*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Embed_token.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSecretItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/embed_token/{secret}{?sdk_consent*}", rawUrl)
+        public WithSecretItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/apps_u/embed_token/{secret}{?isolate*,sdk_consent*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,6 +85,9 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps_u.Embed_token.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithSecretItemRequestBuilderGetQueryParameters 
         {
+            /// <summary>The viewer declined the trust prompt: render the app isolated even where its policy would run it with the viewer&apos;s session.</summary>
+            [QueryParameter("isolate")]
+            public bool? Isolate { get; set; }
             /// <summary>Raw apps: the viewer confirmed the frontend-SDK permissions consent banner, so the viewer-scoped SDK token may actually be minted. Without it the response only advertises the declared sdk_scopes.</summary>
             [QueryParameter("sdk_consent")]
             public bool? SdkConsent { get; set; }

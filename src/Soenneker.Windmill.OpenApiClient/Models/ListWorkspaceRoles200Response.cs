@@ -19,6 +19,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("custom_roles_enabled") is null) { _explicitNullValueCustomRolesEnabled = default!; _explicitNullProperties?.Remove("custom_roles_enabled"); }
             else if (parseNode.GetChildNode("custom_roles_enabled") is { } nullNodeCustomRolesEnabled && nullNodeCustomRolesEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomRolesEnabled = null;
+            if (parseNode.GetChildNode("instance_hub") is null) { _explicitNullValueInstanceHub = default!; _explicitNullProperties?.Remove("instance_hub"); }
+            else if (parseNode.GetChildNode("instance_hub") is { } nullNodeInstanceHub && nullNodeInstanceHub.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceHub = null;
             if (parseNode.GetChildNode("instance_mcp") is null) { _explicitNullValueInstanceMcp = default!; _explicitNullProperties?.Remove("instance_mcp"); }
             else if (parseNode.GetChildNode("instance_mcp") is { } nullNodeInstanceMcp && nullNodeInstanceMcp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceMcp = null;
             if (parseNode.GetChildNode("my_capabilities") is null) { _explicitNullValueMyCapabilities = default!; _explicitNullProperties?.Remove("my_capabilities"); }
@@ -36,6 +38,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Whether this workspace may add roles of its own.</summary>
         public bool? CustomRolesEnabled { get => _explicitNullValueCustomRolesEnabled; set { _explicitNullValueCustomRolesEnabled = value; AdditionalData?.Remove("custom_roles_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_roles_enabled"); else _explicitNullProperties?.Remove("custom_roles_enabled"); } }
         private bool? _explicitNullValueCustomRolesEnabled = default!;
+        /// <summary>The instance&apos;s own Hub setting of each role that has one. In `roles` a workspace override replaces it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub? InstanceHub { get => _explicitNullValueInstanceHub; set { _explicitNullValueInstanceHub = value; AdditionalData?.Remove("instance_hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_hub"); else _explicitNullProperties?.Remove("instance_hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub? _explicitNullValueInstanceHub = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub InstanceHub { get => _explicitNullValueInstanceHub; set { _explicitNullValueInstanceHub = value; AdditionalData?.Remove("instance_hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_hub"); else _explicitNullProperties?.Remove("instance_hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub _explicitNullValueInstanceHub = default!;
+#endif
         /// <summary>The instance&apos;s own MCP limit of each role that has one (EE). In `roles` a workspace override replaces it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,9 +121,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "custom_roles_enabled", n => { CustomRolesEnabled = n.GetBoolValue(); } },
+                { "instance_hub", n => { InstanceHub = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub>(global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub.CreateFromDiscriminatorValue); } },
                 { "instance_mcp", n => { InstanceMcp = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceMcp>(global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceMcp.CreateFromDiscriminatorValue); } },
                 { "my_capabilities", n => { MyCapabilities = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertA2E56F6Ff2>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertA2E56F6Ff2.CreateFromDiscriminatorValue); } },
                 { "my_role", n => { MyRole = n.GetStringValue(); } },
@@ -127,6 +140,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("custom_roles_enabled", CustomRolesEnabled);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceHub>("instance_hub", InstanceHub);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceRoles200ResponseInstanceMcp>("instance_mcp", InstanceMcp);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertA2E56F6Ff2>("my_capabilities", MyCapabilities);
             writer.WriteStringValue("my_role", MyRole);

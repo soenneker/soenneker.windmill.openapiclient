@@ -23,6 +23,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("expiration") is { } nullNodeExpiration && nullNodeExpiration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Expiration = null;
             if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
             else if (parseNode.GetChildNode("icon") is { } nullNodeIcon && nullNodeIcon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Icon = null;
+            if (parseNode.GetChildNode("moved_to") is null) { _explicitNullValueMovedTo = default!; _explicitNullProperties?.Remove("moved_to"); }
+            else if (parseNode.GetChildNode("moved_to") is { } nullNodeMovedTo && nullNodeMovedTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MovedTo = null;
             if (parseNode.GetChildNode("raw_app") is null) { _explicitNullValueRawApp = default!; _explicitNullProperties?.Remove("raw_app"); }
             else if (parseNode.GetChildNode("raw_app") is { } nullNodeRawApp && nullNodeRawApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RawApp = null;
             if (parseNode.GetChildNode("sandbox") is null) { _explicitNullValueSandbox = default!; _explicitNullProperties?.Remove("sandbox"); }
@@ -31,6 +33,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("sdk_scopes") is { } nullNodeSdkScopes && nullNodeSdkScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SdkScopes = null;
             if (parseNode.GetChildNode("token") is null) { _explicitNullValueToken = default!; _explicitNullProperties?.Remove("token"); }
             else if (parseNode.GetChildNode("token") is { } nullNodeToken && nullNodeToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Token = null;
+            if (parseNode.GetChildNode("trust_prompt") is null) { _explicitNullValueTrustPrompt = default!; _explicitNullProperties?.Remove("trust_prompt"); }
+            else if (parseNode.GetChildNode("trust_prompt") is { } nullNodeTrustPrompt && nullNodeTrustPrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TrustPrompt = null;
             if (parseNode.GetChildNode("viewer_email") is null) { _explicitNullValueViewerEmail = default!; _explicitNullProperties?.Remove("viewer_email"); }
             else if (parseNode.GetChildNode("viewer_email") is { } nullNodeViewerEmail && nullNodeViewerEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewerEmail = null;
             if (parseNode.GetChildNode("workspace_id") is null) { _explicitNullValueWorkspaceId = default!; _explicitNullProperties?.Remove("workspace_id"); }
@@ -62,6 +66,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C _explicitNullValueIcon = default!;
 #endif
+        /// <summary>On Windmill Cloud, asked for an anonymous app off the public app domain: the domain the app is served from, and nothing else is set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MovedTo { get => _explicitNullValueMovedTo; set { _explicitNullValueMovedTo = value; AdditionalData?.Remove("moved_to"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moved_to"); else _explicitNullProperties?.Remove("moved_to"); } }
+        private string? _explicitNullValueMovedTo = default!;
+#nullable restore
+#else
+        public string MovedTo { get => _explicitNullValueMovedTo; set { _explicitNullValueMovedTo = value; AdditionalData?.Remove("moved_to"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moved_to"); else _explicitNullProperties?.Remove("moved_to"); } }
+        private string _explicitNullValueMovedTo = default!;
+#endif
         /// <summary>Raw apps render single-iframe and skip the opaque-viewer indirection and the embed token entirely. A sandboxed one may still carry a token here: the viewer-scoped frontend SDK token, which is a different credential from the low-code embed token.</summary>
         public bool? RawApp { get => _explicitNullValueRawApp; set { _explicitNullValueRawApp = value; AdditionalData?.Remove("raw_app"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw_app"); else _explicitNullProperties?.Remove("raw_app"); } }
         private bool? _explicitNullValueRawApp = default!;
@@ -88,7 +102,17 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }
         private string _explicitNullValueToken = default!;
 #endif
-        /// <summary>The caller&apos;s own email, returned alongside sdk_scopes so the viewer can key its stored &quot;do not ask again&quot; per person.</summary>
+        /// <summary>Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.906.0 its code runs, or to open it isolated.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75? TrustPrompt { get => _explicitNullValueTrustPrompt; set { _explicitNullValueTrustPrompt = value; AdditionalData?.Remove("trust_prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_prompt"); else _explicitNullProperties?.Remove("trust_prompt"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75? _explicitNullValueTrustPrompt = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 TrustPrompt { get => _explicitNullValueTrustPrompt; set { _explicitNullValueTrustPrompt = value; AdditionalData?.Remove("trust_prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_prompt"); else _explicitNullProperties?.Remove("trust_prompt"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 _explicitNullValueTrustPrompt = default!;
+#endif
+        /// <summary>The caller&apos;s own email, returned alongside sdk_scopes and trust_prompt so the viewer can key its stored answer per person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ViewerEmail { get => _explicitNullValueViewerEmail; set { _explicitNullValueViewerEmail = value; AdditionalData?.Remove("viewer_email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewer_email"); else _explicitNullProperties?.Remove("viewer_email"); } }
@@ -131,15 +155,17 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "app_path", n => { AppPath = n.GetStringValue(); } },
                 { "expiration", n => { Expiration = n.GetDateTimeOffsetValue(); } },
                 { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C.CreateFromDiscriminatorValue); } },
+                { "moved_to", n => { MovedTo = n.GetStringValue(); } },
                 { "raw_app", n => { RawApp = n.GetBoolValue(); } },
                 { "sandbox", n => { Sandbox = n.GetBoolValue(); } },
                 { "sdk_scopes", n => { SdkScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
+                { "trust_prompt", n => { TrustPrompt = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75.CreateFromDiscriminatorValue); } },
                 { "viewer_email", n => { ViewerEmail = n.GetStringValue(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetStringValue(); } },
             };
@@ -154,10 +180,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("app_path", AppPath);
             writer.WriteDateTimeOffsetValue("expiration", Expiration);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>("icon", Icon);
+            writer.WriteStringValue("moved_to", MovedTo);
             writer.WriteBoolValue("raw_app", RawApp);
             writer.WriteBoolValue("sandbox", Sandbox);
             writer.WriteCollectionOfPrimitiveValues<string>("sdk_scopes", SdkScopes);
             writer.WriteStringValue("token", Token);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75>("trust_prompt", TrustPrompt);
             writer.WriteStringValue("viewer_email", ViewerEmail);
             writer.WriteStringValue("workspace_id", WorkspaceId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Query_hub_scriptsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/embeddings/query_hub_scripts?text={text}{&app*,kind*,limit*}", pathParameters)
+        public Query_hub_scriptsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/embeddings/query_hub_scripts?text={text}{&allowed*,app*,kind*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Query_hub_scriptsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/embeddings/query_hub_scripts?text={text}{&app*,kind*,limit*}", rawUrl)
+        public Query_hub_scriptsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/embeddings/query_hub_scripts?text={text}{&allowed*,app*,kind*,limit*}", rawUrl)
         {
         }
         /// <summary>
@@ -86,6 +86,16 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Query_hub_scriptsRequestBuilderGetQueryParameters 
         {
+            /// <summary>a role&apos;s Hub list as JSON, {&quot;&lt;integration&gt;&quot; | &quot;*&quot;: &quot;none&quot; | &quot;read&quot; | &quot;write&quot;}, &quot;*&quot; being the level of every integration it does not name; returns only the scripts it allows, a &quot;read&quot; integration admitting only read-only scripts</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("allowed")]
+            public string? Allowed { get; set; }
+#nullable restore
+#else
+            [QueryParameter("allowed")]
+            public string Allowed { get; set; }
+#endif
             /// <summary>query scripts app</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

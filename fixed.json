@@ -14908,6 +14908,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "isolate",
+            "in": "query",
+            "description": "The viewer declined the trust prompt: render the app isolated even where its policy would run it with the viewer\u0027s session.\n",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -15048,6 +15056,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "allowed",
+            "in": "query",
+            "description": "a role\u0027s Hub list as JSON, {\u0022\u003Cintegration\u003E\u0022 | \u0022*\u0022: \u0022none\u0022 | \u0022read\u0022 | \u0022write\u0022}, \u0022*\u0022 being the level of every integration it does not name; returns only the scripts it allows, a \u0022read\u0022 integration admitting only read-only scripts. A Hub that predates it ignores it; one up to windmillhub#245 must be updated to windmillhub#250, since it reads \u0022*\u0022 as an integration name and refuses \u0022none\u0022",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -15101,6 +15117,14 @@
             "name": "app",
             "in": "query",
             "description": "query scripts app",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allowed",
+            "in": "query",
+            "description": "a role\u0027s Hub list as JSON, {\u0022\u003Cintegration\u003E\u0022 | \u0022*\u0022: \u0022none\u0022 | \u0022read\u0022 | \u0022write\u0022}, \u0022*\u0022 being the level of every integration it does not name; returns only the scripts it allows, a \u0022read\u0022 integration admitting only read-only scripts",
             "schema": {
               "type": "string"
             }
@@ -21985,6 +22009,14 @@
             "schema": {
               "$ref": "#/components/schemas/ListAiUsageScopeParameter"
             }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "description": "only the browser AI chat\u0027s usage, or only AI agent and decision steps\u0027; both when omitted",
+            "schema": {
+              "$ref": "#/components/schemas/ListAiUsageSourceParameter"
+            }
           }
         ],
         "responses": {
@@ -23177,6 +23209,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "isolate",
+            "in": "query",
+            "description": "The viewer declined the trust prompt: render the app isolated even where its policy would run it with the viewer\u0027s session.\n",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -23585,6 +23625,14 @@
             "name": "sdk_consent",
             "in": "query",
             "description": "Raw apps: the viewer confirmed the frontend-SDK permissions consent banner, so the viewer-scoped SDK token may actually be minted. Without it the response only advertises the declared sdk_scopes.\n",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "isolate",
+            "in": "query",
+            "description": "The viewer declined the trust prompt: render the app isolated even where its policy would run it with the viewer\u0027s session.\n",
             "schema": {
               "type": "boolean"
             }
@@ -46698,7 +46746,7 @@
           },
           "self_joined": {
             "type": "boolean",
-            "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
+            "description": "False when another person added the user (source is \u0027manual\u0027)"
           }
         },
         "nullable": true
@@ -47219,6 +47267,9 @@
           },
           "capabilities": {
             "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspacesC1A63377C4"
+          },
+          "hub": {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E"
           }
         }
       },
@@ -47452,6 +47503,60 @@
           }
         },
         "description": "Pages a role sees. Not enforced."
+      },
+      "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+          },
+          {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84EOneOf2"
+          }
+        ],
+        "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
+      },
+      "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E": {
+        "enum": [
+          "all"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            }
+          ]
+        }
+      },
+      "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6": {
+        "enum": [
+          "none",
+          "read",
+          "write"
+        ],
+        "type": "string",
+        "description": "What a role without code may do with the Hub scripts of one integration. \u0060read\u0060 allows only the scripts an approver marked read-only on the Hub; \u0060write\u0060 implies \u0060read\u0060; \u0060none\u0060 excludes an integration under a \u0060*\u0060 default.",
+        "x-ms-enum": {
+          "name": "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "read",
+              "name": "Read"
+            },
+            {
+              "value": "write",
+              "name": "Write"
+            }
+          ]
+        }
       },
       "YamlPathsWWorkspaceWorkspacesCreateWorkspaceForkBranchPostRequestBodyContentApplicati975Ee24457": {
         "required": [
@@ -48326,6 +48431,9 @@
           "mcp": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9"
           },
+          "hub": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040"
+          },
           "source": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3"
           },
@@ -48444,6 +48552,17 @@
           ]
         }
       },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+          },
+          {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040OneOf2"
+          }
+        ],
+        "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
+      },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3": {
         "enum": [
           "instance",
@@ -48476,6 +48595,9 @@
           },
           "mcp": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB931Eaf9D4"
+          },
+          "hub": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC3C2Ffe94F"
           }
         }
       },
@@ -48594,6 +48716,17 @@
         },
         "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
       },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC3C2Ffe94F": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+          },
+          {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC3C2Ffe94FOneOf2"
+          }
+        ],
+        "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
+      },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264": {
         "required": [
           "access"
@@ -48624,6 +48757,17 @@
           }
         },
         "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+          },
+          {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8OneOf2"
+          }
+        ],
+        "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
       },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert89017233Ac": {
         "type": "string",
@@ -49520,6 +49664,13 @@
           }
         },
         "description": "Read-only. Present when the workspace has no AI provider of its own and is running on Windmill\u0027s free tier. Ignored on write."
+      },
+      "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "nullable": true
       },
       "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaCee449D032": {
         "required": [
@@ -54994,7 +55145,25 @@
       },
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0": {
         "type": "string",
-        "description": "The caller\u0027s own email, returned alongside sdk_scopes so the viewer can key its stored \u0022do not ask again\u0022 per person.\n",
+        "description": "The caller\u0027s own email, returned alongside sdk_scopes and trust_prompt so the viewer can key its stored answer per person.\n",
+        "nullable": true
+      },
+      "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75": {
+        "required": [
+          "version",
+          "deployed_by"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The live app version; an answer is remembered per version."
+          },
+          "deployed_by": {
+            "type": "string"
+          }
+        },
+        "description": "Set when the app runs with this viewer\u0027s session and the viewer did not deploy its live version: 1.906.0 its code runs, or to open it isolated.\n",
         "nullable": true
       },
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C": {
@@ -55023,6 +55192,11 @@
           }
         },
         "description": "The icon an app\u0027s author picks: a Lucide icon on a color, or an uploaded image.\nAn image carries \u0060src\u0060 where the image itself is sent or read whole (create, update,\nthe full get) and \u0060hash\u0060 where it is not (the app list, the lite get): the image is\nthen at \u0060/apps/icon/{path}?v={hash}\u0060. An update may name an image by \u0060hash\u0060 alone to\nset the image the app stores under it: setting a Lucide icon keeps the stored image,\nand removing the icon (\u0060null\u0060) deletes it.\n"
+      },
+      "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0": {
+        "type": "string",
+        "description": "On Windmill Cloud, asked for an anonymous app off the public app domain: the domain the app is served from, and nothing else is set.\n",
+        "nullable": true
       },
       "YamlPathsWWorkspaceScriptsListGetResponses200ContentApplicationJsonSchemaItemsPrope72D7Ef54E1": {
         "enum": [
@@ -57005,6 +57179,27 @@
             {
               "value": "cloudflare",
               "name": "Cloudflare"
+            }
+          ]
+        }
+      },
+      "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck08Ea1E1Aa4": {
+        "enum": [
+          "chat",
+          "agent"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck08Ea1E1Aa4",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "chat",
+              "name": "Chat"
+            },
+            {
+              "value": "agent",
+              "name": "Agent"
             }
           ]
         }
@@ -66803,6 +66998,10 @@
           "is_service_account": {
             "type": "boolean"
           },
+          "has_instance_account": {
+            "type": "boolean",
+            "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+          },
           "non_member": {
             "type": "boolean",
             "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -67629,7 +67828,12 @@
           "instance_banner": {},
           "accent_color": {},
           "api_base_url": {},
-          "api_base_url_applies_to": {}
+          "api_base_url_applies_to": {},
+          "public_app_domain": {
+            "type": "string",
+            "description": "on Windmill Cloud, the domain anonymous apps are served from (PUBLIC_APP_DOMAIN), null elsewhere",
+            "nullable": true
+          }
         }
       },
       "GetClientIpTrust200Response": {
@@ -68658,6 +68862,10 @@
           "is_service_account": {
             "type": "boolean"
           },
+          "has_instance_account": {
+            "type": "boolean",
+            "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+          },
           "non_member": {
             "type": "boolean",
             "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -69072,6 +69280,10 @@
           "is_service_account": {
             "type": "boolean"
           },
+          "has_instance_account": {
+            "type": "boolean",
+            "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+          },
           "non_member": {
             "type": "boolean",
             "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -69157,6 +69369,7 @@
           "roles",
           "overrides",
           "instance_mcp",
+          "instance_hub",
           "custom_roles_enabled",
           "my_capabilities"
         ],
@@ -69173,6 +69386,9 @@
           },
           "instance_mcp": {
             "$ref": "#/components/schemas/ListWorkspaceRoles200ResponseInstanceMcp"
+          },
+          "instance_hub": {
+            "$ref": "#/components/schemas/ListWorkspaceRoles200ResponseInstanceHub"
           },
           "custom_roles_enabled": {
             "type": "boolean",
@@ -69804,6 +70020,9 @@
           "free_tier": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C"
           },
+          "custom_ai_reasoning_levels": {
+            "$ref": "#/components/schemas/EditCopilotConfigRequestCustomAiReasoningLevels"
+          },
           "model_pricing": {
             "$ref": "#/components/schemas/EditCopilotConfigRequestModelPricing"
           },
@@ -69939,6 +70158,9 @@
           },
           "free_tier": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C"
+          },
+          "custom_ai_reasoning_levels": {
+            "$ref": "#/components/schemas/GetCopilotInfo200ResponseCustomAiReasoningLevels"
           },
           "model_pricing": {
             "$ref": "#/components/schemas/GetCopilotInfo200ResponseModelPricing"
@@ -72833,8 +73055,14 @@
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
           },
+          "trust_prompt": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+          },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
+          },
+          "moved_to": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
           }
         }
       },
@@ -76107,8 +76335,14 @@
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
           },
+          "trust_prompt": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+          },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
+          },
+          "moved_to": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
           }
         }
       },
@@ -76336,8 +76570,14 @@
           "viewer_email": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
           },
+          "trust_prompt": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+          },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
+          },
+          "moved_to": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
           }
         }
       },
@@ -88436,6 +88676,13 @@
         },
         "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
       },
+      "ListWorkspaceRoles200ResponseInstanceHub": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8"
+        },
+        "description": "The instance\u0027s own Hub setting of each role that has one. In \u0060roles\u0060 a workspace override replaces it."
+      },
       "GetPublicSettings200ResponseLargeFileStorage": {
         "type": "object",
         "properties": {
@@ -88546,6 +88793,9 @@
           },
           "free_tier": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C"
+          },
+          "custom_ai_reasoning_levels": {
+            "$ref": "#/components/schemas/GetSettings200ResponseAiConfigCustomAiReasoningLevels"
           },
           "model_pricing": {
             "$ref": "#/components/schemas/GetSettings200ResponseAiConfigModelPricing"
@@ -88898,6 +89148,14 @@
           "type": "integer"
         }
       },
+      "EditCopilotConfigRequestCustomAiReasoningLevels": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+        },
+        "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+        "readOnly": true
+      },
       "EditCopilotConfigRequestModelPricing": {
         "type": "object",
         "additionalProperties": {
@@ -88936,6 +89194,9 @@
           },
           "free_tier": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C"
+          },
+          "custom_ai_reasoning_levels": {
+            "$ref": "#/components/schemas/EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels"
           },
           "model_pricing": {
             "$ref": "#/components/schemas/EditCopilotConfig200ResponseEffectiveAiConfigModelPricing"
@@ -89056,6 +89317,14 @@
           "minimum": 1,
           "type": "integer"
         }
+      },
+      "GetCopilotInfo200ResponseCustomAiReasoningLevels": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+        },
+        "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+        "readOnly": true
       },
       "GetCopilotInfo200ResponseModelPricing": {
         "type": "object",
@@ -89280,7 +89549,8 @@
           "timestamp",
           "name",
           "code_up",
-          "status"
+          "status",
+          "modified_since_run"
         ],
         "type": "object",
         "properties": {
@@ -89311,6 +89581,10 @@
             "type": "integer",
             "description": "when not run, the earliest pending migration that must be applied first; when run, the latest applied migration that must be rolled back first",
             "format": "int64"
+          },
+          "modified_since_run": {
+            "type": "boolean",
+            "description": "ran, and its up SQL has been rewritten since, so this data table ran an earlier version of it"
           }
         }
       },
@@ -90050,6 +90324,10 @@
           },
           "views": {
             "type": "number"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the Hub marks the script read-only. Absent from a Hub that predates the flag."
           }
         }
       },
@@ -91099,6 +91377,8 @@
       "ListAiUsage200ResponseBucketsItem": {
         "required": [
           "key",
+          "source",
+          "agent",
           "provider",
           "model",
           "input_tokens",
@@ -91111,7 +91391,14 @@
         "properties": {
           "key": {
             "type": "string",
-            "description": "the grouped dimension\u0027s value; empty when grouping by model"
+            "description": "the grouped dimension\u0027s value (the step, when grouping by agent); empty when grouping by model"
+          },
+          "source": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck08Ea1E1Aa4"
+          },
+          "agent": {
+            "type": "string",
+            "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
           },
           "provider": {
             "type": "string"
@@ -94352,6 +94639,10 @@
           "is_service_account": {
             "type": "boolean"
           },
+          "has_instance_account": {
+            "type": "boolean",
+            "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+          },
           "non_member": {
             "type": "boolean",
             "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -95104,6 +95395,7 @@
           "summary",
           "app",
           "kind",
+          "read_only",
           "score"
         ],
         "type": "object",
@@ -95128,6 +95420,10 @@
           },
           "kind": {
             "$ref": "#/components/schemas/QueryHubScripts200ResponseItemKind"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the Hub marks the script read-only. False when the Hub does not say."
           },
           "score": {
             "type": "number"
@@ -100447,6 +100743,14 @@
           "type": "integer"
         }
       },
+      "GetSettings200ResponseAiConfigCustomAiReasoningLevels": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+        },
+        "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+        "readOnly": true
+      },
       "GetSettings200ResponseAiConfigModelPricing": {
         "type": "object",
         "additionalProperties": {
@@ -100517,6 +100821,14 @@
           "minimum": 1,
           "type": "integer"
         }
+      },
+      "EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+        },
+        "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+        "readOnly": true
       },
       "EditCopilotConfig200ResponseEffectiveAiConfigModelPricing": {
         "type": "object",
@@ -105973,7 +106285,8 @@
         "enum": [
           "day",
           "user",
-          "model"
+          "model",
+          "agent"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -105991,6 +106304,10 @@
             {
               "value": "model",
               "name": "Model"
+            },
+            {
+              "value": "agent",
+              "name": "Agent"
             }
           ]
         }
@@ -106012,6 +106329,27 @@
             {
               "value": "self",
               "name": "Self"
+            }
+          ]
+        }
+      },
+      "ListAiUsageSourceParameter": {
+        "enum": [
+          "chat",
+          "agent"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListAiUsageSourceParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "chat",
+              "name": "Chat"
+            },
+            {
+              "value": "agent",
+              "name": "Agent"
             }
           ]
         }
@@ -107854,6 +108192,34 @@
             "aidecision": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro523C33FabfOneOf10"
           }
         }
+      },
+      "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84EOneOf2": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+        },
+        "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040OneOf2": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+        },
+        "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC3C2Ffe94FOneOf2": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+        },
+        "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
+      },
+      "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8OneOf2": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+        },
+        "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
       },
       "NativeKubernetesAutoscalingHealthcheck400PlainResponseSchemaError": {
         "type": "object",
@@ -110816,6 +111182,14 @@
           "type": "boolean"
         }
       },
+      "EmbedIsolate": {
+        "name": "isolate",
+        "in": "query",
+        "description": "The viewer declined the trust prompt: render the app isolated even where its policy would run it with the viewer\u0027s session.\n",
+        "schema": {
+          "type": "boolean"
+        }
+      },
       "PathId": {
         "name": "id",
         "in": "path",
@@ -111624,7 +111998,7 @@
         },
         "self_joined": {
           "type": "boolean",
-          "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
+          "description": "False when another person added the user (source is \u0027manual\u0027)"
         }
       }
     },
@@ -111638,10 +112012,14 @@
     },
     "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaPro2Ca7D4Bd5A": {
       "type": "boolean",
-      "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
+      "description": "False when another person added the user (source is \u0027manual\u0027)"
     },
     "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaPro3Dfed4D3C5": {
       "type": "boolean"
+    },
+    "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProA61D0A4244": {
+      "type": "boolean",
+      "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
     },
     "YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaPro5Caa0F7A84": {
       "type": "boolean",
@@ -112174,6 +112552,13 @@
     },
     "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces34756469D6": {
       "type": "boolean"
+    },
+    "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces527B0F05E4": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+      },
+      "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
     },
     "YamlPathsWorkspacesCreatePostRequestBodyContentApplicationJsonSchemaPropertiesId4D8C51D308": {
       "type": "string"
@@ -112788,6 +113173,13 @@
       },
       "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
     },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertF376Eed1Fa": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8"
+      },
+      "description": "The instance\u0027s own Hub setting of each role that has one. In \u0060roles\u0060 a workspace override replaces it."
+    },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert8Fd1B4500F": {
       "type": "boolean",
       "description": "Whether this workspace may add roles of its own."
@@ -113104,6 +113496,17 @@
     "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema89686D10F6": {
       "type": "number",
       "description": "Fraction of the grant consumed, 0 to 1."
+    },
+    "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaC78F04F4C6": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+      },
+      "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+      "readOnly": true
+    },
+    "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema3A73665Cb6": {
+      "type": "string"
     },
     "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema35D17Ccb92": {
       "type": "object",
@@ -114109,6 +114512,10 @@
       "type": "integer",
       "description": "when not run, the earliest pending migration that must be applied first; when run, the latest applied migration that must be rolled back first",
       "format": "int64"
+    },
+    "YamlPathsWWorkspaceWorkspacesDatatableMigrationsStatusDatatableNameGetResponses200C322A0A43F": {
+      "type": "boolean",
+      "description": "ran, and its up SQL has been rewritten since, so this data table ran an earlier version of it"
     },
     "YamlPathsWWorkspaceUsersListUsageGetResponses200ContentApplicationJsonSchemaItemsP34Df0E6Fae": {
       "type": "string"
@@ -117453,6 +117860,9 @@
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetParameters1Schema2E6Fea46D2": {
       "type": "boolean"
     },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetParameters2Schema9F285467De": {
+      "type": "boolean"
+    },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs82F2Eec7F9": {
       "type": "boolean",
       "description": "Raw apps render single-iframe and skip the opaque-viewer indirection and the embed token entirely. A sandboxed one may still carry a token here: the viewer-scoped frontend SDK token, which is a different credential from the low-code embed token.\n"
@@ -117462,6 +117872,13 @@
       "description": "Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app\u0027s workspace. When false the viewer runs the app same-origin with its full session."
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs6F44C2A834": {
+      "type": "string"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs575F2D111C": {
+      "type": "integer",
+      "description": "The live app version; an answer is remembered per version."
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs64Fa4A81F7": {
       "type": "string"
     },
     "YamlPathsScriptsHubGetPathGetParameters0SchemaC3Fe31Eafe": {
@@ -119116,7 +119533,11 @@
     },
     "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck8Ce1B19314": {
       "type": "string",
-      "description": "the grouped dimension\u0027s value; empty when grouping by model"
+      "description": "the grouped dimension\u0027s value (the step, when grouping by agent); empty when grouping by model"
+    },
+    "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuckF9Cbdde9Dc": {
+      "type": "string",
+      "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
     },
     "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck23Df5F54Cb": {
       "type": "string"
@@ -129346,6 +129767,9 @@
         "free_tier": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C"
         },
+        "custom_ai_reasoning_levels": {
+          "$ref": "#/components/schemas/AiConfigCustomAiReasoningLevels"
+        },
         "model_pricing": {
           "$ref": "#/components/schemas/AiConfigModelPricing"
         },
@@ -129659,6 +130083,8 @@
     "AiTokenUsageBucket": {
       "required": [
         "key",
+        "source",
+        "agent",
         "provider",
         "model",
         "input_tokens",
@@ -129671,7 +130097,14 @@
       "properties": {
         "key": {
           "type": "string",
-          "description": "the grouped dimension\u0027s value; empty when grouping by model"
+          "description": "the grouped dimension\u0027s value (the step, when grouping by agent); empty when grouping by model"
+        },
+        "source": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck08Ea1E1Aa4"
+        },
+        "agent": {
+          "type": "string",
+          "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
         },
         "provider": {
           "type": "string"
@@ -131370,6 +131803,10 @@
         "is_service_account": {
           "type": "boolean"
         },
+        "has_instance_account": {
+          "type": "boolean",
+          "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+        },
         "non_member": {
           "type": "boolean",
           "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -131395,7 +131832,7 @@
         },
         "self_joined": {
           "type": "boolean",
-          "description": "False when another person added the user (source is \u0027manual\u0027); apps then render isolated for them unless they are an admin of the workspace or the app\u0027s author"
+          "description": "False when another person added the user (source is \u0027manual\u0027)"
         }
       }
     },
@@ -139820,8 +140257,14 @@
         "viewer_email": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs16F90Bb9F0"
         },
+        "trust_prompt": {
+          "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+        },
         "icon": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
+        },
+        "moved_to": {
+          "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
         }
       }
     },
@@ -140040,7 +140483,8 @@
         "timestamp",
         "name",
         "code_up",
-        "status"
+        "status",
+        "modified_since_run"
       ],
       "type": "object",
       "properties": {
@@ -140071,6 +140515,10 @@
           "type": "integer",
           "description": "when not run, the earliest pending migration that must be applied first; when run, the latest applied migration that must be rolled back first",
           "format": "int64"
+        },
+        "modified_since_run": {
+          "type": "boolean",
+          "description": "ran, and its up SQL has been rewritten since, so this data table ran an earlier version of it"
         }
       }
     },
@@ -141426,6 +141874,51 @@
       },
       "description": "The most a role\u0027s members may do through MCP, whatever their token grants. Unset falls through to the layer below."
     },
+    "HubAccess": {
+      "enum": [
+        "none",
+        "read",
+        "write"
+      ],
+      "type": "string",
+      "description": "What a role without code may do with the Hub scripts of one integration. \u0060read\u0060 allows only the scripts an approver marked read-only on the Hub; \u0060write\u0060 implies \u0060read\u0060; \u0060none\u0060 excludes an integration under a \u0060*\u0060 default.",
+      "x-ms-enum": {
+        "name": "HubAccess",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "none",
+            "name": "None"
+          },
+          {
+            "value": "read",
+            "name": "Read"
+          },
+          {
+            "value": "write",
+            "name": "Write"
+          }
+        ]
+      }
+    },
+    "HubAccessList": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+      },
+      "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
+    },
+    "RoleHub": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+        },
+        {
+          "$ref": "#/components/schemas/RoleHubOneOf2"
+        }
+      ],
+      "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
+    },
     "RoleDefinition": {
       "required": [
         "name"
@@ -141443,6 +141936,9 @@
         },
         "mcp": {
           "$ref": "#/components/schemas/RoleDefinitionMcp"
+        },
+        "hub": {
+          "$ref": "#/components/schemas/RoleDefinitionHub"
         }
       },
       "description": "One entry of the \u0060workspace_roles\u0060 instance setting."
@@ -141458,6 +141954,9 @@
         },
         "mcp": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB931Eaf9D4"
+        },
+        "hub": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC3C2Ffe94F"
         }
       }
     },
@@ -141490,6 +141989,9 @@
         "mcp": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertFf887178E9"
         },
+        "hub": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertC6336Da040"
+        },
         "source": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertB7Ab12F5E3"
         },
@@ -141503,6 +142005,7 @@
         "roles",
         "overrides",
         "instance_mcp",
+        "instance_hub",
         "custom_roles_enabled",
         "my_capabilities"
       ],
@@ -141519,6 +142022,9 @@
         },
         "instance_mcp": {
           "$ref": "#/components/schemas/WorkspaceRolesInstanceMcp"
+        },
+        "instance_hub": {
+          "$ref": "#/components/schemas/WorkspaceRolesInstanceHub"
         },
         "custom_roles_enabled": {
           "type": "boolean",
@@ -146389,6 +146895,17 @@
         }
       ]
     },
+    "RoleDefinitionHub": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces8335C2A27E"
+        },
+        {
+          "$ref": "#/components/schemas/RoleDefinitionHubOneOf2"
+        }
+      ],
+      "description": "What members of a role without \u0060code\u0060 may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. \u0060all\u0060 is every integration at \u0060write\u0060, those the Hub adds later included, like a list with \u0060*\u0060 at \u0060write\u0060; a list allows its integrations; \u0060{}\u0060 allows nothing. Unset falls through to the layer below, and with none set the role allows nothing."
+    },
     "FlowStatusModuleAgentActionsItemOneOf1": {
       "required": [
         "job_id",
@@ -150853,6 +151370,14 @@
         "type": "integer"
       }
     },
+    "AiConfigCustomAiReasoningLevels": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaAf3Dd164E1"
+      },
+      "description": "Response-only. The reasoning effort levels the Custom AI resource\u0027s request_overrides translates, keyed by model id or \u0060*\u0060; null for an entry that translates none.\n",
+      "readOnly": true
+    },
     "AiConfigModelPricing": {
       "type": "object",
       "additionalProperties": {
@@ -151549,6 +152074,13 @@
         "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6E94F48264"
       },
       "description": "The instance\u0027s own MCP limit of each role that has one (EE). In \u0060roles\u0060 a workspace override replaces it."
+    },
+    "WorkspaceRolesInstanceHub": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD123Eeb4A8"
+      },
+      "description": "The instance\u0027s own Hub setting of each role that has one. In \u0060roles\u0060 a workspace override replaces it."
     },
     "HiddenItemsSummaryByKind": {
       "type": "object",
@@ -152575,6 +153107,10 @@
         "is_service_account": {
           "type": "boolean"
         },
+        "has_instance_account": {
+          "type": "boolean",
+          "description": "Set by the workspace user list and get: false when the member\u0027s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one."
+        },
         "non_member": {
           "type": "boolean",
           "description": "True when this is a superadmin viewing a workspace they are not a member of (is_admin/role reflect the superadmin fallback, not an actual membership)."
@@ -153327,6 +153863,7 @@
         "summary",
         "app",
         "kind",
+        "read_only",
         "score"
       ],
       "type": "object",
@@ -153351,6 +153888,10 @@
         },
         "kind": {
           "$ref": "#/components/schemas/QueryHubScripts200ResponseItemKind"
+        },
+        "read_only": {
+          "type": "boolean",
+          "description": "Whether the Hub marks the script read-only. False when the Hub does not say."
         },
         "score": {
           "type": "number"
@@ -163224,6 +163765,20 @@
           "aidecision": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro523C33FabfOneOf10"
         }
       }
+    },
+    "RoleHubOneOf2": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+      },
+      "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
+    },
+    "RoleDefinitionHubOneOf2": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces85C13Deed6"
+      },
+      "description": "Hub integrations (lowercased) with the level allowed. The \u0060*\u0060 key sets the level of every integration the list does not name, those the Hub adds later included; without it, they get nothing. A key may not contain \u0060/\u0060."
     },
     "TaggedDatabaseVariantE2603ED90A564A04": {
       "allOf": [

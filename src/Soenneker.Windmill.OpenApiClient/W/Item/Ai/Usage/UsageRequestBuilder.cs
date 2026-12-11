@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Ai.Usage
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/ai/usage{?days*,group_by*,scope*}", pathParameters)
+        public UsageRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/ai/usage{?days*,group_by*,scope*,source*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Ai.Usage
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UsageRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/ai/usage{?days*,group_by*,scope*}", rawUrl)
+        public UsageRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/w/{workspace}/ai/usage{?days*,group_by*,scope*,source*}", rawUrl)
         {
         }
         /// <summary>
@@ -136,6 +136,9 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Ai.Usage
             /// <summary>workspace-wide usage (admin only) or the calling user&apos;s own</summary>
             [QueryParameter("scope")]
             public global::Soenneker.Windmill.OpenApiClient.Models.ListAiUsageScopeParameter? Scope { get; set; }
+            /// <summary>only the browser AI chat&apos;s usage, or only AI agent and decision steps&apos;; both when omitted</summary>
+            [QueryParameter("source")]
+            public global::Soenneker.Windmill.OpenApiClient.Models.ListAiUsageSourceParameter? Source { get; set; }
         }
     }
 }

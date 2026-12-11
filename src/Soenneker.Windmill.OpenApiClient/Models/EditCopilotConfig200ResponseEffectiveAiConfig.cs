@@ -72,6 +72,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Hides the Windmill AI assistant (chat, sessions, code generation, completion, fixes) from the workspace UI. Read from the workspace&apos;s own settings even when the providers served fall back to the instance config. AI agent steps and the AI sandbox in flows are unaffected.</summary>
         public bool? CopilotDisabled { get => _explicitNullValueCopilotDisabled; set { _explicitNullValueCopilotDisabled = value; AdditionalData?.Remove("copilot_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("copilot_disabled"); else _explicitNullProperties?.Remove("copilot_disabled"); } }
         private bool? _explicitNullValueCopilotDisabled = default!;
+        /// <summary>Response-only. The reasoning effort levels the Custom AI resource&apos;s request_overrides translates, keyed by model id or `*`; null for an entry that translates none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels? CustomAiReasoningLevels { get; private set; }
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels CustomAiReasoningLevels { get; private set; }
+#endif
         /// <summary>The custom_prompts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -184,11 +192,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "code_completion_model", n => { CodeCompletionModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaD25F6Accf8>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaD25F6Accf8.CreateFromDiscriminatorValue); } },
                 { "context_window_per_model", n => { ContextWindowPerModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigContextWindowPerModel>(global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigContextWindowPerModel.CreateFromDiscriminatorValue); } },
                 { "copilot_disabled", n => { CopilotDisabled = n.GetBoolValue(); } },
+                { "custom_ai_reasoning_levels", n => { CustomAiReasoningLevels = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels>(global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomAiReasoningLevels.CreateFromDiscriminatorValue); } },
                 { "custom_prompts", n => { CustomPrompts = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomPrompts>(global::Soenneker.Windmill.OpenApiClient.Models.EditCopilotConfig200ResponseEffectiveAiConfigCustomPrompts.CreateFromDiscriminatorValue); } },
                 { "default_model", n => { DefaultModel = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema7A4Dbb7Bff>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema7A4Dbb7Bff.CreateFromDiscriminatorValue); } },
                 { "free_tier", n => { FreeTier = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaDe6147183C.CreateFromDiscriminatorValue); } },

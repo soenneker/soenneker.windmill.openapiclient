@@ -27,6 +27,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("dev_workspace_label") is { } nullNodeDevWorkspaceLabel && nullNodeDevWorkspaceLabel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DevWorkspaceLabel = null;
             if (parseNode.GetChildNode("disabled") is null) { _explicitNullValueDisabled = default!; _explicitNullProperties?.Remove("disabled"); }
             else if (parseNode.GetChildNode("disabled") is { } nullNodeDisabled && nullNodeDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Disabled = null;
+            if (parseNode.GetChildNode("hub") is null) { _explicitNullValueHub = default!; _explicitNullProperties?.Remove("hub"); }
+            else if (parseNode.GetChildNode("hub") is { } nullNodeHub && nullNodeHub.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hub = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("is_dev_workspace") is null) { _explicitNullValueIsDevWorkspace = default!; _explicitNullProperties?.Remove("is_dev_workspace"); }
@@ -90,6 +92,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The disabled property</summary>
         public bool? Disabled { get => _explicitNullValueDisabled; set { _explicitNullValueDisabled = value; AdditionalData?.Remove("disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled"); else _explicitNullProperties?.Remove("disabled"); } }
         private bool? _explicitNullValueDisabled = default!;
+        /// <summary>What members of a role without `code` may use from the Hub, applied only to a role that composes flows or apps or manages schedules or triggers. `all` is every integration at `write`, those the Hub adds later included, like a list with `*` at `write`; a list allows its integrations; `{}` allows nothing. Unset falls through to the layer below, and with none set the role allows nothing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E? Hub { get => _explicitNullValueHub; set { _explicitNullValueHub = value; AdditionalData?.Remove("hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hub"); else _explicitNullProperties?.Remove("hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E? _explicitNullValueHub = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E Hub { get => _explicitNullValueHub; set { _explicitNullValueHub = value; AdditionalData?.Remove("hub"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hub"); else _explicitNullProperties?.Remove("hub"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E _explicitNullValueHub = default!;
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -179,13 +191,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspacesC1A63377C4>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspacesC1A63377C4.CreateFromDiscriminatorValue); } },
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "dev_workspace_label", n => { DevWorkspaceLabel = n.GetStringValue(); } },
                 { "disabled", n => { Disabled = n.GetBoolValue(); } },
+                { "hub", n => { Hub = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_dev_workspace", n => { IsDevWorkspace = n.GetBoolValue(); } },
                 { "is_service_account", n => { IsServiceAccount = n.GetBoolValue(); } },
@@ -208,6 +221,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("created_by", CreatedBy);
             writer.WriteStringValue("dev_workspace_label", DevWorkspaceLabel);
             writer.WriteBoolValue("disabled", Disabled);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces75E63Db84E>("hub", Hub);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_dev_workspace", IsDevWorkspace);
             writer.WriteBoolValue("is_service_account", IsServiceAccount);

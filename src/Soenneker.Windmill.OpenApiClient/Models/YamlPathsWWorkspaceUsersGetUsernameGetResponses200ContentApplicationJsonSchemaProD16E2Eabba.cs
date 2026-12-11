@@ -49,7 +49,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Group { get => _explicitNullValueGroup; set { _explicitNullValueGroup = value; AdditionalData?.Remove("group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group"); else _explicitNullProperties?.Remove("group"); } }
         private string _explicitNullValueGroup = default!;
 #endif
-        /// <summary>False when another person added the user (source is &apos;manual&apos;); apps then render isolated for them unless they are an admin of the workspace or the app&apos;s author</summary>
+        /// <summary>False when another person added the user (source is &apos;manual&apos;)</summary>
         public bool? SelfJoined { get => _explicitNullValueSelfJoined; set { _explicitNullValueSelfJoined = value; AdditionalData?.Remove("self_joined"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("self_joined"); else _explicitNullProperties?.Remove("self_joined"); } }
         private bool? _explicitNullValueSelfJoined = default!;
         /// <summary>How the user was added to the workspace</summary>

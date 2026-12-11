@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.Scripts.Hub.Top
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TopRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scripts/hub/top{?app*,kind*,limit*}", pathParameters)
+        public TopRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scripts/hub/top{?allowed*,app*,kind*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.Scripts.Hub.Top
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TopRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scripts/hub/top{?app*,kind*,limit*}", rawUrl)
+        public TopRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scripts/hub/top{?allowed*,app*,kind*,limit*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,6 +85,16 @@ namespace Soenneker.Windmill.OpenApiClient.Scripts.Hub.Top
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TopRequestBuilderGetQueryParameters 
         {
+            /// <summary>a role&apos;s Hub list as JSON, {&quot;&lt;integration&gt;&quot; | &quot;*&quot;: &quot;none&quot; | &quot;read&quot; | &quot;write&quot;}, &quot;*&quot; being the level of every integration it does not name; returns only the scripts it allows, a &quot;read&quot; integration admitting only read-only scripts. A Hub that predates it ignores it; one up to windmillhub#245 must be updated to windmillhub#250, since it reads &quot;*&quot; as an integration name and refuses &quot;none&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("allowed")]
+            public string? Allowed { get; set; }
+#nullable restore
+#else
+            [QueryParameter("allowed")]
+            public string Allowed { get; set; }
+#endif
             /// <summary>query scripts app</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

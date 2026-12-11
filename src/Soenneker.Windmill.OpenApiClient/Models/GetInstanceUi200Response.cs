@@ -25,6 +25,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("api_base_url_applies_to") is { } nullNodeApiBaseUrlAppliesTo && nullNodeApiBaseUrlAppliesTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiBaseUrlAppliesTo = null;
             if (parseNode.GetChildNode("instance_banner") is null) { _explicitNullValueInstanceBanner = default!; _explicitNullProperties?.Remove("instance_banner"); }
             else if (parseNode.GetChildNode("instance_banner") is { } nullNodeInstanceBanner && nullNodeInstanceBanner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceBanner = null;
+            if (parseNode.GetChildNode("public_app_domain") is null) { _explicitNullValuePublicAppDomain = default!; _explicitNullProperties?.Remove("public_app_domain"); }
+            else if (parseNode.GetChildNode("public_app_domain") is { } nullNodePublicAppDomain && nullNodePublicAppDomain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublicAppDomain = null;
         }
 
         /// <summary>The accent_color property</summary>
@@ -69,6 +71,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public UntypedNode InstanceBanner { get => _explicitNullValueInstanceBanner; set { _explicitNullValueInstanceBanner = value; AdditionalData?.Remove("instance_banner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_banner"); else _explicitNullProperties?.Remove("instance_banner"); } }
         private UntypedNode _explicitNullValueInstanceBanner = default!;
 #endif
+        /// <summary>on Windmill Cloud, the domain anonymous apps are served from (PUBLIC_APP_DOMAIN), null elsewhere</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PublicAppDomain { get => _explicitNullValuePublicAppDomain; set { _explicitNullValuePublicAppDomain = value; AdditionalData?.Remove("public_app_domain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_app_domain"); else _explicitNullProperties?.Remove("public_app_domain"); } }
+        private string? _explicitNullValuePublicAppDomain = default!;
+#nullable restore
+#else
+        public string PublicAppDomain { get => _explicitNullValuePublicAppDomain; set { _explicitNullValuePublicAppDomain = value; AdditionalData?.Remove("public_app_domain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_app_domain"); else _explicitNullProperties?.Remove("public_app_domain"); } }
+        private string _explicitNullValuePublicAppDomain = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.GetInstanceUi200Response"/> and sets the default values.
         /// </summary>
@@ -92,12 +104,13 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "accent_color", n => { AccentColor = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "api_base_url", n => { ApiBaseUrl = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "api_base_url_applies_to", n => { ApiBaseUrlAppliesTo = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "instance_banner", n => { InstanceBanner = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "public_app_domain", n => { PublicAppDomain = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -111,6 +124,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<UntypedNode>("api_base_url", ApiBaseUrl);
             writer.WriteObjectValue<UntypedNode>("api_base_url_applies_to", ApiBaseUrlAppliesTo);
             writer.WriteObjectValue<UntypedNode>("instance_banner", InstanceBanner);
+            writer.WriteStringValue("public_app_domain", PublicAppDomain);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

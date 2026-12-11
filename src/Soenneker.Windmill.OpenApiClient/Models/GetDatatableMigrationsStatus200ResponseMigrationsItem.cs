@@ -23,6 +23,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("code_down") is { } nullNodeCodeDown && nullNodeCodeDown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodeDown = null;
             if (parseNode.GetChildNode("code_up") is null) { _explicitNullValueCodeUp = default!; _explicitNullProperties?.Remove("code_up"); }
             else if (parseNode.GetChildNode("code_up") is { } nullNodeCodeUp && nullNodeCodeUp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodeUp = null;
+            if (parseNode.GetChildNode("modified_since_run") is null) { _explicitNullValueModifiedSinceRun = default!; _explicitNullProperties?.Remove("modified_since_run"); }
+            else if (parseNode.GetChildNode("modified_since_run") is { } nullNodeModifiedSinceRun && nullNodeModifiedSinceRun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifiedSinceRun = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("schemas") is null) { _explicitNullValueSchemas = default!; _explicitNullProperties?.Remove("schemas"); }
@@ -58,6 +60,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string CodeUp { get => _explicitNullValueCodeUp; set { _explicitNullValueCodeUp = value; AdditionalData?.Remove("code_up"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code_up"); else _explicitNullProperties?.Remove("code_up"); } }
         private string _explicitNullValueCodeUp = default!;
 #endif
+        /// <summary>ran, and its up SQL has been rewritten since, so this data table ran an earlier version of it</summary>
+        public bool? ModifiedSinceRun { get => _explicitNullValueModifiedSinceRun; set { _explicitNullValueModifiedSinceRun = value; AdditionalData?.Remove("modified_since_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modified_since_run"); else _explicitNullProperties?.Remove("modified_since_run"); } }
+        private bool? _explicitNullValueModifiedSinceRun = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,11 +112,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "blocked_by", n => { BlockedBy = n.GetLongValue(); } },
                 { "code_down", n => { CodeDown = n.GetStringValue(); } },
                 { "code_up", n => { CodeUp = n.GetStringValue(); } },
+                { "modified_since_run", n => { ModifiedSinceRun = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "schemas", n => { Schemas = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesDatatableMigrationsStatusDatatableNameGetResponses200750950F67C>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
@@ -128,6 +134,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteLongValue("blocked_by", BlockedBy);
             writer.WriteStringValue("code_down", CodeDown);
             writer.WriteStringValue("code_up", CodeUp);
+            writer.WriteBoolValue("modified_since_run", ModifiedSinceRun);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("schemas", Schemas);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesDatatableMigrationsStatusDatatableNameGetResponses200750950F67C>("status", Status);

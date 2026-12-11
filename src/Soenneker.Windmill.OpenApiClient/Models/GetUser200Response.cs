@@ -33,6 +33,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("folders_read") is { } nullNodeFoldersRead && nullNodeFoldersRead.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FoldersRead = null;
             if (parseNode.GetChildNode("groups") is null) { _explicitNullValueGroups = default!; _explicitNullProperties?.Remove("groups"); }
             else if (parseNode.GetChildNode("groups") is { } nullNodeGroups && nullNodeGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Groups = null;
+            if (parseNode.GetChildNode("has_instance_account") is null) { _explicitNullValueHasInstanceAccount = default!; _explicitNullProperties?.Remove("has_instance_account"); }
+            else if (parseNode.GetChildNode("has_instance_account") is { } nullNodeHasInstanceAccount && nullNodeHasInstanceAccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasInstanceAccount = null;
             if (parseNode.GetChildNode("is_admin") is null) { _explicitNullValueIsAdmin = default!; _explicitNullProperties?.Remove("is_admin"); }
             else if (parseNode.GetChildNode("is_admin") is { } nullNodeIsAdmin && nullNodeIsAdmin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsAdmin = null;
             if (parseNode.GetChildNode("is_service_account") is null) { _explicitNullValueIsServiceAccount = default!; _explicitNullProperties?.Remove("is_service_account"); }
@@ -119,6 +121,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public List<string> Groups { get => _explicitNullValueGroups; set { _explicitNullValueGroups = value; AdditionalData?.Remove("groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groups"); else _explicitNullProperties?.Remove("groups"); } }
         private List<string> _explicitNullValueGroups = default!;
 #endif
+        /// <summary>Set by the workspace user list and get: false when the member&apos;s email has no account on the instance, so they cannot log in until one is created (or until they first sign in through SSO). Service accounts never have one.</summary>
+        public bool? HasInstanceAccount { get => _explicitNullValueHasInstanceAccount; set { _explicitNullValueHasInstanceAccount = value; AdditionalData?.Remove("has_instance_account"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_instance_account"); else _explicitNullProperties?.Remove("has_instance_account"); } }
+        private bool? _explicitNullValueHasInstanceAccount = default!;
         /// <summary>The is_admin property</summary>
         public bool? IsAdmin { get => _explicitNullValueIsAdmin; set { _explicitNullValueIsAdmin = value; AdditionalData?.Remove("is_admin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_admin"); else _explicitNullProperties?.Remove("is_admin"); } }
         private bool? _explicitNullValueIsAdmin = default!;
@@ -187,7 +192,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "added_via", n => { AddedVia = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProD16E2Eabba>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceUsersGetUsernameGetResponses200ContentApplicationJsonSchemaProD16E2Eabba.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -197,6 +202,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "folders_owners", n => { FoldersOwners = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "folders_read", n => { FoldersRead = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "groups", n => { Groups = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "has_instance_account", n => { HasInstanceAccount = n.GetBoolValue(); } },
                 { "is_admin", n => { IsAdmin = n.GetBoolValue(); } },
                 { "is_service_account", n => { IsServiceAccount = n.GetBoolValue(); } },
                 { "is_super_admin", n => { IsSuperAdmin = n.GetBoolValue(); } },
@@ -222,6 +228,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("folders_owners", FoldersOwners);
             writer.WriteCollectionOfPrimitiveValues<string>("folders_read", FoldersRead);
             writer.WriteCollectionOfPrimitiveValues<string>("groups", Groups);
+            writer.WriteBoolValue("has_instance_account", HasInstanceAccount);
             writer.WriteBoolValue("is_admin", IsAdmin);
             writer.WriteBoolValue("is_service_account", IsServiceAccount);
             writer.WriteBoolValue("is_super_admin", IsSuperAdmin);

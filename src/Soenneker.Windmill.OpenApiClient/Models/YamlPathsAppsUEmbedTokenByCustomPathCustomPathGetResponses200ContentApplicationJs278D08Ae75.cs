@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Windmill.OpenApiClient.Models
 {
     /// <summary>
-    /// Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.906.0 its code runs, or to open it isolated.
+    /// Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 : IAdditionalDataHolder, IParsable

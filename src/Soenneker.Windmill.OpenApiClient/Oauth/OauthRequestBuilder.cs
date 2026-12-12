@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.Oauth.Connect_callback;
+using Soenneker.Windmill.OpenApiClient.Oauth.Connect_return;
 using Soenneker.Windmill.OpenApiClient.Oauth.Connect_slack_callback;
 using Soenneker.Windmill.OpenApiClient.Oauth.Connect_slack_instance;
 using Soenneker.Windmill.OpenApiClient.Oauth.Get_connect;
@@ -26,6 +27,11 @@ namespace Soenneker.Windmill.OpenApiClient.Oauth
         public global::Soenneker.Windmill.OpenApiClient.Oauth.Connect_callback.Connect_callbackRequestBuilder Connect_callback
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Oauth.Connect_callback.Connect_callbackRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The connect_return property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Oauth.Connect_return.Connect_returnRequestBuilder Connect_return
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Oauth.Connect_return.Connect_returnRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The connect_slack_callback property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Oauth.Connect_slack_callback.Connect_slack_callbackRequestBuilder Connect_slack_callback

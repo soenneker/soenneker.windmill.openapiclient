@@ -22,6 +22,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("exclude_tools") is { } nullNodeExcludeTools && nullNodeExcludeTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludeTools = null;
             if (parseNode.GetChildNode("include_tools") is null) { _explicitNullValueIncludeTools = default!; _explicitNullProperties?.Remove("include_tools"); }
             else if (parseNode.GetChildNode("include_tools") is { } nullNodeIncludeTools && nullNodeIncludeTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeTools = null;
+            if (parseNode.GetChildNode("input") is null) { _explicitNullValueInput = default!; _explicitNullProperties?.Remove("input"); }
+            else if (parseNode.GetChildNode("input") is { } nullNodeInput && nullNodeInput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Input = null;
+            if (parseNode.GetChildNode("provider") is null) { _explicitNullValueProvider = default!; _explicitNullProperties?.Remove("provider"); }
+            else if (parseNode.GetChildNode("provider") is { } nullNodeProvider && nullNodeProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Provider = null;
             if (parseNode.GetChildNode("resource_path") is null) { _explicitNullValueResourcePath = default!; _explicitNullProperties?.Remove("resource_path"); }
             else if (parseNode.GetChildNode("resource_path") is { } nullNodeResourcePath && nullNodeResourcePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourcePath = null;
             if (parseNode.GetChildNode("tool_type") is null) { _explicitNullValueToolType = default!; _explicitNullProperties?.Remove("tool_type"); }
@@ -49,6 +53,26 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public List<string> IncludeTools { get => _explicitNullValueIncludeTools; set { _explicitNullValueIncludeTools = value; AdditionalData?.Remove("include_tools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_tools"); else _explicitNullProperties?.Remove("include_tools"); } }
         private List<string> _explicitNullValueIncludeTools = default!;
+#endif
+        /// <summary>Name of the agent step input each run passes its own MCP resource in, so every caller uses their own credentials. resource_path then only names the tool and lists its tools in the editor.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
+        private string? _explicitNullValueInput = default!;
+#nullable restore
+#else
+        public string Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
+        private string _explicitNullValueInput = default!;
+#endif
+        /// <summary>Who serves the MCP server at resource_path (a known server&apos;s id such as github, else the first meaningful label of its host), recorded with input so the chat can offer each caller their own servers of the same provider. Never the URL, which can carry a secret.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private string? _explicitNullValueProvider = default!;
+#nullable restore
+#else
+        public string Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private string _explicitNullValueProvider = default!;
 #endif
         /// <summary>Path to the MCP resource/server configuration</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,10 +110,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "exclude_tools", n => { ExcludeTools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "include_tools", n => { IncludeTools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "input", n => { Input = n.GetStringValue(); } },
+                { "provider", n => { Provider = n.GetStringValue(); } },
                 { "resource_path", n => { ResourcePath = n.GetStringValue(); } },
                 { "tool_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro19C7D6Ab2A>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueToolType = default; _explicitNullProperties?.Remove("tool_type"); AdditionalData["tool_type"] = unknown; } else { ToolType = parsed; AdditionalData.Remove("tool_type"); } } },
             };
@@ -103,6 +129,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("exclude_tools", ExcludeTools);
             writer.WriteCollectionOfPrimitiveValues<string>("include_tools", IncludeTools);
+            writer.WriteStringValue("input", Input);
+            writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("resource_path", ResourcePath);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro19C7D6Ab2A>("tool_type", ToolType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

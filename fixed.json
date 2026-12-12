@@ -4944,6 +4944,110 @@
         }
       }
     },
+    "/w/{workspace}/git_sync/fork_pull_requests": {
+      "get": {
+        "tags": [
+          "Git Sync"
+        ],
+        "summary": "Pull requests opened from this fork\u0027s branch",
+        "description": "For each git-sync repository of this fork or dev workspace that Windmill holds a credential for, the pull/merge requests whose head is the branch the workspace deploys to: every open one, then the most recently updated of any state. Empty for a workspace that is neither a fork nor a dev workspace. Operators are refused. Answers are cached per workspace for a few minutes unless \u0060fresh\u0060 is set.",
+        "operationId": "ListForkPullRequests",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "description": "ask the git host now rather than serve a cached answer",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the fork\u0027s pull requests, per repository",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListForkPullRequests200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/git_sync/delete_fork_branch": {
+      "post": {
+        "tags": [
+          "Git Sync"
+        ],
+        "summary": "Delete this fork\u0027s git branch",
+        "description": "Deletes the \u0060wm-fork/**\u0060 branch this fork deploys to from each of its git-sync repositories that Windmill holds a credential for. The branch is derived from the workspace, never taken from the request. Deleting it closes any pull request still open from it. Refused for a dev workspace. Requires workspace admin.",
+        "operationId": "DeleteForkBranch",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what happened to the branch in each repository",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteForkBranch200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/git_sync/close_fork_pull_requests": {
+      "post": {
+        "tags": [
+          "Git Sync"
+        ],
+        "summary": "Close this fork\u0027s pull requests once it is deployed",
+        "description": "Closes, with a comment, the open pull requests from the branch this fork deploys to, once the fork has nothing left to deploy to its parent as the caller sees it. Closes nothing after a partial deploy, or for a caller who cannot see every change. The parent\u0027s own git sync carries the deployed changes to the repository. Skips dev workspaces. Operators are refused.",
+        "operationId": "CloseForkPullRequests",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the pull requests closed, or that the host refused to close",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloseForkPullRequests200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/w/{workspace}/git_sync/credential": {
       "post": {
         "tags": [
@@ -12573,6 +12677,38 @@
         }
       }
     },
+    "/oauth/connect_return": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "where a failed connect\u0027s error goes back to",
+        "description": "The result channel and opener origin of the connect the signed-in user started in this browser with this state, for the callback page to report a failure to the window that started it. 404 when no such connect exists.\n",
+        "operationId": "ConnectReturn",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "where to report the connect\u0027s result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectReturn200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/w/{workspace}/oauth/create_account": {
       "post": {
         "tags": [
@@ -19214,6 +19350,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "description": "also list approval steps not set to show on Home (by default only those with \u0060show_on_home\u0060 are listed)\n",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -40485,6 +40629,32 @@
         ],
         "summary": "Check Kubernetes autoscaling health for a worker group",
         "operationId": "NativeKubernetesAutoscalingHealthcheck",
+        "parameters": [
+          {
+            "name": "worker_group",
+            "in": "query",
+            "description": "Also check that the group\u0027s deployment exists",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "namespace",
+            "in": "query",
+            "description": "Namespace to check, defaults to the server\u0027s own namespace",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deployment",
+            "in": "query",
+            "description": "Deployment to check, defaults to windmill-workers-\u003Cworker_group\u003E",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Kubernetes autoscaling is healthy"
@@ -48409,6 +48579,68 @@
         "type": "string",
         "nullable": true
       },
+      "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD51F622E81": {
+        "required": [
+          "number",
+          "title",
+          "url",
+          "state",
+          "base"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "GitHub\u0027s PR number or GitLab\u0027s project-scoped iid."
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch084A217E73"
+          },
+          "base": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      },
+      "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch084A217E73": {
+        "enum": [
+          "open",
+          "draft",
+          "merged",
+          "closed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch084A217E73",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "open",
+              "name": "Open"
+            },
+            {
+              "value": "draft",
+              "name": "Draft"
+            },
+            {
+              "value": "merged",
+              "name": "Merged"
+            },
+            {
+              "value": "closed",
+              "name": "Closed"
+            }
+          ]
+        }
+      },
       "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert5431E0F2A3": {
         "required": [
           "name",
@@ -54556,6 +54788,14 @@
               "type": "string"
             },
             "description": "Blacklist of tools to exclude from this MCP server"
+          },
+          "input": {
+            "type": "string",
+            "description": "Name of the agent step input each run passes its own MCP resource in, so every caller uses their own credentials. resource_path then only names the tool and lists its tools in the editor."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Who serves the MCP server at resource_path (a known server\u0027s id such as github, else the first meaningful label of its host), recorded with input so the chat can offer each caller their own servers of the same provider. Never the URL, which can carry a secret."
           }
         },
         "description": "Reference to an external MCP (Model Context Protocol) tool. The AI can call tools from MCP servers"
@@ -55163,7 +55403,7 @@
             "type": "string"
           }
         },
-        "description": "Set when the app runs with this viewer\u0027s session and the viewer did not deploy its live version: 1.906.0 its code runs, or to open it isolated.\n",
+        "description": "Set when the app runs with this viewer\u0027s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.\n",
         "nullable": true
       },
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C": {
@@ -72192,6 +72432,25 @@
           },
           "resource_fields": {
             "$ref": "#/components/schemas/ConnectCallback200ResponseResourceFields"
+          },
+          "channel": {
+            "type": "string",
+            "description": "The result channel the opening window named when it started the connect, for the callback page to answer on when it has no \u0060window.opener\u0060.\n"
+          },
+          "opener_origin": {
+            "type": "string",
+            "description": "The origin of the window that started the connect, which can differ from the base URL\u0027s the callback page runs on, for the callback page to post the result to.\n"
+          }
+        }
+      },
+      "ConnectReturn200Response": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "opener_origin": {
+            "type": "string"
           }
         }
       },
@@ -72310,6 +72569,14 @@
           },
           "resource_fields": {
             "$ref": "#/components/schemas/ConnectClientCredentials200ResponseResourceFields"
+          },
+          "channel": {
+            "type": "string",
+            "description": "The result channel the opening window named when it started the connect, for the callback page to answer on when it has no \u0060window.opener\u0060.\n"
+          },
+          "opener_origin": {
+            "type": "string",
+            "description": "The origin of the window that started the connect, which can differ from the base URL\u0027s the callback page runs on, for the callback page to post the result to.\n"
           }
         }
       },
@@ -80569,6 +80836,14 @@
           },
           "resource_fields": {
             "$ref": "#/components/schemas/NativeTriggerServiceCallback200ResponseResourceFields"
+          },
+          "channel": {
+            "type": "string",
+            "description": "The result channel the opening window named when it started the connect, for the callback page to answer on when it has no \u0060window.opener\u0060.\n"
+          },
+          "opener_origin": {
+            "type": "string",
+            "description": "The origin of the window that started the connect, which can differ from the base URL\u0027s the callback page runs on, for the callback page to post the result to.\n"
           }
         }
       },
@@ -85288,6 +85563,24 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ListGitlabProjects200ResponseSchemaItem"
+        }
+      },
+      "ListForkPullRequests200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ListForkPullRequests200ResponseSchemaItem"
+        }
+      },
+      "DeleteForkBranch200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DeleteForkBranch200ResponseSchemaItem"
+        }
+      },
+      "CloseForkPullRequests200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CloseForkPullRequests200ResponseSchemaItem"
         }
       },
       "SetGitCredential200PlainResponseSchema": {
@@ -90694,6 +90987,10 @@
           "step_summary": {
             "type": "string"
           },
+          "step_id": {
+            "type": "string",
+            "description": "the approval step\u0027s id in the flow of \u0060job_id\u0060"
+          },
           "started_by": {
             "type": "string"
           },
@@ -92102,6 +92399,9 @@
         "nullable": true
       },
       "UpdateAppRawFormDataRequestApp": {
+        "required": [
+          "value"
+        ],
         "type": "object",
         "properties": {
           "path": {
@@ -92110,7 +92410,9 @@
           "summary": {
             "type": "string"
           },
-          "value": {},
+          "value": {
+            "description": "The new version\u0027s value. Required: js and css are stored under the version this update creates. Change only metadata through updateApp."
+          },
           "policy": {
             "$ref": "#/components/schemas/UpdateAppRawFormDataRequestAppPolicy"
           },
@@ -93212,6 +93514,14 @@
           },
           "tag": {
             "type": "string"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "kubernetes only, defaults to the server\u0027s own namespace"
+          },
+          "deployment": {
+            "type": "string",
+            "description": "kubernetes only, defaults to windmill-workers-\u003Cworker group\u003E"
           }
         },
         "description": "The integration to run, as in the worker group\u0027s autoscaling config"
@@ -94231,6 +94541,79 @@
           }
         },
         "description": "a GitLab project a token can sync, as the resource form needs it"
+      },
+      "ListForkPullRequests200ResponseSchemaItem": {
+        "required": [
+          "git_repo_resource_path",
+          "branch",
+          "pull_requests"
+        ],
+        "type": "object",
+        "properties": {
+          "git_repo_resource_path": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string",
+            "description": "The branch the workspace deploys to; every listed request has it as its head."
+          },
+          "pull_requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD51F622E81"
+            }
+          },
+          "error": {
+            "type": "string",
+            "description": "Set when the git host could not be asked."
+          }
+        }
+      },
+      "DeleteForkBranch200ResponseSchemaItem": {
+        "required": [
+          "git_repo_resource_path",
+          "branch",
+          "deleted"
+        ],
+        "type": "object",
+        "properties": {
+          "git_repo_resource_path": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "False when the branch was already gone."
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "CloseForkPullRequests200ResponseSchemaItem": {
+        "required": [
+          "git_repo_resource_path",
+          "number",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "git_repo_resource_path": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "description": "Set when the host refused; the request is still open."
+          }
+        }
       },
       "DiscoverGhesInstallations200ResponseSchemaItem": {
         "required": [
@@ -113092,6 +113475,39 @@
     "YamlPathsWWorkspaceGitSyncGitlabProjectsPostResponses200ContentApplicationJsonSchem5B65E7A57C": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch887Aa7Cb9A": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch8984C32D91": {
+      "type": "string",
+      "description": "The branch the workspace deploys to; every listed request has it as its head."
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch8254D7159A": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD51F622E81"
+      }
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD90Fe7B573": {
+      "type": "integer",
+      "description": "GitHub\u0027s PR number or GitLab\u0027s project-scoped iid."
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchBf62D113B8": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchE3Eb7A47Fe": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch15F783C269": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchFccd561D3B": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch68B61435D2": {
+      "type": "string",
+      "description": "Set when the git host could not be asked."
+    },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropertD935221F0E": {
       "type": "array",
       "items": {
@@ -115265,6 +115681,14 @@
       "description": "Resource fields the provider\u0027s \u0060connect_fields\u0060 picked on connect (Salesforce\u0027s instance_url, Docusign\u0027s account_id and base_uri, QuickBooks\u0027 realmId), for the connect dialog to prefill.\n"
     },
     "YamlPathsOAuthConnectCallbackClientNamePostResponses200ContentApplicationJsonSchemaA307391769": {},
+    "YamlPathsOAuthConnectCallbackClientNamePostResponses200ContentApplicationJsonSchema293C2Bd315": {
+      "type": "string",
+      "description": "The result channel the opening window named when it started the connect, for the callback page to answer on when it has no \u0060window.opener\u0060.\n"
+    },
+    "YamlPathsOAuthConnectCallbackClientNamePostResponses200ContentApplicationJsonSchema4Fc269E2F1": {
+      "type": "string",
+      "description": "The origin of the window that started the connect, which can differ from the base URL\u0027s the callback page runs on, for the callback page to post the result to.\n"
+    },
     "YamlPathsWWorkspaceOAuthRefreshTokenIdPostParameters1Schema47C8E02Fd9": {
       "type": "integer"
     },
@@ -117470,6 +117894,14 @@
     },
     "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProC9512D20A9": {
       "type": "string"
+    },
+    "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProBe35092A72": {
+      "type": "string",
+      "description": "Name of the agent step input each run passes its own MCP resource in, so every caller uses their own credentials. resource_path then only names the tool and lists its tools in the editor."
+    },
+    "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro58345B5442": {
+      "type": "string",
+      "description": "Who serves the MCP server at resource_path (a known server\u0027s id such as github, else the first meaningful label of its host), recorded with input so the chat can offer each caller their own servers of the same provider. Never the URL, which can carry a secret."
     },
     "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE807726180": {
       "type": "integer",
@@ -140330,6 +140762,14 @@
         },
         "resource_fields": {
           "$ref": "#/components/schemas/TokenResponseResourceFields"
+        },
+        "channel": {
+          "type": "string",
+          "description": "The result channel the opening window named when it started the connect, for the callback page to answer on when it has no \u0060window.opener\u0060.\n"
+        },
+        "opener_origin": {
+          "type": "string",
+          "description": "The origin of the window that started the connect, which can differ from the base URL\u0027s the callback page runs on, for the callback page to post the result to.\n"
         }
       }
     },
@@ -140757,6 +141197,64 @@
         },
         "pathStyle": {
           "type": "boolean"
+        }
+      }
+    },
+    "ForkRepoPullRequests": {
+      "required": [
+        "git_repo_resource_path",
+        "branch",
+        "pull_requests"
+      ],
+      "type": "object",
+      "properties": {
+        "git_repo_resource_path": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string",
+          "description": "The branch the workspace deploys to; every listed request has it as its head."
+        },
+        "pull_requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD51F622E81"
+          }
+        },
+        "error": {
+          "type": "string",
+          "description": "Set when the git host could not be asked."
+        }
+      }
+    },
+    "BranchPullRequest": {
+      "required": [
+        "number",
+        "title",
+        "url",
+        "state",
+        "base"
+      ],
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "description": "GitHub\u0027s PR number or GitLab\u0027s project-scoped iid."
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSch084A217E73"
+        },
+        "base": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
         }
       }
     },
@@ -144800,6 +145298,14 @@
             "type": "string"
           },
           "description": "Blacklist of tools to exclude from this MCP server"
+        },
+        "input": {
+          "type": "string",
+          "description": "Name of the agent step input each run passes its own MCP resource in, so every caller uses their own credentials. resource_path then only names the tool and lists its tools in the editor."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Who serves the MCP server at resource_path (a known server\u0027s id such as github, else the first meaningful label of its host), recorded with input so the chat can offer each caller their own servers of the same provider. Never the URL, which can carry a secret."
         }
       },
       "description": "Reference to an external MCP (Model Context Protocol) tool. The AI can call tools from MCP servers"
@@ -148512,6 +149018,24 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ListGitlabProjects200ResponseItem"
+      }
+    },
+    "ListForkPullRequests200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ListForkPullRequests200ResponseItem"
+      }
+    },
+    "DeleteForkBranch200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DeleteForkBranch200ResponseItem"
+      }
+    },
+    "CloseForkPullRequests200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CloseForkPullRequests200ResponseItem"
       }
     },
     "SetGitCredential200PlainResponse": {
@@ -152707,6 +153231,79 @@
         }
       },
       "description": "a GitLab project a token can sync, as the resource form needs it"
+    },
+    "ListForkPullRequests200ResponseItem": {
+      "required": [
+        "git_repo_resource_path",
+        "branch",
+        "pull_requests"
+      ],
+      "type": "object",
+      "properties": {
+        "git_repo_resource_path": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string",
+          "description": "The branch the workspace deploys to; every listed request has it as its head."
+        },
+        "pull_requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceGitSyncForkPullRequestsGetResponses200ContentApplicationJsonSchD51F622E81"
+          }
+        },
+        "error": {
+          "type": "string",
+          "description": "Set when the git host could not be asked."
+        }
+      }
+    },
+    "DeleteForkBranch200ResponseItem": {
+      "required": [
+        "git_repo_resource_path",
+        "branch",
+        "deleted"
+      ],
+      "type": "object",
+      "properties": {
+        "git_repo_resource_path": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "False when the branch was already gone."
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    },
+    "CloseForkPullRequests200ResponseItem": {
+      "required": [
+        "git_repo_resource_path",
+        "number",
+        "url"
+      ],
+      "type": "object",
+      "properties": {
+        "git_repo_resource_path": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string",
+          "description": "Set when the host refused; the request is still open."
+        }
+      }
     },
     "DiscoverGhesInstallations200ResponseItem": {
       "required": [

@@ -2,7 +2,10 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Close_fork_pull_requests;
 using Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Credential;
+using Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Delete_fork_branch;
+using Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Fork_pull_requests;
 using Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Gitlab;
 using System.Collections.Generic;
 using System.IO;
@@ -16,10 +19,25 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Git_sync
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Git_syncRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The close_fork_pull_requests property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Close_fork_pull_requests.Close_fork_pull_requestsRequestBuilder Close_fork_pull_requests
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Close_fork_pull_requests.Close_fork_pull_requestsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The credential property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Credential.CredentialRequestBuilder Credential
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Credential.CredentialRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The delete_fork_branch property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Delete_fork_branch.Delete_fork_branchRequestBuilder Delete_fork_branch
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Delete_fork_branch.Delete_fork_branchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The fork_pull_requests property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Fork_pull_requests.Fork_pull_requestsRequestBuilder Fork_pull_requests
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Fork_pull_requests.Fork_pull_requestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The gitlab property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Git_sync.Gitlab.GitlabRequestBuilder Gitlab

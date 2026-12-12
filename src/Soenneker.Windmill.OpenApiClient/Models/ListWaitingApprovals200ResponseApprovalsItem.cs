@@ -31,6 +31,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("required_approvals") is { } nullNodeRequiredApprovals && nullNodeRequiredApprovals.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredApprovals = null;
             if (parseNode.GetChildNode("started_by") is null) { _explicitNullValueStartedBy = default!; _explicitNullProperties?.Remove("started_by"); }
             else if (parseNode.GetChildNode("started_by") is { } nullNodeStartedBy && nullNodeStartedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartedBy = null;
+            if (parseNode.GetChildNode("step_id") is null) { _explicitNullValueStepId = default!; _explicitNullProperties?.Remove("step_id"); }
+            else if (parseNode.GetChildNode("step_id") is { } nullNodeStepId && nullNodeStepId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StepId = null;
             if (parseNode.GetChildNode("step_summary") is null) { _explicitNullValueStepSummary = default!; _explicitNullProperties?.Remove("step_summary"); }
             else if (parseNode.GetChildNode("step_summary") is { } nullNodeStepSummary && nullNodeStepSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StepSummary = null;
         }
@@ -79,6 +81,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string StartedBy { get => _explicitNullValueStartedBy; set { _explicitNullValueStartedBy = value; AdditionalData?.Remove("started_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("started_by"); else _explicitNullProperties?.Remove("started_by"); } }
         private string _explicitNullValueStartedBy = default!;
 #endif
+        /// <summary>the approval step&apos;s id in the flow of `job_id`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StepId { get => _explicitNullValueStepId; set { _explicitNullValueStepId = value; AdditionalData?.Remove("step_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("step_id"); else _explicitNullProperties?.Remove("step_id"); } }
+        private string? _explicitNullValueStepId = default!;
+#nullable restore
+#else
+        public string StepId { get => _explicitNullValueStepId; set { _explicitNullValueStepId = value; AdditionalData?.Remove("step_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("step_id"); else _explicitNullProperties?.Remove("step_id"); } }
+        private string _explicitNullValueStepId = default!;
+#endif
         /// <summary>The step_summary property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,7 +124,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "approvals", n => { Approvals = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -121,6 +133,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "job_id", n => { JobId = n.GetGuidValue(); } },
                 { "required_approvals", n => { RequiredApprovals = n.GetIntValue(); } },
                 { "started_by", n => { StartedBy = n.GetStringValue(); } },
+                { "step_id", n => { StepId = n.GetStringValue(); } },
                 { "step_summary", n => { StepSummary = n.GetStringValue(); } },
             };
         }
@@ -138,6 +151,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteGuidValue("job_id", JobId);
             writer.WriteIntValue("required_approvals", RequiredApprovals);
             writer.WriteStringValue("started_by", StartedBy);
+            writer.WriteStringValue("step_id", StepId);
             writer.WriteStringValue("step_summary", StepSummary);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

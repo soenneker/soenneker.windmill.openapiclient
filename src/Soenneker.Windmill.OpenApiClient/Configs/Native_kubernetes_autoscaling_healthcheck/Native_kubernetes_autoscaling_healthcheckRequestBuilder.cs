@@ -22,7 +22,7 @@ namespace Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Native_kubernetes_autoscaling_healthcheckRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/configs/native_kubernetes_autoscaling_healthcheck", pathParameters)
+        public Native_kubernetes_autoscaling_healthcheckRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/configs/native_kubernetes_autoscaling_healthcheck{?deployment*,namespace*,worker_group*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Native_kubernetes_autoscaling_healthcheckRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/configs/native_kubernetes_autoscaling_healthcheck", rawUrl)
+        public Native_kubernetes_autoscaling_healthcheckRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/configs/native_kubernetes_autoscaling_healthcheck{?deployment*,namespace*,worker_group*}", rawUrl)
         {
         }
         /// <summary>
@@ -42,11 +42,11 @@ namespace Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling
         /// <exception cref="global::Soenneker.Windmill.OpenApiClient.Models.NativeKubernetesAutoscalingHealthcheck400PlainResponseSchemaError">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder.Native_kubernetes_autoscaling_healthcheckRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream> GetAsync(Action<RequestConfiguration<global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder.Native_kubernetes_autoscaling_healthcheckRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -65,11 +65,11 @@ namespace Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder.Native_kubernetes_autoscaling_healthcheckRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder.Native_kubernetes_autoscaling_healthcheckRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -85,6 +85,43 @@ namespace Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling
         public global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Windmill.OpenApiClient.Configs.Native_kubernetes_autoscaling_healthcheck.Native_kubernetes_autoscaling_healthcheckRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Check Kubernetes autoscaling health for a worker group
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Native_kubernetes_autoscaling_healthcheckRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Deployment to check, defaults to windmill-workers-&lt;worker_group&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("deployment")]
+            public string? Deployment { get; set; }
+#nullable restore
+#else
+            [QueryParameter("deployment")]
+            public string Deployment { get; set; }
+#endif
+            /// <summary>Namespace to check, defaults to the server&apos;s own namespace</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("namespace")]
+            public string? Namespace { get; set; }
+#nullable restore
+#else
+            [QueryParameter("namespace")]
+            public string Namespace { get; set; }
+#endif
+            /// <summary>Also check that the group&apos;s deployment exists</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("worker_group")]
+            public string? WorkerGroup { get; set; }
+#nullable restore
+#else
+            [QueryParameter("worker_group")]
+            public string WorkerGroup { get; set; }
+#endif
         }
     }
 }

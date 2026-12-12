@@ -102,7 +102,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }
         private string _explicitNullValueToken = default!;
 #endif
-        /// <summary>Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.906.0 its code runs, or to open it isolated.</summary>
+        /// <summary>Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75? TrustPrompt { get => _explicitNullValueTrustPrompt; set { _explicitNullValueTrustPrompt = value; AdditionalData?.Remove("trust_prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_prompt"); else _explicitNullProperties?.Remove("trust_prompt"); } }

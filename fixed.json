@@ -16001,6 +16001,14 @@
         "responses": {
           "201": {
             "description": "script created",
+            "headers": {
+              "x-windmill-warning": {
+                "description": "What the deploy saved the script without, such as a CI test reference to an item the deployer cannot write. One header per warning, percent-encoded, commas included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "text/plain": {
                 "schema": {
@@ -16011,6 +16019,14 @@
           },
           "200": {
             "description": "script created",
+            "headers": {
+              "x-windmill-warning": {
+                "description": "What the deploy saved the script without, such as a CI test reference to an item the deployer cannot write. One header per warning, percent-encoded, commas included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "text/plain": {
                 "schema": {
@@ -16089,6 +16105,14 @@
         "responses": {
           "201": {
             "description": "new script version created",
+            "headers": {
+              "x-windmill-warning": {
+                "description": "What the deploy saved the script without, such as a CI test reference to an item the deployer cannot write. One header per warning, percent-encoded, commas included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "text/plain": {
                 "schema": {
@@ -16099,6 +16123,14 @@
           },
           "200": {
             "description": "new script version created",
+            "headers": {
+              "x-windmill-warning": {
+                "description": "What the deploy saved the script without, such as a CI test reference to an item the deployer cannot write. One header per warning, percent-encoded, commas included.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "text/plain": {
                 "schema": {
@@ -17440,7 +17472,7 @@
           "script"
         ],
         "summary": "queue the CI tests of a batch of deploys",
-        "description": "Queues the CI tests of items deployed with \u0060skip_ci_tests\u0060, plus those of the scripts\nimporting them, once nothing those tests read (the tested items, the test scripts and\ntheir imports) still has a dependency job queued or running. While one does, nothing is\nqueued and \u0060pending\u0060 lists those paths: call again later, or pass \u0060ignore_pending\u0060 to\nqueue them anyway. The tests run as the caller, who must be able to deploy each item.\n",
+        "description": "Queues the CI tests of items deployed with \u0060skip_ci_tests\u0060, plus those of the scripts\nimporting them, once nothing those tests read (the tested items, the test scripts and\ntheir imports) still has a dependency job queued or running. While one does, nothing is\nqueued and \u0060pending\u0060 lists those paths: call again later, or pass \u0060ignore_pending\u0060 to\nqueue them anyway. The caller must be able to deploy each item. Each test runs as its\nown script\u0027s identity (its on-behalf-of identity, else its last deployer); a test whose\nidentity is no longer an active member, or cannot write the tested item, is not queued\nand is listed in \u0060skipped\u0060 with the reason.\n",
         "operationId": "TriggerCiTestsBatch",
         "parameters": [
           {
@@ -23370,6 +23402,53 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetAppEmbedTokenByPath200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/apps/editor_trust/p/{path}": {
+      "get": {
+        "tags": [
+          "app"
+        ],
+        "summary": "what the app editors ask before running the app\u0027s code in the page",
+        "operationId": "GetAppEditorTrust",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "the app version the editor loaded; the live version when omitted",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "editor trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppEditorTrust200Response"
                 }
               }
             }
@@ -47539,6 +47618,7 @@
           "manage_triggers",
           "run",
           "fork",
+          "fork_data",
           "visibility"
         ],
         "type": "object",
@@ -47566,6 +47646,10 @@
           "fork": {
             "type": "boolean",
             "description": "Fork the workspace."
+          },
+          "fork_data": {
+            "type": "boolean",
+            "description": "Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles."
           },
           "visibility": {
             "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces7Ccbc96C53"
@@ -48683,6 +48767,7 @@
           "manage_triggers",
           "run",
           "fork",
+          "fork_data",
           "visibility"
         ],
         "type": "object",
@@ -48710,6 +48795,10 @@
           "fork": {
             "type": "boolean",
             "description": "Fork the workspace."
+          },
+          "fork_data": {
+            "type": "boolean",
+            "description": "Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles."
           },
           "visibility": {
             "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces7Ccbc96C53"
@@ -48855,6 +48944,9 @@
             "type": "boolean"
           },
           "fork": {
+            "type": "boolean"
+          },
+          "fork_data": {
             "type": "boolean"
           },
           "visibility": {
@@ -49014,6 +49106,7 @@
           "manage_triggers",
           "run",
           "fork",
+          "fork_data",
           "visibility"
         ],
         "type": "object",
@@ -49041,6 +49134,10 @@
           "fork": {
             "type": "boolean",
             "description": "Fork the workspace."
+          },
+          "fork_data": {
+            "type": "boolean",
+            "description": "Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles."
           },
           "visibility": {
             "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces7Ccbc96C53"
@@ -55391,19 +55488,37 @@
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75": {
         "required": [
           "version",
-          "deployed_by"
+          "deployed_by",
+          "works_isolated"
         ],
         "type": "object",
         "properties": {
           "version": {
             "type": "integer",
-            "description": "The live app version; an answer is remembered per version."
+            "description": "The live app version."
           },
           "deployed_by": {
             "type": "string"
+          },
+          "deployer_key": {
+            "type": "string",
+            "description": "The deploying member\u0027s account, which a reused username never repeats; an answer is remembered under it. Absent when that account is gone or disabled, or is the viewer\u0027s own, and the answer is then kept for this version.\n"
+          },
+          "deployed_by_viewer": {
+            "type": "boolean",
+            "description": "The version is attributed to the viewer (asked about on the cloud only); the answer then holds for this version.\n"
+          },
+          "works_isolated": {
+            "type": "boolean",
+            "description": "The app\u0027s code shows no use of what only the page\u0027s origin gives: the viewer opens it isolated without asking.\n"
           }
         },
-        "description": "Set when the app runs with this viewer\u0027s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.\n",
+        "description": "Set when the app runs with this viewer\u0027s session and the viewer did not deploy its live version (on the cloud, also when they did): the viewer is asked before its code runs, or to open it isolated.\n",
+        "nullable": true
+      },
+      "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs0De5B9Aff7": {
+        "type": "integer",
+        "description": "The app version trust_prompt (or its absence) was decided on, when the app renders with the viewer\u0027s session. The viewer renders that version only, and asks again for any other.\n",
         "nullable": true
       },
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C": {
@@ -57456,6 +57571,10 @@
           },
           "record": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProperF157710A2ERecord"
+          },
+          "older_cipher": {
+            "type": "boolean",
+            "description": "the record was opened with the cipher from before the instance-derived one; the browser carries none of its approvals over"
           }
         }
       },
@@ -57510,6 +57629,10 @@
           },
           "record": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceAiSessionsPushPostRequestBodyContentApplicationJsonSchemaProperti8Ca9Acdb57Record"
+          },
+          "older_cipher": {
+            "type": "boolean",
+            "description": "the record was opened with the cipher from before the instance-derived one; the browser carries none of its approvals over"
           }
         }
       },
@@ -59902,7 +60025,6 @@
       "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr826D41352E": {
         "enum": [
           "webhook",
-          "default_email",
           "email",
           "schedule",
           "http",
@@ -59921,7 +60043,8 @@
           "asset",
           "freshness",
           "app",
-          "ui"
+          "ui",
+          "job"
         ],
         "type": "string",
         "description": "job trigger kind (schedule, http, websocket...)",
@@ -59932,10 +60055,6 @@
             {
               "value": "webhook",
               "name": "Webhook"
-            },
-            {
-              "value": "default_email",
-              "name": "DefaultEmail"
             },
             {
               "value": "email",
@@ -60012,6 +60131,10 @@
             {
               "value": "ui",
               "name": "Ui"
+            },
+            {
+              "value": "job",
+              "name": "Job"
             }
           ]
         }
@@ -60430,7 +60553,6 @@
       "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82": {
         "enum": [
           "webhook",
-          "default_email",
           "email",
           "schedule",
           "http",
@@ -60449,7 +60571,8 @@
           "asset",
           "freshness",
           "app",
-          "ui"
+          "ui",
+          "job"
         ],
         "type": "string",
         "description": "job trigger kind (schedule, http, websocket...)",
@@ -60460,10 +60583,6 @@
             {
               "value": "webhook",
               "name": "Webhook"
-            },
-            {
-              "value": "default_email",
-              "name": "DefaultEmail"
             },
             {
               "value": "email",
@@ -60540,6 +60659,10 @@
             {
               "value": "ui",
               "name": "Ui"
+            },
+            {
+              "value": "job",
+              "name": "Job"
             }
           ]
         }
@@ -69120,6 +69243,10 @@
         "properties": {
           "job_token": {
             "type": "string"
+          },
+          "repo_url": {
+            "type": "string",
+            "description": "the repository url the job holds; the credential is issued only when the repository resource names this same url"
           }
         }
       },
@@ -69773,6 +69900,10 @@
           },
           "slack_oauth_client_secret": {
             "type": "string"
+          },
+          "slack_connection_notice": {
+            "type": "string",
+            "description": "Why Slack needs to be reconnected, until it is."
           },
           "teams_team_id": {
             "type": "string"
@@ -71880,7 +72011,12 @@
             "type": "string"
           },
           "is_linked": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "A resource owns this variable, at the variable\u0027s own path or as one of its \u0060\u003Cresource path\u003E_\u003Cfield\u003E\u0060 secrets"
+          },
+          "linked_resource": {
+            "type": "string",
+            "description": "Path of the resource that owns this variable, when is_linked"
           },
           "is_refreshed": {
             "type": "boolean"
@@ -73021,6 +73157,10 @@
           "display_name": {
             "type": "string",
             "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+          },
+          "deprecated": {
+            "type": "boolean",
+            "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
           }
         }
       },
@@ -73324,6 +73464,9 @@
           },
           "trust_prompt": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+          },
+          "trust_version": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs0De5B9Aff7"
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
@@ -74780,7 +74923,8 @@
       "TriggerCiTestsBatch200Response": {
         "required": [
           "pending",
-          "job_ids"
+          "job_ids",
+          "skipped"
         ],
         "type": "object",
         "properties": {
@@ -74795,6 +74939,12 @@
             "items": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriggerCiTestsBatch200ResponseSkippedItem"
             }
           }
         }
@@ -76605,11 +76755,37 @@
           "trust_prompt": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
           },
+          "trust_version": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs0De5B9Aff7"
+          },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
           },
           "moved_to": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
+          }
+        }
+      },
+      "GetAppEditorTrust200Response": {
+        "required": [
+          "viewer_isolates",
+          "viewer_email"
+        ],
+        "type": "object",
+        "properties": {
+          "trust_prompt": {
+            "$ref": "#/components/schemas/GetAppEditorTrust200ResponseTrustPrompt"
+          },
+          "version": {
+            "type": "integer",
+            "description": "The version this answer is about."
+          },
+          "viewer_isolates": {
+            "type": "boolean",
+            "description": "Whether the app viewer renders this app isolated for the caller.\n"
+          },
+          "viewer_email": {
+            "type": "string"
           }
         }
       },
@@ -76839,6 +77015,9 @@
           },
           "trust_prompt": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
+          },
+          "trust_version": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs0De5B9Aff7"
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
@@ -78055,7 +78234,7 @@
           },
           "trigger_path": {
             "type": "string",
-            "description": "Path of the trigger, schedule or app that started the job, if any"
+            "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
           },
           "token_prefix": {
             "type": "string",
@@ -78317,7 +78496,7 @@
           },
           "trigger_path": {
             "type": "string",
-            "description": "Path of the trigger, schedule or app that started the job, if any"
+            "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
           },
           "token_prefix": {
             "type": "string",
@@ -86235,6 +86414,10 @@
           "display_name": {
             "type": "string",
             "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+          },
+          "deprecated": {
+            "type": "boolean",
+            "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
           }
         }
       },
@@ -86542,6 +86725,10 @@
               },
               "started_at": {
                 "$ref": "#/components/schemas/YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatioBe79Bd543A"
+              },
+              "skipped_reason": {
+                "type": "string",
+                "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
               }
             }
           }
@@ -90809,6 +90996,25 @@
           }
         }
       },
+      "TriggerCiTestsBatch200ResponseSkippedItem": {
+        "required": [
+          "test_script_path",
+          "tested_item",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "test_script_path": {
+            "type": "string"
+          },
+          "tested_item": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
       "CheckSchemaContracts200ResponseWarningsItem": {
         "required": [
           "kind",
@@ -91842,6 +92048,10 @@
           "moved": {
             "type": "boolean",
             "description": "the backup kept changing while this page was read, so it may mix two versions; the browser starts the session over"
+          },
+          "older_cipher": {
+            "type": "boolean",
+            "description": "the head was opened with the cipher from before the instance-derived one, which anyone holding the workspace key can also write; the browser keeps no arrangement (pin) it carries"
           }
         }
       },
@@ -92125,6 +92335,35 @@
       },
       "GetAppByPath200ResponseDraft": {
         "type": "object"
+      },
+      "GetAppEditorTrust200ResponseTrustPrompt": {
+        "required": [
+          "version",
+          "deployed_by",
+          "works_isolated"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "deployed_by": {
+            "type": "string"
+          },
+          "deployer_key": {
+            "type": "string",
+            "description": "The deploying member\u0027s account, which a reused username never repeats. Absent when that account is gone, disabled or the caller\u0027s own.\n"
+          },
+          "deployed_by_viewer": {
+            "type": "boolean",
+            "description": "The version is attributed to the caller (asked about on the cloud only); the answer then holds for this version.\n"
+          },
+          "works_isolated": {
+            "type": "boolean",
+            "description": "The app\u0027s code shows no use of what only the page\u0027s origin gives, so it is opened isolated without asking.\n"
+          }
+        },
+        "description": "Set when the caller did not deploy the version, or on the cloud when they did and the app is not sandboxed. The answer is remembered per deployer, shared with the viewer\u0027s prompt; for a version of the caller\u0027s own, per version.\n"
       },
       "GetAppLiteByPath200ResponseExtraPerms": {
         "type": "object",
@@ -95290,7 +95529,12 @@
             "type": "string"
           },
           "is_linked": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "A resource owns this variable, at the variable\u0027s own path or as one of its \u0060\u003Cresource path\u003E_\u003Cfield\u003E\u0060 secrets"
+          },
+          "linked_resource": {
+            "type": "string",
+            "description": "Path of the resource that owns this variable, when is_linked"
           },
           "is_refreshed": {
             "type": "boolean"
@@ -95692,6 +95936,10 @@
           "display_name": {
             "type": "string",
             "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+          },
+          "deprecated": {
+            "type": "boolean",
+            "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
           }
         }
       },
@@ -96158,6 +96406,10 @@
           },
           "started_at": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatioBe79Bd543A"
+          },
+          "skipped_reason": {
+            "type": "string",
+            "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
           }
         }
       },
@@ -97076,7 +97328,7 @@
           },
           "trigger_path": {
             "type": "string",
-            "description": "Path of the trigger, schedule or app that started the job, if any"
+            "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
           },
           "token_prefix": {
             "type": "string",
@@ -97264,7 +97516,7 @@
           },
           "trigger_path": {
             "type": "string",
-            "description": "Path of the trigger, schedule or app that started the job, if any"
+            "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
           },
           "token_prefix": {
             "type": "string",
@@ -100669,6 +100921,10 @@
           },
           "success": {
             "type": "boolean"
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "A failed run that was marked as handled."
           }
         }
       },
@@ -100701,6 +100957,10 @@
           },
           "success": {
             "type": "boolean"
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "A failed run that was marked as handled."
           }
         }
       },
@@ -106771,7 +107031,6 @@
       "ResumeSuspendedTriggerJobsTriggerKindParameter": {
         "enum": [
           "webhook",
-          "default_email",
           "email",
           "schedule",
           "http",
@@ -106790,7 +107049,8 @@
           "asset",
           "freshness",
           "app",
-          "ui"
+          "ui",
+          "job"
         ],
         "type": "string",
         "description": "job trigger kind (schedule, http, websocket...)",
@@ -106803,10 +107063,6 @@
               "name": "Webhook"
             },
             {
-              "value": "default_email",
-              "name": "DefaultEmail"
-            },
-            {
               "value": "email",
               "name": "Email"
             },
@@ -106881,6 +107137,10 @@
             {
               "value": "ui",
               "name": "Ui"
+            },
+            {
+              "value": "job",
+              "name": "Job"
             }
           ]
         }
@@ -106888,7 +107148,6 @@
       "CancelSuspendedTriggerJobsTriggerKindParameter": {
         "enum": [
           "webhook",
-          "default_email",
           "email",
           "schedule",
           "http",
@@ -106907,7 +107166,8 @@
           "asset",
           "freshness",
           "app",
-          "ui"
+          "ui",
+          "job"
         ],
         "type": "string",
         "description": "job trigger kind (schedule, http, websocket...)",
@@ -106918,10 +107178,6 @@
             {
               "value": "webhook",
               "name": "Webhook"
-            },
-            {
-              "value": "default_email",
-              "name": "DefaultEmail"
             },
             {
               "value": "email",
@@ -106998,6 +107254,10 @@
             {
               "value": "ui",
               "name": "Ui"
+            },
+            {
+              "value": "job",
+              "name": "Job"
             }
           ]
         }
@@ -109997,7 +110257,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -110166,7 +110426,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -110426,7 +110686,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -110595,7 +110855,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -110789,7 +111049,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -110958,7 +111218,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -111152,7 +111412,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -111321,7 +111581,7 @@
               },
               "trigger_path": {
                 "type": "string",
-                "description": "Path of the trigger, schedule or app that started the job, if any"
+                "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
               },
               "token_prefix": {
                 "type": "string",
@@ -112906,6 +113166,10 @@
       "type": "boolean",
       "description": "Fork the workspace."
     },
+    "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces4A54F0E164": {
+      "type": "boolean",
+      "description": "Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles."
+    },
     "YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspacesC29F89728C": {
       "type": "boolean"
     },
@@ -113571,6 +113835,9 @@
       "type": "boolean"
     },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert89338F5Da0": {
+      "type": "boolean"
+    },
+    "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert926B5Ae1A3": {
       "type": "boolean"
     },
     "YamlPathsWWorkspaceWorkspacesRolesGetResponses200ContentApplicationJsonSchemaPropert6Cfe4Eac98": {
@@ -115443,7 +115710,12 @@
       "type": "string"
     },
     "YamlPathsWWorkspaceVariablesGetPathGetResponses200ContentApplicationJsonSchemaAll957Ab1Aa5D": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "A resource owns this variable, at the variable\u0027s own path or as one of its \u0060\u003Cresource path\u003E_\u003Cfield\u003E\u0060 secrets"
+    },
+    "YamlPathsWWorkspaceVariablesGetPathGetResponses200ContentApplicationJsonSchemaAllA0D524Fbc9": {
+      "type": "string",
+      "description": "Path of the resource that owns this variable, when is_linked"
     },
     "YamlPathsWWorkspaceVariablesGetPathGetResponses200ContentApplicationJsonSchemaAllE31C18E7E0": {
       "type": "boolean"
@@ -115905,6 +116177,10 @@
     "YamlPathsWWorkspaceResourcesTypeCreatePostRequestBodyContentApplicationJsonSchemaPro6Ade043Ee2": {
       "type": "string",
       "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+    },
+    "YamlPathsWWorkspaceResourcesTypeCreatePostRequestBodyContentApplicationJsonSchemaProAa7368B810": {
+      "type": "boolean",
+      "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
     },
     "YamlPathsWWorkspaceResourcesTypeUpdatePathPostRequestBodyContentApplicationJsonSch9A11530432": {},
     "YamlPathsWWorkspaceResourcesTypeUpdatePathPostRequestBodyContentApplicationJsonSch4365Ac652D": {
@@ -118308,10 +118584,22 @@
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs575F2D111C": {
       "type": "integer",
-      "description": "The live app version; an answer is remembered per version."
+      "description": "The live app version."
     },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs64Fa4A81F7": {
       "type": "string"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs903A5Fa67B": {
+      "type": "string",
+      "description": "The deploying member\u0027s account, which a reused username never repeats; an answer is remembered under it. Absent when that account is gone or disabled, or is the viewer\u0027s own, and the answer is then kept for this version.\n"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsFef8F53360": {
+      "type": "boolean",
+      "description": "The version is attributed to the viewer (asked about on the cloud only); the answer then holds for this version.\n"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsE065Bde50E": {
+      "type": "boolean",
+      "description": "The app\u0027s code shows no use of what only the page\u0027s origin gives: the viewer opens it isolated without asking.\n"
     },
     "YamlPathsScriptsHubGetPathGetParameters0SchemaC3Fe31Eafe": {
       "type": "string"
@@ -118862,6 +119150,10 @@
     },
     "YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatio18225Aa740": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatio0649C452Af": {
+      "type": "string",
+      "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
     },
     "YamlPathsWWorkspaceScriptsCheckSchemaContractsPostResponses200ContentApplicationJson6509364C99": {
       "type": "string"
@@ -120033,6 +120325,10 @@
     "YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProperA94896Ad52": {
       "type": "object"
     },
+    "YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProperBb24Bff315": {
+      "type": "boolean",
+      "description": "the record was opened with the cipher from before the instance-derived one; the browser carries none of its approvals over"
+    },
     "YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper32911Df1Ba": {
       "type": "array",
       "items": {
@@ -120058,6 +120354,10 @@
     "YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper1Fdf399352": {
       "type": "boolean",
       "description": "the backup kept changing while this page was read, so it may mix two versions; the browser starts the session over"
+    },
+    "YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper2D925C4F65": {
+      "type": "boolean",
+      "description": "the head was opened with the cipher from before the instance-derived one, which anyone holding the workspace key can also write; the browser keeps no arrangement (pin) it carries"
     },
     "YamlPathsWWorkspaceAiSessionsPushPostRequestBodyContentApplicationJsonSchemaProperti0B9921Cfcc": {
       "type": "string"
@@ -121306,7 +121606,7 @@
     },
     "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPrC718Be25Af": {
       "type": "string",
-      "description": "Path of the trigger, schedule or app that started the job, if any"
+      "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
     },
     "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr6168Bf333E": {
       "type": "string",
@@ -121483,7 +121783,7 @@
     },
     "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemAe2Fcb26B6": {
       "type": "string",
-      "description": "Path of the trigger, schedule or app that started the job, if any"
+      "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
     },
     "YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItem06Cb31A21C": {
       "type": "string",
@@ -121959,7 +122259,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -122147,7 +122447,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -122311,7 +122611,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -122464,7 +122764,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -126387,6 +126687,10 @@
     "YamlPathsWWorkspaceInputsHistoryGetResponses200ContentApplicationJsonSchemaItemsPro026Eee8F9F": {
       "type": "boolean"
     },
+    "YamlPathsWWorkspaceInputsHistoryGetResponses200ContentApplicationJsonSchemaItemsPro0Ddfdd2B53": {
+      "type": "boolean",
+      "description": "A failed run that was marked as handled."
+    },
     "YamlPathsWWorkspaceInputsCreatePostRequestBodyContentApplicationJsonSchemaProperties999C06135D": {
       "type": "string"
     },
@@ -128742,6 +129046,10 @@
         },
         "started_at": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatioBe79Bd543A"
+        },
+        "skipped_reason": {
+          "type": "string",
+          "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
         }
       }
     },
@@ -130299,6 +130607,10 @@
         },
         "record": {
           "$ref": "#/components/schemas/AiSessionBackupChatRecord"
+        },
+        "older_cipher": {
+          "type": "boolean",
+          "description": "the record was opened with the cipher from before the instance-derived one; the browser carries none of its approvals over"
         }
       }
     },
@@ -130343,6 +130655,10 @@
         "moved": {
           "type": "boolean",
           "description": "the backup kept changing while this page was read, so it may mix two versions; the browser starts the session over"
+        },
+        "older_cipher": {
+          "type": "boolean",
+          "description": "the head was opened with the cipher from before the instance-derived one, which anyone holding the workspace key can also write; the browser keeps no arrangement (pin) it carries"
         }
       }
     },
@@ -131401,6 +131717,10 @@
         },
         "success": {
           "type": "boolean"
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "A failed run that was marked as handled."
         }
       }
     },
@@ -131578,7 +131898,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -131763,7 +132083,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -133031,7 +133351,12 @@
           "type": "string"
         },
         "is_linked": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "A resource owns this variable, at the variable\u0027s own path or as one of its \u0060\u003Cresource path\u003E_\u003Cfield\u003E\u0060 secrets"
+        },
+        "linked_resource": {
+          "type": "string",
+          "description": "Path of the resource that owns this variable, when is_linked"
         },
         "is_refreshed": {
           "type": "boolean"
@@ -134083,6 +134408,10 @@
         "display_name": {
           "type": "string",
           "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+        },
+        "deprecated": {
+          "type": "boolean",
+          "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
         }
       }
     },
@@ -134693,7 +135022,6 @@
     "JobTriggerKind": {
       "enum": [
         "webhook",
-        "default_email",
         "email",
         "schedule",
         "http",
@@ -134712,7 +135040,8 @@
         "asset",
         "freshness",
         "app",
-        "ui"
+        "ui",
+        "job"
       ],
       "type": "string",
       "description": "job trigger kind (schedule, http, websocket...)",
@@ -134723,10 +135052,6 @@
           {
             "value": "webhook",
             "name": "Webhook"
-          },
-          {
-            "value": "default_email",
-            "name": "DefaultEmail"
           },
           {
             "value": "email",
@@ -134803,6 +135128,10 @@
           {
             "value": "ui",
             "name": "Ui"
+          },
+          {
+            "value": "job",
+            "name": "Job"
           }
         ]
       }
@@ -140692,6 +141021,9 @@
         "trust_prompt": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"
         },
+        "trust_version": {
+          "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs0De5B9Aff7"
+        },
         "icon": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C"
         },
@@ -142245,6 +142577,7 @@
         "manage_triggers",
         "run",
         "fork",
+        "fork_data",
         "visibility"
       ],
       "type": "object",
@@ -142273,6 +142606,10 @@
           "type": "boolean",
           "description": "Fork the workspace."
         },
+        "fork_data": {
+          "type": "boolean",
+          "description": "Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles."
+        },
         "visibility": {
           "$ref": "#/components/schemas/YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces7Ccbc96C53"
         }
@@ -142300,6 +142637,9 @@
           "type": "boolean"
         },
         "fork": {
+          "type": "boolean"
+        },
+        "fork_data": {
           "type": "boolean"
         },
         "visibility": {
@@ -148428,6 +148768,9 @@
         "fork": {
           "type": "boolean"
         },
+        "fork_data": {
+          "type": "boolean"
+        },
         "visibility": {
           "$ref": "#/components/schemas/RoleDefinitionCapabilitiesVisibility"
         }
@@ -149846,6 +150189,10 @@
             },
             "started_at": {
               "$ref": "#/components/schemas/YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatioBe79Bd543A"
+            },
+            "skipped_reason": {
+              "type": "string",
+              "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
             }
           }
         }
@@ -153972,7 +154319,12 @@
           "type": "string"
         },
         "is_linked": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "A resource owns this variable, at the variable\u0027s own path or as one of its \u0060\u003Cresource path\u003E_\u003Cfield\u003E\u0060 secrets"
+        },
+        "linked_resource": {
+          "type": "string",
+          "description": "Path of the resource that owns this variable, when is_linked"
         },
         "is_refreshed": {
           "type": "boolean"
@@ -154374,6 +154726,10 @@
         "display_name": {
           "type": "string",
           "description": "The name the product goes by, e.g. \u0022Google Sheets\u0022 for gsheets. Absent where nobody named the type."
+        },
+        "deprecated": {
+          "type": "boolean",
+          "description": "Set by the hub sync for a type the hub has deprecated; its description names the replacement. Absent when false."
         }
       }
     },
@@ -154840,6 +155196,10 @@
         },
         "started_at": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceScriptsCiTestResultsKindPathGetResponses200ContentApplicatioBe79Bd543A"
+        },
+        "skipped_reason": {
+          "type": "string",
+          "description": "Why the test would not run for this item if it were deployed now, and how to have it run. Absent when it would run."
         }
       }
     },
@@ -155758,7 +156118,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -155946,7 +156306,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -159351,6 +159711,10 @@
         },
         "success": {
           "type": "boolean"
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "A failed run that was marked as handled."
         }
       }
     },
@@ -159383,6 +159747,10 @@
         },
         "success": {
           "type": "boolean"
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "A failed run that was marked as handled."
         }
       }
     },
@@ -161991,7 +162359,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -162153,7 +162521,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -162340,7 +162708,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -162502,7 +162870,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163067,7 +163435,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163229,7 +163597,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163416,7 +163784,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163578,7 +163946,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163765,7 +164133,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -163927,7 +164295,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -164114,7 +164482,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -164276,7 +164644,7 @@
         },
         "trigger_path": {
           "type": "string",
-          "description": "Path of the trigger, schedule or app that started the job, if any"
+          "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
         },
         "token_prefix": {
           "type": "string",
@@ -166551,7 +166919,7 @@
             },
             "trigger_path": {
               "type": "string",
-              "description": "Path of the trigger, schedule or app that started the job, if any"
+              "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
             },
             "token_prefix": {
               "type": "string",
@@ -166720,7 +167088,7 @@
             },
             "trigger_path": {
               "type": "string",
-              "description": "Path of the trigger, schedule or app that started the job, if any"
+              "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
             },
             "token_prefix": {
               "type": "string",
@@ -167540,7 +167908,7 @@
             },
             "trigger_path": {
               "type": "string",
-              "description": "Path of the trigger, schedule or app that started the job, if any"
+              "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
             },
             "token_prefix": {
               "type": "string",
@@ -167709,7 +168077,7 @@
             },
             "trigger_path": {
               "type": "string",
-              "description": "Path of the trigger, schedule or app that started the job, if any"
+              "description": "Path of the trigger, schedule or app that started the job, or the id of the job that did, if any"
             },
             "token_prefix": {
               "type": "string",

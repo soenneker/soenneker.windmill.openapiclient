@@ -34,7 +34,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Scripts.Trigger_ci_tests_batch
         {
         }
         /// <summary>
-        /// Queues the CI tests of items deployed with `skip_ci_tests`, plus those of the scriptsimporting them, once nothing those tests read (the tested items, the test scripts andtheir imports) still has a dependency job queued or running. While one does, nothing isqueued and `pending` lists those paths: call again later, or pass `ignore_pending` toqueue them anyway. The tests run as the caller, who must be able to deploy each item.
+        /// Queues the CI tests of items deployed with `skip_ci_tests`, plus those of the scriptsimporting them, once nothing those tests read (the tested items, the test scripts andtheir imports) still has a dependency job queued or running. While one does, nothing isqueued and `pending` lists those paths: call again later, or pass `ignore_pending` toqueue them anyway. The caller must be able to deploy each item. Each test runs as itsown script&apos;s identity (its on-behalf-of identity, else its last deployer); a test whoseidentity is no longer an active member, or cannot write the tested item, is not queuedand is listed in `skipped` with the reason.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Scripts.Trigger_ci_tests_batch
             return await RequestAdapter.SendAsync<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200Response>(requestInfo, global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Queues the CI tests of items deployed with `skip_ci_tests`, plus those of the scriptsimporting them, once nothing those tests read (the tested items, the test scripts andtheir imports) still has a dependency job queued or running. While one does, nothing isqueued and `pending` lists those paths: call again later, or pass `ignore_pending` toqueue them anyway. The tests run as the caller, who must be able to deploy each item.
+        /// Queues the CI tests of items deployed with `skip_ci_tests`, plus those of the scriptsimporting them, once nothing those tests read (the tested items, the test scripts andtheir imports) still has a dependency job queued or running. While one does, nothing isqueued and `pending` lists those paths: call again later, or pass `ignore_pending` toqueue them anyway. The caller must be able to deploy each item. Each test runs as itsown script&apos;s identity (its on-behalf-of identity, else its last deployer); a test whoseidentity is no longer an active member, or cannot write the tested item, is not queuedand is listed in `skipped` with the reason.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

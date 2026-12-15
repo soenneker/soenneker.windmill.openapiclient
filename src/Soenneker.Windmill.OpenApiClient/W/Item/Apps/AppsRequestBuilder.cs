@@ -7,6 +7,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Create_raw;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Create_raw_source;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Custom_path_exists;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Delete;
+using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Editor_trust;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Embed_token;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Exists;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Get;
@@ -61,6 +62,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Delete.DeleteRequestBuilder DeletePath
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Delete.DeleteRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The editor_trust property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Editor_trust.Editor_trustRequestBuilder Editor_trust
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Editor_trust.Editor_trustRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The embed_token property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Embed_token.Embed_tokenRequestBuilder Embed_token

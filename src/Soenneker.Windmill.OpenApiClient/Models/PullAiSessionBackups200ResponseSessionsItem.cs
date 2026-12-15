@@ -33,6 +33,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("moved") is { } nullNodeMoved && nullNodeMoved.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Moved = null;
             if (parseNode.GetChildNode("next") is null) { _explicitNullValueNext = default!; _explicitNullProperties?.Remove("next"); }
             else if (parseNode.GetChildNode("next") is { } nullNodeNext && nullNodeNext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Next = null;
+            if (parseNode.GetChildNode("older_cipher") is null) { _explicitNullValueOlderCipher = default!; _explicitNullProperties?.Remove("older_cipher"); }
+            else if (parseNode.GetChildNode("older_cipher") is { } nullNodeOlderCipher && nullNodeOlderCipher.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OlderCipher = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -110,6 +112,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper65348D3Dea Next { get => _explicitNullValueNext; set { _explicitNullValueNext = value; AdditionalData?.Remove("next"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next"); else _explicitNullProperties?.Remove("next"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper65348D3Dea _explicitNullValueNext = default!;
 #endif
+        /// <summary>the head was opened with the cipher from before the instance-derived one, which anyone holding the workspace key can also write; the browser keeps no arrangement (pin) it carries</summary>
+        public bool? OlderCipher { get => _explicitNullValueOlderCipher; set { _explicitNullValueOlderCipher = value; AdditionalData?.Remove("older_cipher"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("older_cipher"); else _explicitNullProperties?.Remove("older_cipher"); } }
+        private bool? _explicitNullValueOlderCipher = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.PullAiSessionBackups200ResponseSessionsItem"/> and sets the default values.
         /// </summary>
@@ -133,7 +138,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "artifacts", n => { Artifacts = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.PullAiSessionBackups200ResponseSessionsItemArtifacts>(global::Soenneker.Windmill.OpenApiClient.Models.PullAiSessionBackups200ResponseSessionsItemArtifacts.CreateFromDiscriminatorValue); } },
                 { "chats", n => { Chats = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProperF157710A2E>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProperF157710A2E.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -143,6 +148,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "listing", n => { Listing = n.GetStringValue(); } },
                 { "moved", n => { Moved = n.GetBoolValue(); } },
                 { "next", n => { Next = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper65348D3Dea>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper65348D3Dea.CreateFromDiscriminatorValue); } },
+                { "older_cipher", n => { OlderCipher = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -160,6 +166,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("listing", Listing);
             writer.WriteBoolValue("moved", Moved);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAiSessionsPullPostResponses200ContentApplicationJsonSchemaProper65348D3Dea>("next", Next);
+            writer.WriteBoolValue("older_cipher", OlderCipher);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -25,6 +25,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("flows") is { } nullNodeFlows && nullNodeFlows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Flows = null;
             if (parseNode.GetChildNode("fork") is null) { _explicitNullValueFork = default!; _explicitNullProperties?.Remove("fork"); }
             else if (parseNode.GetChildNode("fork") is { } nullNodeFork && nullNodeFork.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fork = null;
+            if (parseNode.GetChildNode("fork_data") is null) { _explicitNullValueForkData = default!; _explicitNullProperties?.Remove("fork_data"); }
+            else if (parseNode.GetChildNode("fork_data") is { } nullNodeForkData && nullNodeForkData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForkData = null;
             if (parseNode.GetChildNode("manage_schedules") is null) { _explicitNullValueManageSchedules = default!; _explicitNullProperties?.Remove("manage_schedules"); }
             else if (parseNode.GetChildNode("manage_schedules") is { } nullNodeManageSchedules && nullNodeManageSchedules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageSchedules = null;
             if (parseNode.GetChildNode("manage_triggers") is null) { _explicitNullValueManageTriggers = default!; _explicitNullProperties?.Remove("manage_triggers"); }
@@ -49,6 +51,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Fork the workspace.</summary>
         public bool? Fork { get => _explicitNullValueFork; set { _explicitNullValueFork = value; AdditionalData?.Remove("fork"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fork"); else _explicitNullProperties?.Remove("fork"); } }
         private bool? _explicitNullValueFork = default!;
+        /// <summary>Fork with the rows of data tables, not only their schema. Withheld unless set; an admin always holds it. Never covers a data table under roles.</summary>
+        public bool? ForkData { get => _explicitNullValueForkData; set { _explicitNullValueForkData = value; AdditionalData?.Remove("fork_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fork_data"); else _explicitNullProperties?.Remove("fork_data"); } }
+        private bool? _explicitNullValueForkData = default!;
         /// <summary>The manage_schedules property</summary>
         public bool? ManageSchedules { get => _explicitNullValueManageSchedules; set { _explicitNullValueManageSchedules = value; AdditionalData?.Remove("manage_schedules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manage_schedules"); else _explicitNullProperties?.Remove("manage_schedules"); } }
         private bool? _explicitNullValueManageSchedules = default!;
@@ -91,12 +96,13 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "apps", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces04F13974Ef>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueApps = default; _explicitNullProperties?.Remove("apps"); AdditionalData["apps"] = unknown; } else { Apps = parsed; AdditionalData.Remove("apps"); } } },
                 { "code", n => { Code = n.GetBoolValue(); } },
                 { "flows", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces63954A2E02>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFlows = default; _explicitNullProperties?.Remove("flows"); AdditionalData["flows"] = unknown; } else { Flows = parsed; AdditionalData.Remove("flows"); } } },
                 { "fork", n => { Fork = n.GetBoolValue(); } },
+                { "fork_data", n => { ForkData = n.GetBoolValue(); } },
                 { "manage_schedules", n => { ManageSchedules = n.GetBoolValue(); } },
                 { "manage_triggers", n => { ManageTriggers = n.GetBoolValue(); } },
                 { "run", n => { Run = n.GetBoolValue(); } },
@@ -114,6 +120,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteBoolValue("code", Code);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWorkspacesUsersGetResponses200ContentApplicationJsonSchemaPropertiesWorkspaces63954A2E02>("flows", Flows);
             writer.WriteBoolValue("fork", Fork);
+            writer.WriteBoolValue("fork_data", ForkData);
             writer.WriteBoolValue("manage_schedules", ManageSchedules);
             writer.WriteBoolValue("manage_triggers", ManageTriggers);
             writer.WriteBoolValue("run", Run);

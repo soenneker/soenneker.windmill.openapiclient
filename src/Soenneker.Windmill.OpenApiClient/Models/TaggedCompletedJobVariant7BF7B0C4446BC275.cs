@@ -397,7 +397,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>job trigger kind (schedule, http, websocket...)</summary>
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82? TriggerKind { get => _explicitNullValueTriggerKind; set { _explicitNullValueTriggerKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger_kind"); else _explicitNullProperties?.Remove("trigger_kind"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsCompletedListGetResponses200ContentApplicationJsonSchemaItemE6371E1A82? _explicitNullValueTriggerKind = default!;
-        /// <summary>Path of the trigger, schedule or app that started the job, if any</summary>
+        /// <summary>Path of the trigger, schedule or app that started the job, or the id of the job that did, if any</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TriggerPath { get => _explicitNullValueTriggerPath; set { _explicitNullValueTriggerPath = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trigger_path"); else _explicitNullProperties?.Remove("trigger_path"); } }

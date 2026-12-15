@@ -11,10 +11,6 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         #pragma warning disable CS1591
         Webhook,
         #pragma warning restore CS1591
-        [EnumMember(Value = "default_email")]
-        #pragma warning disable CS1591
-        DefaultEmail,
-        #pragma warning restore CS1591
         [EnumMember(Value = "email")]
         #pragma warning disable CS1591
         Email,
@@ -90,6 +86,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         [EnumMember(Value = "ui")]
         #pragma warning disable CS1591
         Ui,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "job")]
+        #pragma warning disable CS1591
+        Job,
         #pragma warning restore CS1591
     }
 }

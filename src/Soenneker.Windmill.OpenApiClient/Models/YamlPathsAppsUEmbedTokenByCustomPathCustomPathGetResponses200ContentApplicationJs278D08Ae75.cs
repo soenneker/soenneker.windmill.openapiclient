@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Windmill.OpenApiClient.Models
 {
     /// <summary>
-    /// Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.
+    /// Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version (on the cloud, also when they did): the viewer is asked before its code runs, or to open it isolated.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 : IAdditionalDataHolder, IParsable
@@ -20,8 +20,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("deployed_by") is null) { _explicitNullValueDeployedBy = default!; _explicitNullProperties?.Remove("deployed_by"); }
             else if (parseNode.GetChildNode("deployed_by") is { } nullNodeDeployedBy && nullNodeDeployedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeployedBy = null;
+            if (parseNode.GetChildNode("deployed_by_viewer") is null) { _explicitNullValueDeployedByViewer = default!; _explicitNullProperties?.Remove("deployed_by_viewer"); }
+            else if (parseNode.GetChildNode("deployed_by_viewer") is { } nullNodeDeployedByViewer && nullNodeDeployedByViewer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeployedByViewer = null;
+            if (parseNode.GetChildNode("deployer_key") is null) { _explicitNullValueDeployerKey = default!; _explicitNullProperties?.Remove("deployer_key"); }
+            else if (parseNode.GetChildNode("deployer_key") is { } nullNodeDeployerKey && nullNodeDeployerKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeployerKey = null;
             if (parseNode.GetChildNode("version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("version"); }
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
+            if (parseNode.GetChildNode("works_isolated") is null) { _explicitNullValueWorksIsolated = default!; _explicitNullProperties?.Remove("works_isolated"); }
+            else if (parseNode.GetChildNode("works_isolated") is { } nullNodeWorksIsolated && nullNodeWorksIsolated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorksIsolated = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -36,9 +42,25 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string DeployedBy { get => _explicitNullValueDeployedBy; set { _explicitNullValueDeployedBy = value; AdditionalData?.Remove("deployed_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployed_by"); else _explicitNullProperties?.Remove("deployed_by"); } }
         private string _explicitNullValueDeployedBy = default!;
 #endif
-        /// <summary>The live app version; an answer is remembered per version.</summary>
+        /// <summary>The version is attributed to the viewer (asked about on the cloud only); the answer then holds for this version.</summary>
+        public bool? DeployedByViewer { get => _explicitNullValueDeployedByViewer; set { _explicitNullValueDeployedByViewer = value; AdditionalData?.Remove("deployed_by_viewer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployed_by_viewer"); else _explicitNullProperties?.Remove("deployed_by_viewer"); } }
+        private bool? _explicitNullValueDeployedByViewer = default!;
+        /// <summary>The deploying member&apos;s account, which a reused username never repeats; an answer is remembered under it. Absent when that account is gone or disabled, or is the viewer&apos;s own, and the answer is then kept for this version.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DeployerKey { get => _explicitNullValueDeployerKey; set { _explicitNullValueDeployerKey = value; AdditionalData?.Remove("deployer_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployer_key"); else _explicitNullProperties?.Remove("deployer_key"); } }
+        private string? _explicitNullValueDeployerKey = default!;
+#nullable restore
+#else
+        public string DeployerKey { get => _explicitNullValueDeployerKey; set { _explicitNullValueDeployerKey = value; AdditionalData?.Remove("deployer_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployer_key"); else _explicitNullProperties?.Remove("deployer_key"); } }
+        private string _explicitNullValueDeployerKey = default!;
+#endif
+        /// <summary>The live app version.</summary>
         public int? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
         private int? _explicitNullValueVersion = default!;
+        /// <summary>The app&apos;s code shows no use of what only the page&apos;s origin gives: the viewer opens it isolated without asking.</summary>
+        public bool? WorksIsolated { get => _explicitNullValueWorksIsolated; set { _explicitNullValueWorksIsolated = value; AdditionalData?.Remove("works_isolated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("works_isolated"); else _explicitNullProperties?.Remove("works_isolated"); } }
+        private bool? _explicitNullValueWorksIsolated = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75"/> and sets the default values.
         /// </summary>
@@ -64,10 +86,13 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "deployed_by", n => { DeployedBy = n.GetStringValue(); } },
+                { "deployed_by_viewer", n => { DeployedByViewer = n.GetBoolValue(); } },
+                { "deployer_key", n => { DeployerKey = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
+                { "works_isolated", n => { WorksIsolated = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -78,7 +103,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("deployed_by", DeployedBy);
+            writer.WriteBoolValue("deployed_by_viewer", DeployedByViewer);
+            writer.WriteStringValue("deployer_key", DeployerKey);
             writer.WriteIntValue("version", Version);
+            writer.WriteBoolValue("works_isolated", WorksIsolated);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

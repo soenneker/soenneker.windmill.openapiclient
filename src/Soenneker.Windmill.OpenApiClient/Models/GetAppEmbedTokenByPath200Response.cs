@@ -35,6 +35,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("token") is { } nullNodeToken && nullNodeToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Token = null;
             if (parseNode.GetChildNode("trust_prompt") is null) { _explicitNullValueTrustPrompt = default!; _explicitNullProperties?.Remove("trust_prompt"); }
             else if (parseNode.GetChildNode("trust_prompt") is { } nullNodeTrustPrompt && nullNodeTrustPrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TrustPrompt = null;
+            if (parseNode.GetChildNode("trust_version") is null) { _explicitNullValueTrustVersion = default!; _explicitNullProperties?.Remove("trust_version"); }
+            else if (parseNode.GetChildNode("trust_version") is { } nullNodeTrustVersion && nullNodeTrustVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TrustVersion = null;
             if (parseNode.GetChildNode("viewer_email") is null) { _explicitNullValueViewerEmail = default!; _explicitNullProperties?.Remove("viewer_email"); }
             else if (parseNode.GetChildNode("viewer_email") is { } nullNodeViewerEmail && nullNodeViewerEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewerEmail = null;
             if (parseNode.GetChildNode("workspace_id") is null) { _explicitNullValueWorkspaceId = default!; _explicitNullProperties?.Remove("workspace_id"); }
@@ -102,7 +104,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }
         private string _explicitNullValueToken = default!;
 #endif
-        /// <summary>Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version: 1.908.1 its code runs, or to open it isolated.</summary>
+        /// <summary>Set when the app runs with this viewer&apos;s session and the viewer did not deploy its live version (on the cloud, also when they did): the viewer is asked before its code runs, or to open it isolated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75? TrustPrompt { get => _explicitNullValueTrustPrompt; set { _explicitNullValueTrustPrompt = value; AdditionalData?.Remove("trust_prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_prompt"); else _explicitNullProperties?.Remove("trust_prompt"); } }
@@ -112,6 +114,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 TrustPrompt { get => _explicitNullValueTrustPrompt; set { _explicitNullValueTrustPrompt = value; AdditionalData?.Remove("trust_prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_prompt"); else _explicitNullProperties?.Remove("trust_prompt"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75 _explicitNullValueTrustPrompt = default!;
 #endif
+        /// <summary>The app version trust_prompt (or its absence) was decided on, when the app renders with the viewer&apos;s session. The viewer renders that version only, and asks again for any other.</summary>
+        public int? TrustVersion { get => _explicitNullValueTrustVersion; set { _explicitNullValueTrustVersion = value; AdditionalData?.Remove("trust_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trust_version"); else _explicitNullProperties?.Remove("trust_version"); } }
+        private int? _explicitNullValueTrustVersion = default!;
         /// <summary>The caller&apos;s own email, returned alongside sdk_scopes and trust_prompt so the viewer can key its stored answer per person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,7 +160,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "app_path", n => { AppPath = n.GetStringValue(); } },
                 { "expiration", n => { Expiration = n.GetDateTimeOffsetValue(); } },
@@ -166,6 +171,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "sdk_scopes", n => { SdkScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
                 { "trust_prompt", n => { TrustPrompt = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75.CreateFromDiscriminatorValue); } },
+                { "trust_version", n => { TrustVersion = n.GetIntValue(); } },
                 { "viewer_email", n => { ViewerEmail = n.GetStringValue(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetStringValue(); } },
             };
@@ -186,6 +192,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("sdk_scopes", SdkScopes);
             writer.WriteStringValue("token", Token);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs278D08Ae75>("trust_prompt", TrustPrompt);
+            writer.WriteIntValue("trust_version", TrustVersion);
             writer.WriteStringValue("viewer_email", ViewerEmail);
             writer.WriteStringValue("workspace_id", WorkspaceId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -47,6 +47,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_secret") is { } nullNodeIsSecret && nullNodeIsSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsSecret = null;
             if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
             else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
+            if (parseNode.GetChildNode("linked_resource") is null) { _explicitNullValueLinkedResource = default!; _explicitNullProperties?.Remove("linked_resource"); }
+            else if (parseNode.GetChildNode("linked_resource") is { } nullNodeLinkedResource && nullNodeLinkedResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedResource = null;
             if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
             else if (parseNode.GetChildNode("path") is { } nullNodePath && nullNodePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Path = null;
             if (parseNode.GetChildNode("refresh_error") is null) { _explicitNullValueRefreshError = default!; _explicitNullProperties?.Remove("refresh_error"); }
@@ -121,7 +123,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The is_expired property</summary>
         public bool? IsExpired { get => _explicitNullValueIsExpired; set { _explicitNullValueIsExpired = value; AdditionalData?.Remove("is_expired"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_expired"); else _explicitNullProperties?.Remove("is_expired"); } }
         private bool? _explicitNullValueIsExpired = default!;
-        /// <summary>The is_linked property</summary>
+        /// <summary>A resource owns this variable, at the variable&apos;s own path or as one of its `&lt;resource path&gt;_&lt;field&gt;` secrets</summary>
         public bool? IsLinked { get => _explicitNullValueIsLinked; set { _explicitNullValueIsLinked = value; AdditionalData?.Remove("is_linked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_linked"); else _explicitNullProperties?.Remove("is_linked"); } }
         private bool? _explicitNullValueIsLinked = default!;
         /// <summary>The is_oauth property</summary>
@@ -142,6 +144,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public List<string> Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
         private List<string> _explicitNullValueLabels = default!;
+#endif
+        /// <summary>Path of the resource that owns this variable, when is_linked</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LinkedResource { get => _explicitNullValueLinkedResource; set { _explicitNullValueLinkedResource = value; AdditionalData?.Remove("linked_resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_resource"); else _explicitNullProperties?.Remove("linked_resource"); } }
+        private string? _explicitNullValueLinkedResource = default!;
+#nullable restore
+#else
+        public string LinkedResource { get => _explicitNullValueLinkedResource; set { _explicitNullValueLinkedResource = value; AdditionalData?.Remove("linked_resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_resource"); else _explicitNullProperties?.Remove("linked_resource"); } }
+        private string _explicitNullValueLinkedResource = default!;
 #endif
         /// <summary>The path property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -212,7 +224,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "account", n => { Account = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -229,6 +241,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "is_refreshed", n => { IsRefreshed = n.GetBoolValue(); } },
                 { "is_secret", n => { IsSecret = n.GetBoolValue(); } },
                 { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "linked_resource", n => { LinkedResource = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "refresh_error", n => { RefreshError = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
@@ -259,6 +272,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteBoolValue("is_refreshed", IsRefreshed);
             writer.WriteBoolValue("is_secret", IsSecret);
             writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
+            writer.WriteStringValue("linked_resource", LinkedResource);
             writer.WriteStringValue("path", Path);
             writer.WriteStringValue("refresh_error", RefreshError);
             writer.WriteStringValue("value", Value);

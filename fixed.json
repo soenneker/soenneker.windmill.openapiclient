@@ -3246,6 +3246,90 @@
         }
       }
     },
+    "/settings/check_email_domain": {
+      "post": {
+        "tags": [
+          "setting"
+        ],
+        "summary": "check whether emails sent to a domain can reach the email triggers of this instance (require superadmin)",
+        "operationId": "CheckEmailDomain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckEmailDomainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "the result of each check, in the order to fix them",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckEmailDomain200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/email_domain_test": {
+      "post": {
+        "tags": [
+          "setting"
+        ],
+        "summary": "start a test of the saved email domain, which waits for an email to a one-time address (require superadmin)",
+        "operationId": "StartEmailDomainTest",
+        "responses": {
+          "200": {
+            "description": "the one-time address, valid until the next test starts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartEmailDomainTest200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings/email_domain_test/{id}": {
+      "get": {
+        "tags": [
+          "setting"
+        ],
+        "summary": "the email received for an email domain test, null while none has arrived (require superadmin)",
+        "operationId": "GetEmailDomainTestEmail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the first email received at the one-time address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailDomainTestEmail200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/settings/test_smtp": {
       "post": {
         "tags": [
@@ -22189,7 +22273,7 @@
           {
             "name": "source",
             "in": "query",
-            "description": "only the browser AI chat\u0027s usage, or only AI agent and decision steps\u0027; both when omitted",
+            "description": "only the browser AI chat\u0027s usage, only AI agent and decision steps\u0027, or only scripts\u0027 calls through the SDK; all when omitted",
             "schema": {
               "$ref": "#/components/schemas/ListAiUsageSourceParameter"
             }
@@ -26644,6 +26728,9 @@
               }
             }
           },
+          "428": {
+            "description": "the caller has not approved the deployed version\u0027s dynamic select functions"
+          },
           "200": {
             "description": "dynamic select job created",
             "content": {
@@ -26654,6 +26741,89 @@
               }
             },
             "x-client-success-response-status": "201"
+          }
+        }
+      }
+    },
+    "/w/{workspace}/jobs/dynamic_select_approval": {
+      "get": {
+        "tags": [
+          "job"
+        ],
+        "summary": "get whether the caller approved a deployed runnable\u0027s dynamic select functions",
+        "description": "A deployed runnable\u0027s dynamic select functions run as their caller when a form opens, so a caller who did not deploy its current version approves that version first. Returns the code that would run, for the caller to read before approving.",
+        "operationId": "GetDynamicSelectApproval",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runnable_kind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/GetDynamicSelectApprovalRunnableKindParameter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "approval state of the current version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDynamicSelectApproval200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "job"
+        ],
+        "summary": "approve a deployed runnable\u0027s dynamic select functions to run as the caller",
+        "operationId": "ApproveDynamicSelect",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveDynamicSelectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "approved"
+          },
+          "409": {
+            "description": "another version was deployed since the one given"
           }
         }
       }
@@ -48452,6 +48622,32 @@
           }
         }
       },
+      "YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro2A0542A5Ff": {
+        "enum": [
+          "ok",
+          "warning",
+          "error"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro2A0542A5Ff",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "warning",
+              "name": "Warning"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "YamlPathsSettingsCriticalAlertsGetResponses200ContentApplicationJsonSchemaPropertiesAl867Acbce08": {
         "type": "boolean",
         "description": "Acknowledgment status of the alert, can be true, false, or null if not set",
@@ -57541,7 +57737,8 @@
       "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck08Ea1E1Aa4": {
         "enum": [
           "chat",
-          "agent"
+          "agent",
+          "script"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -57555,6 +57752,10 @@
             {
               "value": "agent",
               "name": "Agent"
+            },
+            {
+              "value": "script",
+              "name": "Script"
             }
           ]
         }
@@ -68259,6 +68460,50 @@
           }
         }
       },
+      "CheckEmailDomainRequest": {
+        "required": [
+          "domain"
+        ],
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        }
+      },
+      "StartEmailDomainTest200Response": {
+        "required": [
+          "id",
+          "address"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "address": {
+            "type": "string"
+          }
+        }
+      },
+      "GetEmailDomainTestEmail200Response": {
+        "required": [
+          "from",
+          "received_at"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "nullable": true
+      },
       "TestSmtpRequest": {
         "required": [
           "to",
@@ -77389,8 +77634,7 @@
       },
       "UploadS3FileFromApp200Response": {
         "required": [
-          "file_key",
-          "delete_token"
+          "file_key"
         ],
         "type": "object",
         "properties": {
@@ -77398,7 +77642,8 @@
             "type": "string"
           },
           "delete_token": {
-            "type": "string"
+            "type": "string",
+            "description": "deletes the uploaded file; absent when the storage cannot be read to check it"
           }
         }
       },
@@ -77815,6 +78060,54 @@
           },
           "runnable_ref": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunDynamicSelectPostRequestBodyContentApplicationJsonSchemaP5955Bf1D95"
+          }
+        }
+      },
+      "GetDynamicSelectApproval200Response": {
+        "required": [
+          "approved",
+          "version",
+          "author",
+          "language",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string",
+            "description": "a script hash or flow version id, as a string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "language": {
+            "$ref": "#/components/schemas/GetDynamicSelectApproval200ResponseLanguage"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "ApproveDynamicSelectRequest": {
+        "required": [
+          "path",
+          "runnable_kind",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "runnable_kind": {
+            "$ref": "#/components/schemas/ApproveDynamicSelectRequestRunnableKind"
+          },
+          "version": {
+            "type": "string",
+            "description": "the version read from getDynamicSelectApproval"
           }
         }
       },
@@ -85387,6 +85680,12 @@
       "GetSmtpConfigured200ResponseSchema": {
         "type": "boolean"
       },
+      "CheckEmailDomain200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CheckEmailDomain200ResponseSchemaItem"
+        }
+      },
       "TestSmtp200PlainResponseSchema": {
         "type": "string"
       },
@@ -91901,7 +92200,7 @@
           },
           "agent": {
             "type": "string",
-            "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
+            "description": "when grouping by agent, the saved agent the step ran as (empty for an inline step), or for a script row \u0060script:\u003Cpath\u003E\u0060 or \u0060app:\u003Cpath\u003E\u0060, empty for an inline script; empty otherwise"
           },
           "provider": {
             "type": "string"
@@ -94681,6 +94980,25 @@
           "in_use": {
             "type": "boolean",
             "description": "Whether any data table, in any workspace, lets someone connect as this role. Only set in a data table\u0027s available_roles."
+          }
+        }
+      },
+      "CheckEmailDomain200ResponseSchemaItem": {
+        "required": [
+          "label",
+          "status",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro2A0542A5Ff"
+          },
+          "message": {
+            "type": "string"
           }
         }
       },
@@ -103352,6 +103670,163 @@
           ]
         }
       },
+      "GetDynamicSelectApproval200ResponseLanguage": {
+        "enum": [
+          "python3",
+          "deno",
+          "go",
+          "bash",
+          "powershell",
+          "postgresql",
+          "mysql",
+          "bigquery",
+          "snowflake",
+          "mssql",
+          "oracledb",
+          "graphql",
+          "nativets",
+          "bun",
+          "php",
+          "rust",
+          "ansible",
+          "csharp",
+          "nu",
+          "java",
+          "ruby",
+          "rlang",
+          "duckdb",
+          "bunnative",
+          "dbt"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetDynamicSelectApproval200ResponseLanguage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "python3",
+              "name": "Python3"
+            },
+            {
+              "value": "deno",
+              "name": "Deno"
+            },
+            {
+              "value": "go",
+              "name": "Go"
+            },
+            {
+              "value": "bash",
+              "name": "Bash"
+            },
+            {
+              "value": "powershell",
+              "name": "Powershell"
+            },
+            {
+              "value": "postgresql",
+              "name": "Postgresql"
+            },
+            {
+              "value": "mysql",
+              "name": "Mysql"
+            },
+            {
+              "value": "bigquery",
+              "name": "Bigquery"
+            },
+            {
+              "value": "snowflake",
+              "name": "Snowflake"
+            },
+            {
+              "value": "mssql",
+              "name": "Mssql"
+            },
+            {
+              "value": "oracledb",
+              "name": "Oracledb"
+            },
+            {
+              "value": "graphql",
+              "name": "Graphql"
+            },
+            {
+              "value": "nativets",
+              "name": "Nativets"
+            },
+            {
+              "value": "bun",
+              "name": "Bun"
+            },
+            {
+              "value": "php",
+              "name": "Php"
+            },
+            {
+              "value": "rust",
+              "name": "Rust"
+            },
+            {
+              "value": "ansible",
+              "name": "Ansible"
+            },
+            {
+              "value": "csharp",
+              "name": "Csharp"
+            },
+            {
+              "value": "nu",
+              "name": "Nu"
+            },
+            {
+              "value": "java",
+              "name": "Java"
+            },
+            {
+              "value": "ruby",
+              "name": "Ruby"
+            },
+            {
+              "value": "rlang",
+              "name": "Rlang"
+            },
+            {
+              "value": "duckdb",
+              "name": "Duckdb"
+            },
+            {
+              "value": "bunnative",
+              "name": "Bunnative"
+            },
+            {
+              "value": "dbt",
+              "name": "Dbt"
+            }
+          ]
+        }
+      },
+      "ApproveDynamicSelectRequestRunnableKind": {
+        "enum": [
+          "script",
+          "flow"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ApproveDynamicSelectRequestRunnableKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "script",
+              "name": "Script"
+            },
+            {
+              "value": "flow",
+              "name": "Flow"
+            }
+          ]
+        }
+      },
       "GetApprovalInfo200ResponseSkin": {
         "enum": [
           "detailed",
@@ -106979,7 +107454,8 @@
       "ListAiUsageSourceParameter": {
         "enum": [
           "chat",
-          "agent"
+          "agent",
+          "script"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -106993,6 +107469,31 @@
             {
               "value": "agent",
               "name": "Agent"
+            },
+            {
+              "value": "script",
+              "name": "Script"
+            }
+          ]
+        }
+      },
+      "GetDynamicSelectApprovalRunnableKindParameter": {
+        "enum": [
+          "script",
+          "flow"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetDynamicSelectApprovalRunnableKindParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "script",
+              "name": "Script"
+            },
+            {
+              "value": "flow",
+              "name": "Flow"
             }
           ]
         }
@@ -113443,6 +113944,19 @@
     },
     "YamlPathsSettingsClientIpDiagnosticsGetResponses200ContentApplicationJsonSchemaPropertD359730E49": {
       "type": "integer"
+    },
+    "YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsProFb72B70C75": {
+      "type": "string"
+    },
+    "YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro11Ea14D5C0": {
+      "type": "string"
+    },
+    "YamlPathsSettingsEmailDomainTestPostResponses200ContentApplicationJsonSchemaPropertiesBdc7B880C7": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "YamlPathsSettingsEmailDomainTestPostResponses200ContentApplicationJsonSchemaProperties28D15Ab02F": {
+      "type": "string"
     },
     "YamlPathsSettingsCriticalAlertsGetResponses200ContentApplicationJsonSchemaPropertiesAl55Cdeb4Cd7": {
       "type": "integer",
@@ -120261,7 +120775,7 @@
     },
     "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuckF9Cbdde9Dc": {
       "type": "string",
-      "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
+      "description": "when grouping by agent, the saved agent the step ran as (empty for an inline step), or for a script row \u0060script:\u003Cpath\u003E\u0060 or \u0060app:\u003Cpath\u003E\u0060, empty for an inline script; empty otherwise"
     },
     "YamlPathsWWorkspaceAiUsageGetResponses200ContentApplicationJsonSchemaPropertiesBuck23Df5F54Cb": {
       "type": "string"
@@ -130852,7 +131366,7 @@
         },
         "agent": {
           "type": "string",
-          "description": "the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise"
+          "description": "when grouping by agent, the saved agent the step ran as (empty for an inline step), or for a script row \u0060script:\u003Cpath\u003E\u0060 or \u0060app:\u003Cpath\u003E\u0060, empty for an inline script; empty otherwise"
         },
         "provider": {
           "type": "string"
@@ -133538,6 +134052,41 @@
         },
         "cloudflare": {
           "type": "boolean"
+        }
+      }
+    },
+    "EmailDomainCheckStep": {
+      "required": [
+        "label",
+        "status",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro2A0542A5Ff"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "EmailDomainTest": {
+      "required": [
+        "id",
+        "address"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "address": {
+          "type": "string"
         }
       }
     },
@@ -149252,6 +149801,12 @@
     "GetSmtpConfigured200Response": {
       "type": "boolean"
     },
+    "CheckEmailDomain200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CheckEmailDomain200ResponseItem"
+      }
+    },
     "TestSmtp200PlainResponse": {
       "type": "string"
     },
@@ -153482,6 +154037,25 @@
         "in_use": {
           "type": "boolean",
           "description": "Whether any data table, in any workspace, lets someone connect as this role. Only set in a data table\u0027s available_roles."
+        }
+      }
+    },
+    "CheckEmailDomain200ResponseItem": {
+      "required": [
+        "label",
+        "status",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/YamlPathsSettingsCheckEmailDomainPostResponses200ContentApplicationJsonSchemaItemsPro2A0542A5Ff"
+        },
+        "message": {
+          "type": "string"
         }
       }
     },

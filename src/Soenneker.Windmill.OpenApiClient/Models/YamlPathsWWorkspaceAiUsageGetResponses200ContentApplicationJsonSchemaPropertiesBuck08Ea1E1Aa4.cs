@@ -16,5 +16,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         #pragma warning disable CS1591
         Agent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "script")]
+        #pragma warning disable CS1591
+        Script,
+        #pragma warning restore CS1591
     }
 }

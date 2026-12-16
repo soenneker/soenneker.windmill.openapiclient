@@ -43,7 +43,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>the saved agent the step ran as, empty for an inline step, when grouping by agent; empty otherwise</summary>
+        /// <summary>when grouping by agent, the saved agent the step ran as (empty for an inline step), or for a script row `script:&lt;path&gt;` or `app:&lt;path&gt;`, empty for an inline script; empty otherwise</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; AdditionalData?.Remove("agent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }

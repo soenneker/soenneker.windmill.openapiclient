@@ -25,7 +25,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The delete_token property</summary>
+        /// <summary>deletes the uploaded file; absent when the storage cannot be read to check it</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DeleteToken { get => _explicitNullValueDeleteToken; set { _explicitNullValueDeleteToken = value; AdditionalData?.Remove("delete_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_token"); else _explicitNullProperties?.Remove("delete_token"); } }

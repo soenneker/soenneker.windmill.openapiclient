@@ -136,7 +136,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Ai.Usage
             /// <summary>workspace-wide usage (admin only) or the calling user&apos;s own</summary>
             [QueryParameter("scope")]
             public global::Soenneker.Windmill.OpenApiClient.Models.ListAiUsageScopeParameter? Scope { get; set; }
-            /// <summary>only the browser AI chat&apos;s usage, or only AI agent and decision steps&apos;; both when omitted</summary>
+            /// <summary>only the browser AI chat&apos;s usage, only AI agent and decision steps&apos;, or only scripts&apos; calls through the SDK; all when omitted</summary>
             [QueryParameter("source")]
             public global::Soenneker.Windmill.OpenApiClient.Models.ListAiUsageSourceParameter? Source { get; set; }
         }

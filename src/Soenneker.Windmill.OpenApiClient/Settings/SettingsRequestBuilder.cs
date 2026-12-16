@@ -5,12 +5,14 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_backfill;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_backfill_status;
 using Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_status;
+using Soenneker.Windmill.OpenApiClient.Settings.Check_email_domain;
 using Soenneker.Windmill.OpenApiClient.Settings.Client_ip_diagnostics;
 using Soenneker.Windmill.OpenApiClient.Settings.Client_ip_trust;
 using Soenneker.Windmill.OpenApiClient.Settings.Critical_alerts;
 using Soenneker.Windmill.OpenApiClient.Settings.Customer_portal;
 using Soenneker.Windmill.OpenApiClient.Settings.Datatable_roles;
 using Soenneker.Windmill.OpenApiClient.Settings.Drop_custom_instance_pg_database;
+using Soenneker.Windmill.OpenApiClient.Settings.Email_domain_test;
 using Soenneker.Windmill.OpenApiClient.Settings.External_instance_pg;
 using Soenneker.Windmill.OpenApiClient.Settings.Get_stats;
 using Soenneker.Windmill.OpenApiClient.Settings.Github_app_stale_webhooks;
@@ -74,6 +76,11 @@ namespace Soenneker.Windmill.OpenApiClient.Settings
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Settings.Audit_logs_s3_status.Audit_logs_s3_statusRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The check_email_domain property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Settings.Check_email_domain.Check_email_domainRequestBuilder Check_email_domain
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Settings.Check_email_domain.Check_email_domainRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The client_ip_diagnostics property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Settings.Client_ip_diagnostics.Client_ip_diagnosticsRequestBuilder Client_ip_diagnostics
         {
@@ -103,6 +110,11 @@ namespace Soenneker.Windmill.OpenApiClient.Settings
         public global::Soenneker.Windmill.OpenApiClient.Settings.Drop_custom_instance_pg_database.Drop_custom_instance_pg_databaseRequestBuilder Drop_custom_instance_pg_database
         {
             get => new global::Soenneker.Windmill.OpenApiClient.Settings.Drop_custom_instance_pg_database.Drop_custom_instance_pg_databaseRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The email_domain_test property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Settings.Email_domain_test.Email_domain_testRequestBuilder Email_domain_test
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.Settings.Email_domain_test.Email_domain_testRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The external_instance_pg property</summary>
         public global::Soenneker.Windmill.OpenApiClient.Settings.External_instance_pg.External_instance_pgRequestBuilder External_instance_pg

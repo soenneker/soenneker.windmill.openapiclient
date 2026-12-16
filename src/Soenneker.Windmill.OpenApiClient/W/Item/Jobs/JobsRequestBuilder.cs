@@ -10,6 +10,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dbt_graph;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dbt_resumable;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dbt_resumable_script;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Delete;
+using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dynamic_select_approval;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Flow;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Get_otel_traces;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Job_public_view_token;
@@ -86,6 +87,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Delete.DeleteRequestBuilder DeletePath
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Delete.DeleteRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dynamic_select_approval property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dynamic_select_approval.Dynamic_select_approvalRequestBuilder Dynamic_select_approval
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Dynamic_select_approval.Dynamic_select_approvalRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The flow property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Jobs.Flow.FlowRequestBuilder Flow

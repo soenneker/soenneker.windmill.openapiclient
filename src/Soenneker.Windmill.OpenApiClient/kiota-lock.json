@@ -2,7 +2,7 @@
   "descriptionHash": "4735F675DA9F37723C27649D65E0241D3D489539CA524159AD59B5469C46D487A17FFE06D35C79A31860DBA7BE29DC77DB8AEBB2FBD6F803FDCE33B2DB196ECA",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "WindmillOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Windmill.OpenApiClient",

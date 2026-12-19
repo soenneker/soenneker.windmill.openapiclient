@@ -53,6 +53,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("policy") is { } nullNodePolicy && nullNodePolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Policy = null;
             if (parseNode.GetChildNode("raw_app") is null) { _explicitNullValueRawApp = default!; _explicitNullProperties?.Remove("raw_app"); }
             else if (parseNode.GetChildNode("raw_app") is { } nullNodeRawApp && nullNodeRawApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RawApp = null;
+            if (parseNode.GetChildNode("sandbox_optional") is null) { _explicitNullValueSandboxOptional = default!; _explicitNullProperties?.Remove("sandbox_optional"); }
+            else if (parseNode.GetChildNode("sandbox_optional") is { } nullNodeSandboxOptional && nullNodeSandboxOptional.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxOptional = null;
             if (parseNode.GetChildNode("summary") is null) { _explicitNullValueSummary = default!; _explicitNullProperties?.Remove("summary"); }
             else if (parseNode.GetChildNode("summary") is { } nullNodeSummary && nullNodeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Summary = null;
             if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
@@ -196,6 +198,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The raw_app property</summary>
         public bool? RawApp { get => _explicitNullValueRawApp; set { _explicitNullValueRawApp = value; AdditionalData?.Remove("raw_app"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw_app"); else _explicitNullProperties?.Remove("raw_app"); } }
         private bool? _explicitNullValueRawApp = default!;
+        /// <summary>The app was not isolated when new apps started running isolated, so its deployer may turn`policy.sandbox` off. Absent means false: the app always runs isolated.Returned by the get-app-by-path endpoints (full and lite) only.</summary>
+        public bool? SandboxOptional { get => _explicitNullValueSandboxOptional; set { _explicitNullValueSandboxOptional = value; AdditionalData?.Remove("sandbox_optional"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_optional"); else _explicitNullProperties?.Remove("sandbox_optional"); } }
+        private bool? _explicitNullValueSandboxOptional = default!;
         /// <summary>The summary property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -259,7 +264,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "bundle_secret", n => { BundleSecret = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -279,6 +284,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "policy", n => { Policy = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAcba84C66F>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAcba84C66F.CreateFromDiscriminatorValue); } },
                 { "raw_app", n => { RawApp = n.GetBoolValue(); } },
+                { "sandbox_optional", n => { SandboxOptional = n.GetBoolValue(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "versions", n => { Versions = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -310,6 +316,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("path", Path);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAcba84C66F>("policy", Policy);
             writer.WriteBoolValue("raw_app", RawApp);
+            writer.WriteBoolValue("sandbox_optional", SandboxOptional);
             writer.WriteStringValue("summary", Summary);
             writer.WriteObjectValue<UntypedNode>("value", Value);
             writer.WriteCollectionOfPrimitiveValues<int?>("versions", Versions);

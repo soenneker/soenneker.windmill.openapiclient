@@ -5,7 +5,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 {
     /// <summary>What a run of this flow does when its concurrency limit is reached. `queue` (default) re-queues it to a later slot, `fail` ends it immediately as failed, like any failed step.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe
+    public enum YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792
     {
         [EnumMember(Value = "queue")]
         #pragma warning disable CS1591

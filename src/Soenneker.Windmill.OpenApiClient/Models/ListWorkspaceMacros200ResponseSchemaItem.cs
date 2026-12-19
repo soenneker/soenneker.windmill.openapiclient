@@ -23,10 +23,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_table") is { } nullNodeIsTable && nullNodeIsTable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsTable = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("not_loaded") is null) { _explicitNullValueNotLoaded = default!; _explicitNullProperties?.Remove("not_loaded"); }
+            else if (parseNode.GetChildNode("not_loaded") is { } nullNodeNotLoaded && nullNodeNotLoaded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotLoaded = null;
             if (parseNode.GetChildNode("params") is null) { _explicitNullValueParams = default!; _explicitNullProperties?.Remove("params"); }
             else if (parseNode.GetChildNode("params") is { } nullNodeParams && nullNodeParams.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Params = null;
             if (parseNode.GetChildNode("provider_path") is null) { _explicitNullValueProviderPath = default!; _explicitNullProperties?.Remove("provider_path"); }
             else if (parseNode.GetChildNode("provider_path") is { } nullNodeProviderPath && nullNodeProviderPath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProviderPath = null;
+            if (parseNode.GetChildNode("refused_name") is null) { _explicitNullValueRefusedName = default!; _explicitNullProperties?.Remove("refused_name"); }
+            else if (parseNode.GetChildNode("refused_name") is { } nullNodeRefusedName && nullNodeRefusedName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RefusedName = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -54,6 +58,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>set when DuckDB jobs do not load this macro: why, and what makes them load it</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NotLoaded { get => _explicitNullValueNotLoaded; set { _explicitNullValueNotLoaded = value; AdditionalData?.Remove("not_loaded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("not_loaded"); else _explicitNullProperties?.Remove("not_loaded"); } }
+        private string? _explicitNullValueNotLoaded = default!;
+#nullable restore
+#else
+        public string NotLoaded { get => _explicitNullValueNotLoaded; set { _explicitNullValueNotLoaded = value; AdditionalData?.Remove("not_loaded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("not_loaded"); else _explicitNullProperties?.Remove("not_loaded"); } }
+        private string _explicitNullValueNotLoaded = default!;
+#endif
         /// <summary>verbatim parameter list</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +88,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string ProviderPath { get => _explicitNullValueProviderPath; set { _explicitNullValueProviderPath = value; AdditionalData?.Remove("provider_path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider_path"); else _explicitNullProperties?.Remove("provider_path"); } }
         private string _explicitNullValueProviderPath = default!;
 #endif
+        /// <summary>set when the name is one a macro may not take (a DuckDB keyword, or a built-in or extension function), so `&lt;name&gt;(` in a script is ordinary SQL rather than a call to this macro</summary>
+        public bool? RefusedName { get => _explicitNullValueRefusedName; set { _explicitNullValueRefusedName = value; AdditionalData?.Remove("refused_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refused_name"); else _explicitNullProperties?.Remove("refused_name"); } }
+        private bool? _explicitNullValueRefusedName = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.ListWorkspaceMacros200ResponseSchemaItem"/> and sets the default values.
         /// </summary>
@@ -97,13 +114,15 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "is_table", n => { IsTable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "not_loaded", n => { NotLoaded = n.GetStringValue(); } },
                 { "params", n => { Params = n.GetStringValue(); } },
                 { "provider_path", n => { ProviderPath = n.GetStringValue(); } },
+                { "refused_name", n => { RefusedName = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -116,8 +135,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("body", Body);
             writer.WriteBoolValue("is_table", IsTable);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("not_loaded", NotLoaded);
             writer.WriteStringValue("params", Params);
             writer.WriteStringValue("provider_path", ProviderPath);
+            writer.WriteBoolValue("refused_name", RefusedName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -41,6 +41,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Jobs;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u;
 using Soenneker.Windmill.OpenApiClient.W.Item.Kafka_triggers;
 using Soenneker.Windmill.OpenApiClient.W.Item.Mcp;
+using Soenneker.Windmill.OpenApiClient.W.Item.Mcp_toolsets;
 using Soenneker.Windmill.OpenApiClient.W.Item.Mqtt_triggers;
 using Soenneker.Windmill.OpenApiClient.W.Item.Native_triggers;
 using Soenneker.Windmill.OpenApiClient.W.Item.Nats_triggers;
@@ -275,6 +276,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Mcp.McpRequestBuilder Mcp
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Mcp.McpRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The mcp_toolsets property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Mcp_toolsets.Mcp_toolsetsRequestBuilder Mcp_toolsets
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Mcp_toolsets.Mcp_toolsetsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The mqtt_triggers property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Mqtt_triggers.Mqtt_triggersRequestBuilder Mqtt_triggers

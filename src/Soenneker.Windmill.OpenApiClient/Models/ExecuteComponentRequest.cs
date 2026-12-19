@@ -31,6 +31,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("force_viewer_sensitive_inputs") is { } nullNodeForceViewerSensitiveInputs && nullNodeForceViewerSensitiveInputs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForceViewerSensitiveInputs = null;
             if (parseNode.GetChildNode("force_viewer_static_fields") is null) { _explicitNullValueForceViewerStaticFields = default!; _explicitNullProperties?.Remove("force_viewer_static_fields"); }
             else if (parseNode.GetChildNode("force_viewer_static_fields") is { } nullNodeForceViewerStaticFields && nullNodeForceViewerStaticFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForceViewerStaticFields = null;
+            if (parseNode.GetChildNode("hash") is null) { _explicitNullValueHash = default!; _explicitNullProperties?.Remove("hash"); }
+            else if (parseNode.GetChildNode("hash") is { } nullNodeHash && nullNodeHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hash = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("on_behalf_of") is null) { _explicitNullValueOnBehalfOf = default!; _explicitNullProperties?.Remove("on_behalf_of"); }
@@ -43,6 +45,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("run_query_params") is { } nullNodeRunQueryParams && nullNodeRunQueryParams.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RunQueryParams = null;
             if (parseNode.GetChildNode("temp_script_refs") is null) { _explicitNullValueTempScriptRefs = default!; _explicitNullProperties?.Remove("temp_script_refs"); }
             else if (parseNode.GetChildNode("temp_script_refs") is { } nullNodeTempScriptRefs && nullNodeTempScriptRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TempScriptRefs = null;
+            if (parseNode.GetChildNode("use_drafts") is null) { _explicitNullValueUseDrafts = default!; _explicitNullProperties?.Remove("use_drafts"); }
+            else if (parseNode.GetChildNode("use_drafts") is { } nullNodeUseDrafts && nullNodeUseDrafts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UseDrafts = null;
             if (parseNode.GetChildNode("version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("version"); }
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
             if (parseNode.GetChildNode("viewer_data_access") is null) { _explicitNullValueViewerDataAccess = default!; _explicitNullProperties?.Remove("viewer_data_access"); }
@@ -114,6 +118,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerStaticFields ForceViewerStaticFields { get => _explicitNullValueForceViewerStaticFields; set { _explicitNullValueForceViewerStaticFields = value; AdditionalData?.Remove("force_viewer_static_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("force_viewer_static_fields"); else _explicitNullProperties?.Remove("force_viewer_static_fields"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerStaticFields _explicitNullValueForceViewerStaticFields = default!;
 #endif
+        /// <summary>The version of a `script/&lt;path&gt;` runnable to run. Honored in preview only: a deployed app runs the version its policy pins.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Hash { get => _explicitNullValueHash; set { _explicitNullValueHash = value; AdditionalData?.Remove("hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash"); else _explicitNullProperties?.Remove("hash"); } }
+        private string? _explicitNullValueHash = default!;
+#nullable restore
+#else
+        public string Hash { get => _explicitNullValueHash; set { _explicitNullValueHash = value; AdditionalData?.Remove("hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash"); else _explicitNullProperties?.Remove("hash"); } }
+        private string _explicitNullValueHash = default!;
+#endif
         /// <summary>The id property</summary>
         public int? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private int? _explicitNullValueId = default!;
@@ -167,6 +181,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestTempScriptRefs TempScriptRefs { get => _explicitNullValueTempScriptRefs; set { _explicitNullValueTempScriptRefs = value; AdditionalData?.Remove("temp_script_refs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("temp_script_refs"); else _explicitNullProperties?.Remove("temp_script_refs"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestTempScriptRefs _explicitNullValueTempScriptRefs = default!;
 #endif
+        /// <summary>Preview mode only: run the caller&apos;s own draft of the workspace script a `script/&lt;path&gt;` runnable names, instead of its deployed version. `/drafts/linked` lists which drafts that is.</summary>
+        public bool? UseDrafts { get => _explicitNullValueUseDrafts; set { _explicitNullValueUseDrafts = value; AdditionalData?.Remove("use_drafts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_drafts"); else _explicitNullProperties?.Remove("use_drafts"); } }
+        private bool? _explicitNullValueUseDrafts = default!;
         /// <summary>The version property</summary>
         public int? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
         private int? _explicitNullValueVersion = default!;
@@ -196,7 +213,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "args", n => { Args = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "component", n => { Component = n.GetStringValue(); } },
@@ -205,12 +222,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "force_viewer_one_of_fields", n => { ForceViewerOneOfFields = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerOneOfFields>(global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerOneOfFields.CreateFromDiscriminatorValue); } },
                 { "force_viewer_sensitive_inputs", n => { ForceViewerSensitiveInputs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "force_viewer_static_fields", n => { ForceViewerStaticFields = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerStaticFields>(global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerStaticFields.CreateFromDiscriminatorValue); } },
+                { "hash", n => { Hash = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "on_behalf_of", n => { OnBehalfOf = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "raw_code", n => { RawCode = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRawCode>(global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRawCode.CreateFromDiscriminatorValue); } },
                 { "run_query_params", n => { RunQueryParams = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRunQueryParams>(global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRunQueryParams.CreateFromDiscriminatorValue); } },
                 { "temp_script_refs", n => { TempScriptRefs = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestTempScriptRefs>(global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestTempScriptRefs.CreateFromDiscriminatorValue); } },
+                { "use_drafts", n => { UseDrafts = n.GetBoolValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
                 { "viewer_data_access", n => { ViewerDataAccess = n.GetBoolValue(); } },
             };
@@ -229,12 +248,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerOneOfFields>("force_viewer_one_of_fields", ForceViewerOneOfFields);
             writer.WriteCollectionOfPrimitiveValues<string>("force_viewer_sensitive_inputs", ForceViewerSensitiveInputs);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestForceViewerStaticFields>("force_viewer_static_fields", ForceViewerStaticFields);
+            writer.WriteStringValue("hash", Hash);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("on_behalf_of", OnBehalfOf);
             writer.WriteStringValue("path", Path);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRawCode>("raw_code", RawCode);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestRunQueryParams>("run_query_params", RunQueryParams);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ExecuteComponentRequestTempScriptRefs>("temp_script_refs", TempScriptRefs);
+            writer.WriteBoolValue("use_drafts", UseDrafts);
             writer.WriteIntValue("version", Version);
             writer.WriteBoolValue("viewer_data_access", ViewerDataAccess);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

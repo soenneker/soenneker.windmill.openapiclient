@@ -40,5 +40,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         #pragma warning disable CS1591
         Suppressed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "incomplete")]
+        #pragma warning disable CS1591
+        Incomplete,
+        #pragma warning restore CS1591
     }
 }

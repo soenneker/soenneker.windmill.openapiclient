@@ -19,8 +19,18 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("author_count") is null) { _explicitNullValueAuthorCount = default!; _explicitNullProperties?.Remove("author_count"); }
             else if (parseNode.GetChildNode("author_count") is { } nullNodeAuthorCount && nullNodeAuthorCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthorCount = null;
+            if (parseNode.GetChildNode("cu_blocked") is null) { _explicitNullValueCuBlocked = default!; _explicitNullProperties?.Remove("cu_blocked"); }
+            else if (parseNode.GetChildNode("cu_blocked") is { } nullNodeCuBlocked && nullNodeCuBlocked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuBlocked = null;
             if (parseNode.GetChildNode("cu_cap") is null) { _explicitNullValueCuCap = default!; _explicitNullProperties?.Remove("cu_cap"); }
             else if (parseNode.GetChildNode("cu_cap") is { } nullNodeCuCap && nullNodeCuCap.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuCap = null;
+            if (parseNode.GetChildNode("cu_ceiling") is null) { _explicitNullValueCuCeiling = default!; _explicitNullProperties?.Remove("cu_ceiling"); }
+            else if (parseNode.GetChildNode("cu_ceiling") is { } nullNodeCuCeiling && nullNodeCuCeiling.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuCeiling = null;
+            if (parseNode.GetChildNode("cu_grace_budget_secs") is null) { _explicitNullValueCuGraceBudgetSecs = default!; _explicitNullProperties?.Remove("cu_grace_budget_secs"); }
+            else if (parseNode.GetChildNode("cu_grace_budget_secs") is { } nullNodeCuGraceBudgetSecs && nullNodeCuGraceBudgetSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuGraceBudgetSecs = null;
+            if (parseNode.GetChildNode("cu_grace_until") is null) { _explicitNullValueCuGraceUntil = default!; _explicitNullProperties?.Remove("cu_grace_until"); }
+            else if (parseNode.GetChildNode("cu_grace_until") is { } nullNodeCuGraceUntil && nullNodeCuGraceUntil.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuGraceUntil = null;
+            if (parseNode.GetChildNode("cu_grace_used_secs") is null) { _explicitNullValueCuGraceUsedSecs = default!; _explicitNullProperties?.Remove("cu_grace_used_secs"); }
+            else if (parseNode.GetChildNode("cu_grace_used_secs") is { } nullNodeCuGraceUsedSecs && nullNodeCuGraceUsedSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuGraceUsedSecs = null;
             if (parseNode.GetChildNode("cu_over_cap") is null) { _explicitNullValueCuOverCap = default!; _explicitNullProperties?.Remove("cu_over_cap"); }
             else if (parseNode.GetChildNode("cu_over_cap") is { } nullNodeCuOverCap && nullNodeCuOverCap.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CuOverCap = null;
             if (parseNode.GetChildNode("current_cu") is null) { _explicitNullValueCurrentCu = default!; _explicitNullProperties?.Remove("current_cu"); }
@@ -38,10 +48,25 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>The author_count property</summary>
         public int? AuthorCount { get => _explicitNullValueAuthorCount; set { _explicitNullValueAuthorCount = value; AdditionalData?.Remove("author_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author_count"); else _explicitNullProperties?.Remove("author_count"); } }
         private int? _explicitNullValueAuthorCount = default!;
+        /// <summary>CU is over the cap outside the grace, so the license is invalid.</summary>
+        public bool? CuBlocked { get => _explicitNullValueCuBlocked; set { _explicitNullValueCuBlocked = value; AdditionalData?.Remove("cu_blocked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_blocked"); else _explicitNullProperties?.Remove("cu_blocked"); } }
+        private bool? _explicitNullValueCuBlocked = default!;
         /// <summary>The cu_cap property</summary>
         public double? CuCap { get => _explicitNullValueCuCap; set { _explicitNullValueCuCap = value; AdditionalData?.Remove("cu_cap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_cap"); else _explicitNullProperties?.Remove("cu_cap"); } }
         private double? _explicitNullValueCuCap = default!;
-        /// <summary>The cu_over_cap property</summary>
+        /// <summary>CU above which the license is invalid at once, without grace.</summary>
+        public double? CuCeiling { get => _explicitNullValueCuCeiling; set { _explicitNullValueCuCeiling = value; AdditionalData?.Remove("cu_ceiling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_ceiling"); else _explicitNullProperties?.Remove("cu_ceiling"); } }
+        private double? _explicitNullValueCuCeiling = default!;
+        /// <summary>Seconds over the CU cap allowed in any 7 days.</summary>
+        public int? CuGraceBudgetSecs { get => _explicitNullValueCuGraceBudgetSecs; set { _explicitNullValueCuGraceBudgetSecs = value; AdditionalData?.Remove("cu_grace_budget_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_grace_budget_secs"); else _explicitNullProperties?.Remove("cu_grace_budget_secs"); } }
+        private int? _explicitNullValueCuGraceBudgetSecs = default!;
+        /// <summary>Over the cap within the grace, when the grace ends if usage stays over.</summary>
+        public DateTimeOffset? CuGraceUntil { get => _explicitNullValueCuGraceUntil; set { _explicitNullValueCuGraceUntil = value; AdditionalData?.Remove("cu_grace_until"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_grace_until"); else _explicitNullProperties?.Remove("cu_grace_until"); } }
+        private DateTimeOffset? _explicitNullValueCuGraceUntil = default!;
+        /// <summary>Seconds spent over the CU cap in the last 7 days.</summary>
+        public int? CuGraceUsedSecs { get => _explicitNullValueCuGraceUsedSecs; set { _explicitNullValueCuGraceUsedSecs = value; AdditionalData?.Remove("cu_grace_used_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_grace_used_secs"); else _explicitNullProperties?.Remove("cu_grace_used_secs"); } }
+        private int? _explicitNullValueCuGraceUsedSecs = default!;
+        /// <summary>Current CU is over the cap, within the grace or not.</summary>
         public bool? CuOverCap { get => _explicitNullValueCuOverCap; set { _explicitNullValueCuOverCap = value; AdditionalData?.Remove("cu_over_cap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cu_over_cap"); else _explicitNullProperties?.Remove("cu_over_cap"); } }
         private bool? _explicitNullValueCuOverCap = default!;
         /// <summary>Sum of CU rate across workers that pinged in the last 2 minutes.</summary>
@@ -81,10 +106,15 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "author_count", n => { AuthorCount = n.GetIntValue(); } },
+                { "cu_blocked", n => { CuBlocked = n.GetBoolValue(); } },
                 { "cu_cap", n => { CuCap = n.GetDoubleValue(); } },
+                { "cu_ceiling", n => { CuCeiling = n.GetDoubleValue(); } },
+                { "cu_grace_budget_secs", n => { CuGraceBudgetSecs = n.GetIntValue(); } },
+                { "cu_grace_until", n => { CuGraceUntil = n.GetDateTimeOffsetValue(); } },
+                { "cu_grace_used_secs", n => { CuGraceUsedSecs = n.GetIntValue(); } },
                 { "cu_over_cap", n => { CuOverCap = n.GetBoolValue(); } },
                 { "current_cu", n => { CurrentCu = n.GetDoubleValue(); } },
                 { "operator_count", n => { OperatorCount = n.GetIntValue(); } },
@@ -100,7 +130,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("author_count", AuthorCount);
+            writer.WriteBoolValue("cu_blocked", CuBlocked);
             writer.WriteDoubleValue("cu_cap", CuCap);
+            writer.WriteDoubleValue("cu_ceiling", CuCeiling);
+            writer.WriteIntValue("cu_grace_budget_secs", CuGraceBudgetSecs);
+            writer.WriteDateTimeOffsetValue("cu_grace_until", CuGraceUntil);
+            writer.WriteIntValue("cu_grace_used_secs", CuGraceUsedSecs);
             writer.WriteBoolValue("cu_over_cap", CuOverCap);
             writer.WriteDoubleValue("current_cu", CurrentCu);
             writer.WriteIntValue("operator_count", OperatorCount);

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Delete_for_user;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Get;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Get_own;
+using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Linked;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.List;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Migrate_legacy;
 using Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Move;
@@ -36,6 +37,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Drafts
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Get.GetRequestBuilder GetPath
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Get.GetRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The linked property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Linked.LinkedRequestBuilder Linked
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Drafts.Linked.LinkedRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The list property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Drafts.List.ListRequestBuilder List

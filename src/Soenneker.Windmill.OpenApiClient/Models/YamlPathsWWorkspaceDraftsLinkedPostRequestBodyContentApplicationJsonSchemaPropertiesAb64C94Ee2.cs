@@ -11,7 +11,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
     /// A single step in a flow. Can be a script, subflow, loop, or branch
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03 : IAdditionalDataHolder, IParsable
+    public partial class YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2 : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -204,21 +204,21 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         private global::Soenneker.Windmill.OpenApiClient.Models.FlowModuleValueComposed _explicitNullValueValue = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"/> and sets the default values.
         /// </summary>
-        public YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03()
+        public YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03 CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2 CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

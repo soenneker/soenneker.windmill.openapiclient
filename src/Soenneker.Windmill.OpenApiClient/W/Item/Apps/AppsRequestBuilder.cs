@@ -20,6 +20,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List_paths_from_workspace_runnable;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.List_search;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Preview_sdk_token;
+using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Run_approval;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Secret_of;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Secret_of_latest_version;
 using Soenneker.Windmill.OpenApiClient.W.Item.Apps.Sign_s3_objects;
@@ -127,6 +128,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Apps
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Preview_sdk_token.Preview_sdk_tokenRequestBuilder Preview_sdk_token
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Preview_sdk_token.Preview_sdk_tokenRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The run_approval property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Run_approval.Run_approvalRequestBuilder Run_approval
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Run_approval.Run_approvalRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The secret_of property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Apps.Secret_of.Secret_ofRequestBuilder Secret_of

@@ -27,6 +27,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("credential") is { } nullNodeCredential && nullNodeCredential.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Credential = null;
             if (parseNode.GetChildNode("exclude_types_override") is null) { _explicitNullValueExcludeTypesOverride = default!; _explicitNullProperties?.Remove("exclude_types_override"); }
             else if (parseNode.GetChildNode("exclude_types_override") is { } nullNodeExcludeTypesOverride && nullNodeExcludeTypesOverride.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludeTypesOverride = null;
+            if (parseNode.GetChildNode("fail_ci_tests_check_without_workspace") is null) { _explicitNullValueFailCiTestsCheckWithoutWorkspace = default!; _explicitNullProperties?.Remove("fail_ci_tests_check_without_workspace"); }
+            else if (parseNode.GetChildNode("fail_ci_tests_check_without_workspace") is { } nullNodeFailCiTestsCheckWithoutWorkspace && nullNodeFailCiTestsCheckWithoutWorkspace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailCiTestsCheckWithoutWorkspace = null;
             if (parseNode.GetChildNode("fork_open_prs") is null) { _explicitNullValueForkOpenPrs = default!; _explicitNullProperties?.Remove("fork_open_prs"); }
             else if (parseNode.GetChildNode("fork_open_prs") is { } nullNodeForkOpenPrs && nullNodeForkOpenPrs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForkOpenPrs = null;
             if (parseNode.GetChildNode("git_repo_resource_path") is null) { _explicitNullValueGitRepoResourcePath = default!; _explicitNullProperties?.Remove("git_repo_resource_path"); }
@@ -83,6 +85,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema85C83485F7?> ExcludeTypesOverride { get => _explicitNullValueExcludeTypesOverride; set { _explicitNullValueExcludeTypesOverride = value; AdditionalData?.Remove("exclude_types_override"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_types_override"); else _explicitNullProperties?.Remove("exclude_types_override"); } }
         private List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema85C83485F7?> _explicitNullValueExcludeTypesOverride = default!;
 #endif
+        /// <summary>fail the &quot;Windmill CI tests&quot; check, instead of skipping it, on pull requests whose branch has no live fork or dev workspace (GitHub App repositories only)</summary>
+        public bool? FailCiTestsCheckWithoutWorkspace { get => _explicitNullValueFailCiTestsCheckWithoutWorkspace; set { _explicitNullValueFailCiTestsCheckWithoutWorkspace = value; AdditionalData?.Remove("fail_ci_tests_check_without_workspace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fail_ci_tests_check_without_workspace"); else _explicitNullProperties?.Remove("fail_ci_tests_check_without_workspace"); } }
+        private bool? _explicitNullValueFailCiTestsCheckWithoutWorkspace = default!;
         /// <summary>The fork_open_prs property</summary>
         public bool? ForkOpenPrs { get => _explicitNullValueForkOpenPrs; set { _explicitNullValueForkOpenPrs = value; AdditionalData?.Remove("fork_open_prs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fork_open_prs"); else _explicitNullProperties?.Remove("fork_open_prs"); } }
         private bool? _explicitNullValueForkOpenPrs = default!;
@@ -158,13 +163,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "ai_review_prs", n => { AiReviewPrs = n.GetBoolValue(); } },
                 { "auto_pull", n => { AutoPull = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaBab8Ca1E9B>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchemaBab8Ca1E9B.CreateFromDiscriminatorValue); } },
                 { "collapsed", n => { Collapsed = n.GetBoolValue(); } },
                 { "credential", n => { Credential = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema5D727778E1>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema5D727778E1.CreateFromDiscriminatorValue); } },
                 { "exclude_types_override", n => { ExcludeTypesOverride = n.GetCollectionOfEnumValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema85C83485F7>()?.AsList(); } },
+                { "fail_ci_tests_check_without_workspace", n => { FailCiTestsCheckWithoutWorkspace = n.GetBoolValue(); } },
                 { "fork_open_prs", n => { ForkOpenPrs = n.GetBoolValue(); } },
                 { "git_repo_resource_path", n => { GitRepoResourcePath = n.GetStringValue(); } },
                 { "group_by_folder", n => { GroupByFolder = n.GetBoolValue(); } },
@@ -187,6 +193,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteBoolValue("collapsed", Collapsed);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema5D727778E1>("credential", Credential);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema85C83485F7>("exclude_types_override", ExcludeTypesOverride);
+            writer.WriteBoolValue("fail_ci_tests_check_without_workspace", FailCiTestsCheckWithoutWorkspace);
             writer.WriteBoolValue("fork_open_prs", ForkOpenPrs);
             writer.WriteStringValue("git_repo_resource_path", GitRepoResourcePath);
             writer.WriteBoolValue("group_by_folder", GroupByFolder);

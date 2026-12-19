@@ -85,7 +85,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Variables.Get.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPathItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>ask to decrypt secret if this variable is secret(if not secret no effect, default: true)</summary>
+            /// <summary>ask to decrypt secret if this variable is secret(if not secret no effect). Defaults to true when the caller&apos;s role may loadsecret values, false otherwise; true is refused for a role that may not.</summary>
             [QueryParameter("decrypt_secret")]
             public bool? DecryptSecret { get; set; }
             /// <summary>When true, overlay the authed user&apos;s draft (if any) onto the deployed payload.</summary>

@@ -27,6 +27,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("moved_to") is { } nullNodeMovedTo && nullNodeMovedTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MovedTo = null;
             if (parseNode.GetChildNode("raw_app") is null) { _explicitNullValueRawApp = default!; _explicitNullProperties?.Remove("raw_app"); }
             else if (parseNode.GetChildNode("raw_app") is { } nullNodeRawApp && nullNodeRawApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RawApp = null;
+            if (parseNode.GetChildNode("run_approval") is null) { _explicitNullValueRunApproval = default!; _explicitNullProperties?.Remove("run_approval"); }
+            else if (parseNode.GetChildNode("run_approval") is { } nullNodeRunApproval && nullNodeRunApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RunApproval = null;
             if (parseNode.GetChildNode("sandbox") is null) { _explicitNullValueSandbox = default!; _explicitNullProperties?.Remove("sandbox"); }
             else if (parseNode.GetChildNode("sandbox") is { } nullNodeSandbox && nullNodeSandbox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sandbox = null;
             if (parseNode.GetChildNode("sdk_scopes") is null) { _explicitNullValueSdkScopes = default!; _explicitNullProperties?.Remove("sdk_scopes"); }
@@ -81,6 +83,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>Raw apps render single-iframe and skip the opaque-viewer indirection and the embed token entirely. A sandboxed one may still carry a token here: the viewer-scoped frontend SDK token, which is a different credential from the low-code embed token.</summary>
         public bool? RawApp { get => _explicitNullValueRawApp; set { _explicitNullValueRawApp = value; AdditionalData?.Remove("raw_app"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raw_app"); else _explicitNullProperties?.Remove("raw_app"); } }
         private bool? _explicitNullValueRawApp = default!;
+        /// <summary>Set when the app&apos;s runnables run as this viewer (Viewer mode, or a raw app&apos;s frontend SDK token) and the viewer has yet to approve its live version. Read the details and approve through `apps/run_approval`; runs are refused until then.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5? RunApproval { get => _explicitNullValueRunApproval; set { _explicitNullValueRunApproval = value; AdditionalData?.Remove("run_approval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_approval"); else _explicitNullProperties?.Remove("run_approval"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5? _explicitNullValueRunApproval = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5 RunApproval { get => _explicitNullValueRunApproval; set { _explicitNullValueRunApproval = value; AdditionalData?.Remove("run_approval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_approval"); else _explicitNullProperties?.Remove("run_approval"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5 _explicitNullValueRunApproval = default!;
+#endif
         /// <summary>Whether the viewer must render the app isolated, because the publisher opted in or because the viewer is not a member of the app&apos;s workspace. When false the viewer runs the app same-origin with its full session.</summary>
         public bool? Sandbox { get => _explicitNullValueSandbox; set { _explicitNullValueSandbox = value; AdditionalData?.Remove("sandbox"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox"); else _explicitNullProperties?.Remove("sandbox"); } }
         private bool? _explicitNullValueSandbox = default!;
@@ -160,13 +172,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "app_path", n => { AppPath = n.GetStringValue(); } },
                 { "expiration", n => { Expiration = n.GetDateTimeOffsetValue(); } },
                 { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C.CreateFromDiscriminatorValue); } },
                 { "moved_to", n => { MovedTo = n.GetStringValue(); } },
                 { "raw_app", n => { RawApp = n.GetBoolValue(); } },
+                { "run_approval", n => { RunApproval = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5.CreateFromDiscriminatorValue); } },
                 { "sandbox", n => { Sandbox = n.GetBoolValue(); } },
                 { "sdk_scopes", n => { SdkScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
@@ -188,6 +201,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs284A6C819C>("icon", Icon);
             writer.WriteStringValue("moved_to", MovedTo);
             writer.WriteBoolValue("raw_app", RawApp);
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5>("run_approval", RunApproval);
             writer.WriteBoolValue("sandbox", Sandbox);
             writer.WriteCollectionOfPrimitiveValues<string>("sdk_scopes", SdkScopes);
             writer.WriteStringValue("token", Token);

@@ -11388,7 +11388,7 @@
           {
             "name": "decrypt_secret",
             "in": "query",
-            "description": "ask to decrypt secret if this variable is secret\n(if not secret no effect, default: true)\n",
+            "description": "ask to decrypt secret if this variable is secret\n(if not secret no effect). Defaults to true when the caller\u0027s role may load\nsecret values, false otherwise; true is refused for a role that may not.\n",
             "schema": {
               "type": "boolean"
             }
@@ -15980,6 +15980,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TransferDrafts200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/drafts/linked": {
+      "post": {
+        "tags": [
+          "draft"
+        ],
+        "summary": "list the current user\u0027s drafts a test run would use",
+        "description": "Given what a test run would execute (a flow, workspace scripts by path), returns the authed user\u0027s own drafts that a preview with \u0060use_drafts\u0060 runs in place of the deployed items, scripts and linked AI agents. Saves and runs nothing.",
+        "operationId": "ListLinkedDrafts",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListLinkedDraftsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "the drafts, sorted by kind then path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListLinkedDrafts200ResponseSchema"
                 }
               }
             }
@@ -23536,6 +23578,87 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/apps/run_approval/p/{path}": {
+      "get": {
+        "tags": [
+          "app"
+        ],
+        "summary": "what a viewer approves before an app\u0027s runnables run as them",
+        "description": "An app in Viewer mode runs its runnables as whoever opens it, and a raw app\u0027s frontend SDK token acts as them. Each viewer approves each deployed version once, with its settings and the version of each script or flow its settings name, unless they or a current workspace admin deployed each of those.\n",
+        "operationId": "GetAppRunApproval",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the live version and what it runs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppRunApproval200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "app"
+        ],
+        "summary": "approve an app\u0027s live version to run as the caller",
+        "description": "Refused with 409 when another version, other settings or another version of a runnable it names is live than the ones read, and to anything but a sign-in session or an external JWT.\n",
+        "operationId": "ApproveAppRun",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveAppRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "approved"
           }
         }
       }
@@ -45722,6 +45845,357 @@
         }
       }
     },
+    "/w/{workspace}/mcp_toolsets/list": {
+      "get": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "list defined MCP toolsets",
+        "operationId": "ListMcpToolsets",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "which page to return (start at 1, default 1)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "number of items to return for a given page (default 1000, max 10000 on most listings)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "path_start",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "list of MCP toolsets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMcpToolsets200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/get/{path}": {
+      "get": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "get an MCP toolset",
+        "operationId": "GetMcpToolset",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "MCP toolset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMcpToolset200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/exists/{path}": {
+      "get": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "check if an MCP toolset exists at path",
+        "operationId": "ExistsMcpToolset",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "whether the toolset exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExistsMcpToolset200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/create": {
+      "post": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "create an MCP toolset",
+        "operationId": "CreateMcpToolset",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMcpToolsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "created toolset path",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateMcpToolset200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/update/{path}": {
+      "post": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "update an MCP toolset",
+        "operationId": "UpdateMcpToolset",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMcpToolsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "updated toolset path",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateMcpToolset200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/set_enabled/{path}": {
+      "post": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "enable or disable an MCP toolset",
+        "operationId": "SetMcpToolsetEnabled",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetMcpToolsetEnabledRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "updated toolset path",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetMcpToolsetEnabled200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/delete/{path}": {
+      "delete": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "delete an MCP toolset",
+        "operationId": "DeleteMcpToolset",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deletion confirmation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteMcpToolset200PlainResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/w/{workspace}/mcp_toolsets/preview_tools": {
+      "post": {
+        "tags": [
+          "mcp_toolset"
+        ],
+        "summary": "preview the runnable MCP tools matched by a script/flow selection",
+        "operationId": "PreviewMcpToolsetTools",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewMcpToolsetToolsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "resolved tools",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewMcpToolsetTools200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/mcp/gateway/oauth/server/client/{clientId}": {
       "get": {
         "tags": [
@@ -50463,6 +50937,10 @@
           "ai_review_prs": {
             "type": "boolean",
             "description": "review every pull request against the tracked branch with the workspace\u0027s AI"
+          },
+          "fail_ci_tests_check_without_workspace": {
+            "type": "boolean",
+            "description": "fail the \u0022Windmill CI tests\u0022 check, instead of skipping it, on pull requests whose branch has no live fork or dev workspace (GitHub App repositories only)"
           },
           "open_pr_error": {
             "type": "string",
@@ -55519,7 +55997,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -55747,6 +56225,27 @@
       "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0": {
         "type": "string",
         "description": "On Windmill Cloud, asked for an anonymous app off the public app domain: the domain the app is served from, and nothing else is set.\n",
+        "nullable": true
+      },
+      "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5": {
+        "required": [
+          "version",
+          "settings_digest",
+          "deployed_by"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "settings_digest": {
+            "type": "string"
+          },
+          "deployed_by": {
+            "type": "string"
+          }
+        },
+        "description": "Set when the app\u0027s runnables run as this viewer (Viewer mode, or a raw app\u0027s frontend SDK token) and the viewer has yet to approve its live version. Read the details and approve through \u0060apps/run_approval\u0060; runs are refused until then.\n",
         "nullable": true
       },
       "YamlPathsWWorkspaceScriptsListGetResponses200ContentApplicationJsonSchemaItemsPrope72D7Ef54E1": {
@@ -56082,6 +56581,318 @@
             }
           ]
         }
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6": {
+        "required": [
+          "value",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
+          },
+          "value": {
+            "$ref": "#/components/schemas/FlowModuleValueComposed"
+          },
+          "stop_after_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
+          },
+          "stop_after_all_iters_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
+          },
+          "skip_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
+          },
+          "sleep": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "cache_ttl": {
+            "type": "number",
+            "description": "Cache duration in seconds for this step\u0027s results"
+          },
+          "cache_ignore_s3_path": {
+            "type": "boolean"
+          },
+          "timeout": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "delete_after_secs": {
+            "type": "integer",
+            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Short description of what this step does"
+          },
+          "mock": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
+          },
+          "suspend": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
+          },
+          "priority": {
+            "type": "number",
+            "description": "Execution priority for this step (higher numbers run first)"
+          },
+          "continue_on_error": {
+            "type": "boolean",
+            "description": "If true, flow continues even if this step fails"
+          },
+          "job_token_scopes": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
+          },
+          "retry": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
+          },
+          "debouncing": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
+          }
+        },
+        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2": {
+        "required": [
+          "value",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
+          },
+          "value": {
+            "$ref": "#/components/schemas/FlowModuleValueComposed"
+          },
+          "stop_after_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
+          },
+          "stop_after_all_iters_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
+          },
+          "skip_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
+          },
+          "sleep": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "cache_ttl": {
+            "type": "number",
+            "description": "Cache duration in seconds for this step\u0027s results"
+          },
+          "cache_ignore_s3_path": {
+            "type": "boolean"
+          },
+          "timeout": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "delete_after_secs": {
+            "type": "integer",
+            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Short description of what this step does"
+          },
+          "mock": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
+          },
+          "suspend": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
+          },
+          "priority": {
+            "type": "number",
+            "description": "Execution priority for this step (higher numbers run first)"
+          },
+          "continue_on_error": {
+            "type": "boolean",
+            "description": "If true, flow continues even if this step fails"
+          },
+          "job_token_scopes": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
+          },
+          "retry": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
+          },
+          "debouncing": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
+          }
+        },
+        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1": {
+        "required": [
+          "value",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
+          },
+          "value": {
+            "$ref": "#/components/schemas/FlowModuleValueComposed"
+          },
+          "stop_after_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
+          },
+          "stop_after_all_iters_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
+          },
+          "skip_if": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
+          },
+          "sleep": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "cache_ttl": {
+            "type": "number",
+            "description": "Cache duration in seconds for this step\u0027s results"
+          },
+          "cache_ignore_s3_path": {
+            "type": "boolean"
+          },
+          "timeout": {
+            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
+          },
+          "delete_after_secs": {
+            "type": "integer",
+            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Short description of what this step does"
+          },
+          "mock": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
+          },
+          "suspend": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
+          },
+          "priority": {
+            "type": "number",
+            "description": "Execution priority for this step (higher numbers run first)"
+          },
+          "continue_on_error": {
+            "type": "boolean",
+            "description": "If true, flow continues even if this step fails"
+          },
+          "job_token_scopes": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
+          },
+          "retry": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
+          },
+          "debouncing": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
+          }
+        },
+        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792": {
+        "enum": [
+          "queue",
+          "fail"
+        ],
+        "type": "string",
+        "description": "What a run of this flow does when its concurrency limit is reached. \u0060queue\u0060 (default) re-queues it to a later slot, \u0060fail\u0060 ends it immediately as failed, like any failed step.",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "queue",
+              "name": "Queue"
+            },
+            {
+              "value": "fail",
+              "name": "Fail"
+            }
+          ]
+        }
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708": {
+        "required": [
+          "id",
+          "text",
+          "color",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the note"
+          },
+          "text": {
+            "type": "string",
+            "description": "Content of the note"
+          },
+          "position": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProCdf91F55B2"
+          },
+          "size": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProC4F6E6D50B"
+          },
+          "color": {
+            "type": "string",
+            "description": "Color of the note, one of: yellow, blue, green, purple, pink, orange, red, cyan, lime, gray. Any other value renders unstyled."
+          },
+          "type": {
+            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro99Bdeb6353"
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Whether the note is locked and cannot be edited or moved",
+            "default": false
+          },
+          "contained_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "For group notes, the IDs of nodes contained within this group"
+          }
+        },
+        "description": "A sticky note attached to a flow for documentation and annotation"
+      },
+      "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951": {
+        "required": [
+          "start_id",
+          "end_id"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "description": "Display name for this group"
+          },
+          "note": {
+            "type": "string",
+            "description": "Markdown note shown below the group header"
+          },
+          "autocollapse": {
+            "type": "boolean",
+            "description": "If true, this group is collapsed by default in the flow editor. UI hint only.",
+            "default": false
+          },
+          "start_id": {
+            "type": "string",
+            "description": "ID of the first flow module in this group (topological entry point)"
+          },
+          "end_id": {
+            "type": "string",
+            "description": "ID of the last flow module in this group (topological exit point)"
+          },
+          "color": {
+            "type": "string",
+            "description": "Color for the group in the flow editor, one of: yellow, blue, green, purple, pink, orange, red, cyan, lime, gray. Omit it to let the editor pick one."
+          }
+        },
+        "description": "A semantic group of flow modules for organizational purposes. Does not affect execution \u2014 modules remain in their original position in the flow. Groups provide naming and collapsibility in the editor. Members are computed dynamically from all nodes on paths between start_id and end_id."
       },
       "YamlPathsWWorkspaceScriptsCreatePostRequestBodyContentApplicationJsonSchemaProperties72Ee3Bfda1": {
         "enum": [
@@ -57095,7 +57906,8 @@
           "missing_measure_column",
           "missing_dimension_column",
           "non_aggregate_measure",
-          "suppressed"
+          "suppressed",
+          "incomplete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -57133,6 +57945,10 @@
             {
               "value": "suppressed",
               "name": "Suppressed"
+            },
+            {
+              "value": "incomplete",
+              "name": "Incomplete"
             }
           ]
         }
@@ -58479,318 +59295,6 @@
           ]
         }
       },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03": {
-        "required": [
-          "value",
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
-          },
-          "value": {
-            "$ref": "#/components/schemas/FlowModuleValueComposed"
-          },
-          "stop_after_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
-          },
-          "stop_after_all_iters_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
-          },
-          "skip_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
-          },
-          "sleep": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "cache_ttl": {
-            "type": "number",
-            "description": "Cache duration in seconds for this step\u0027s results"
-          },
-          "cache_ignore_s3_path": {
-            "type": "boolean"
-          },
-          "timeout": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "delete_after_secs": {
-            "type": "integer",
-            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
-          },
-          "summary": {
-            "type": "string",
-            "description": "Short description of what this step does"
-          },
-          "mock": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
-          },
-          "suspend": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
-          },
-          "priority": {
-            "type": "number",
-            "description": "Execution priority for this step (higher numbers run first)"
-          },
-          "continue_on_error": {
-            "type": "boolean",
-            "description": "If true, flow continues even if this step fails"
-          },
-          "job_token_scopes": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
-          },
-          "retry": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
-          },
-          "debouncing": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
-          }
-        },
-        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
-      },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766": {
-        "required": [
-          "value",
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
-          },
-          "value": {
-            "$ref": "#/components/schemas/FlowModuleValueComposed"
-          },
-          "stop_after_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
-          },
-          "stop_after_all_iters_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
-          },
-          "skip_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
-          },
-          "sleep": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "cache_ttl": {
-            "type": "number",
-            "description": "Cache duration in seconds for this step\u0027s results"
-          },
-          "cache_ignore_s3_path": {
-            "type": "boolean"
-          },
-          "timeout": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "delete_after_secs": {
-            "type": "integer",
-            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
-          },
-          "summary": {
-            "type": "string",
-            "description": "Short description of what this step does"
-          },
-          "mock": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
-          },
-          "suspend": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
-          },
-          "priority": {
-            "type": "number",
-            "description": "Execution priority for this step (higher numbers run first)"
-          },
-          "continue_on_error": {
-            "type": "boolean",
-            "description": "If true, flow continues even if this step fails"
-          },
-          "job_token_scopes": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
-          },
-          "retry": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
-          },
-          "debouncing": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
-          }
-        },
-        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
-      },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E": {
-        "required": [
-          "value",
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier for this step. Used to reference results via \u0027results.step_id\u0027. Must be a valid identifier (alphanumeric, underscore, hyphen)"
-          },
-          "value": {
-            "$ref": "#/components/schemas/FlowModuleValueComposed"
-          },
-          "stop_after_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAbde92A01A"
-          },
-          "stop_after_all_iters_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro10936B47C8"
-          },
-          "skip_if": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProE0778831F8"
-          },
-          "sleep": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "cache_ttl": {
-            "type": "number",
-            "description": "Cache duration in seconds for this step\u0027s results"
-          },
-          "cache_ignore_s3_path": {
-            "type": "boolean"
-          },
-          "timeout": {
-            "$ref": "#/components/schemas/AiAgentToolInputsAdditionalPropertiesAdditionalProperties"
-          },
-          "delete_after_secs": {
-            "type": "integer",
-            "description": "If set, delete the step\u0027s args, result and logs after this many seconds following job completion"
-          },
-          "summary": {
-            "type": "string",
-            "description": "Short description of what this step does"
-          },
-          "mock": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro73Bca199Cf"
-          },
-          "suspend": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA746F3C119"
-          },
-          "priority": {
-            "type": "number",
-            "description": "Execution priority for this step (higher numbers run first)"
-          },
-          "continue_on_error": {
-            "type": "boolean",
-            "description": "If true, flow continues even if this step fails"
-          },
-          "job_token_scopes": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProA9Ff7F482C"
-          },
-          "retry": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro7C5Cb68E21"
-          },
-          "debouncing": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProAfc168E487"
-          }
-        },
-        "description": "A single step in a flow. Can be a script, subflow, loop, or branch"
-      },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe": {
-        "enum": [
-          "queue",
-          "fail"
-        ],
-        "type": "string",
-        "description": "What a run of this flow does when its concurrency limit is reached. \u0060queue\u0060 (default) re-queues it to a later slot, \u0060fail\u0060 ends it immediately as failed, like any failed step.",
-        "x-ms-enum": {
-          "name": "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "queue",
-              "name": "Queue"
-            },
-            {
-              "value": "fail",
-              "name": "Fail"
-            }
-          ]
-        }
-      },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E": {
-        "required": [
-          "id",
-          "text",
-          "color",
-          "type"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier for the note"
-          },
-          "text": {
-            "type": "string",
-            "description": "Content of the note"
-          },
-          "position": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProCdf91F55B2"
-          },
-          "size": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProC4F6E6D50B"
-          },
-          "color": {
-            "type": "string",
-            "description": "Color of the note, one of: yellow, blue, green, purple, pink, orange, red, cyan, lime, gray. Any other value renders unstyled."
-          },
-          "type": {
-            "$ref": "#/components/schemas/YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro99Bdeb6353"
-          },
-          "locked": {
-            "type": "boolean",
-            "description": "Whether the note is locked and cannot be edited or moved",
-            "default": false
-          },
-          "contained_node_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "For group notes, the IDs of nodes contained within this group"
-          }
-        },
-        "description": "A sticky note attached to a flow for documentation and annotation"
-      },
-      "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D": {
-        "required": [
-          "start_id",
-          "end_id"
-        ],
-        "type": "object",
-        "properties": {
-          "summary": {
-            "type": "string",
-            "description": "Display name for this group"
-          },
-          "note": {
-            "type": "string",
-            "description": "Markdown note shown below the group header"
-          },
-          "autocollapse": {
-            "type": "boolean",
-            "description": "If true, this group is collapsed by default in the flow editor. UI hint only.",
-            "default": false
-          },
-          "start_id": {
-            "type": "string",
-            "description": "ID of the first flow module in this group (topological entry point)"
-          },
-          "end_id": {
-            "type": "string",
-            "description": "ID of the last flow module in this group (topological exit point)"
-          },
-          "color": {
-            "type": "string",
-            "description": "Color for the group in the flow editor, one of: yellow, blue, green, purple, pink, orange, red, cyan, lime, gray. Omit it to let the editor pick one."
-          }
-        },
-        "description": "A semantic group of flow modules for organizational purposes. Does not affect execution \u2014 modules remain in their original position in the flow. Groups provide naming and collapsibility in the editor. Members are computed dynamically from all nodes on paths between start_id and end_id."
-      },
       "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro4F409C8D9E": {
         "required": [
           "modules"
@@ -58800,15 +59304,15 @@
           "modules": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
             },
             "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
           },
           "failure_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
           },
           "preprocessor_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
           },
           "same_worker": {
             "type": "boolean",
@@ -58831,7 +59335,7 @@
             "description": "Time window in seconds for concurrent_limit"
           },
           "on_concurrency_limit": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
           },
           "debounce_delay_s": {
             "type": "integer",
@@ -58893,14 +59397,14 @@
           "notes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
             },
             "description": "Sticky notes attached to the flow"
           },
           "groups": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
             },
             "description": "Semantic groups of modules for organizational purposes"
           }
@@ -59980,15 +60484,15 @@
           "modules": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
             },
             "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
           },
           "failure_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
           },
           "preprocessor_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
           },
           "same_worker": {
             "type": "boolean",
@@ -60011,7 +60515,7 @@
             "description": "Time window in seconds for concurrent_limit"
           },
           "on_concurrency_limit": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
           },
           "debounce_delay_s": {
             "type": "integer",
@@ -60073,14 +60577,14 @@
           "notes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
             },
             "description": "Sticky notes attached to the flow"
           },
           "groups": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
             },
             "description": "Semantic groups of modules for organizational purposes"
           }
@@ -60508,15 +61012,15 @@
           "modules": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
             },
             "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
           },
           "failure_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
           },
           "preprocessor_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
           },
           "same_worker": {
             "type": "boolean",
@@ -60539,7 +61043,7 @@
             "description": "Time window in seconds for concurrent_limit"
           },
           "on_concurrency_limit": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
           },
           "debounce_delay_s": {
             "type": "integer",
@@ -60601,14 +61105,14 @@
           "notes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
             },
             "description": "Sticky notes attached to the flow"
           },
           "groups": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
             },
             "description": "Semantic groups of modules for organizational purposes"
           }
@@ -68844,7 +69348,30 @@
             "type": "number"
           },
           "cu_over_cap": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Current CU is over the cap, within the grace or not."
+          },
+          "cu_ceiling": {
+            "type": "number",
+            "description": "CU above which the license is invalid at once, without grace."
+          },
+          "cu_blocked": {
+            "type": "boolean",
+            "description": "CU is over the cap outside the grace, so the license is invalid."
+          },
+          "cu_grace_until": {
+            "type": "string",
+            "description": "Over the cap within the grace, when the grace ends if usage stays over.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "cu_grace_used_secs": {
+            "type": "integer",
+            "description": "Seconds spent over the CU cap in the last 7 days."
+          },
+          "cu_grace_budget_secs": {
+            "type": "integer",
+            "description": "Seconds over the CU cap allowed in any 7 days."
           }
         },
         "nullable": true
@@ -70149,6 +70676,9 @@
           "slack_connection_notice": {
             "type": "string",
             "description": "Why Slack needs to be reconnected, until it is."
+          },
+          "slack_connection_kind": {
+            "$ref": "#/components/schemas/GetSettings200ResponseSlackConnectionKind"
           },
           "teams_team_id": {
             "type": "string"
@@ -73671,6 +74201,10 @@
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+          },
+          "sandbox_optional": {
+            "type": "boolean",
+            "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
           }
         }
       },
@@ -73718,6 +74252,9 @@
           },
           "moved_to": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
+          },
+          "run_approval": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5"
           }
         }
       },
@@ -73905,6 +74442,21 @@
             "items": {
               "$ref": "#/components/schemas/TransferDrafts200ResponseConflictsItem"
             }
+          }
+        }
+      },
+      "ListLinkedDraftsRequest": {
+        "type": "object",
+        "properties": {
+          "flow": {
+            "$ref": "#/components/schemas/ListLinkedDraftsRequestFlow"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "workspace scripts a runnable names by path"
           }
         }
       },
@@ -76918,6 +77470,10 @@
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
           },
+          "sandbox_optional": {
+            "type": "boolean",
+            "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
+          },
           "is_draft": {
             "type": "boolean"
           },
@@ -77008,6 +77564,9 @@
           },
           "moved_to": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
+          },
+          "run_approval": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5"
           }
         }
       },
@@ -77030,6 +77589,75 @@
             "description": "Whether the app viewer renders this app isolated for the caller.\n"
           },
           "viewer_email": {
+            "type": "string"
+          }
+        }
+      },
+      "GetAppRunApproval200Response": {
+        "required": [
+          "runs_as_viewer",
+          "approved",
+          "version",
+          "settings_digest",
+          "deployed_by",
+          "deployed_at",
+          "runnables"
+        ],
+        "type": "object",
+        "properties": {
+          "runs_as_viewer": {
+            "type": "boolean"
+          },
+          "approved": {
+            "type": "boolean",
+            "description": "Nothing to approve for the caller."
+          },
+          "version": {
+            "type": "integer"
+          },
+          "settings_digest": {
+            "type": "string",
+            "description": "Covers the version, its settings and the versions of the runnables it names; a POST names it back."
+          },
+          "deployed_by": {
+            "type": "string"
+          },
+          "deployed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "settings_edited_by": {
+            "type": "string",
+            "description": "Who changed the app\u0027s settings since this version was deployed, without deploying one."
+          },
+          "runnables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetAppRunApproval200ResponseRunnablesItem"
+            }
+          },
+          "sdk_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changes": {
+            "$ref": "#/components/schemas/GetAppRunApproval200ResponseChanges"
+          }
+        }
+      },
+      "ApproveAppRunRequest": {
+        "required": [
+          "version",
+          "settings_digest"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "settings_digest": {
             "type": "string"
           }
         }
@@ -77104,6 +77732,10 @@
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+          },
+          "sandbox_optional": {
+            "type": "boolean",
+            "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
           }
         }
       },
@@ -77222,6 +77854,10 @@
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+          },
+          "sandbox_optional": {
+            "type": "boolean",
+            "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
           }
         }
       },
@@ -77269,6 +77905,9 @@
           },
           "moved_to": {
             "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
+          },
+          "run_approval": {
+            "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5"
           }
         }
       },
@@ -77342,6 +77981,10 @@
           },
           "icon": {
             "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+          },
+          "sandbox_optional": {
+            "type": "boolean",
+            "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
           }
         }
       },
@@ -77583,6 +78226,10 @@
           "path": {
             "type": "string"
           },
+          "hash": {
+            "type": "string",
+            "description": "The version of a \u0060script/\u003Cpath\u003E\u0060 runnable to run. Honored in preview only: a deployed app runs the version its policy pins."
+          },
           "version": {
             "type": "integer"
           },
@@ -77624,6 +78271,10 @@
             "type": "string",
             "description": "Preview mode (force_viewer_static_fields set) only: run as this identity (an email, \u0060u/\u003Cusername\u003E\u0060 or \u0060g/\u003Cgroup\u003E\u0060) instead of the caller. Naming anyone other than yourself requires being an admin or a member of wm_deployers.",
             "nullable": true
+          },
+          "use_drafts": {
+            "type": "boolean",
+            "description": "Preview mode only: run the caller\u0027s own draft of the workspace script a \u0060script/\u003Cpath\u003E\u0060 runnable names, instead of its deployed version. \u0060/drafts/linked\u0060 lists which drafts that is."
           },
           "viewer_data_access": {
             "type": "boolean",
@@ -77993,6 +78644,13 @@
           },
           "on_behalf_of": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro69956466Da"
+          },
+          "use_drafts": {
+            "type": "boolean",
+            "description": "Run the caller\u0027s own drafts of the AI agents the flow\u0027s steps link and of the workspace scripts they name (unpinned, outside hub), instead of their deployed versions. \u0060/drafts/linked\u0060 lists which drafts that is."
+          },
+          "agent_overrides": {
+            "$ref": "#/components/schemas/RunFlowPreviewRequestAgentOverrides"
           }
         }
       },
@@ -78041,6 +78699,13 @@
           },
           "on_behalf_of": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro69956466Da"
+          },
+          "use_drafts": {
+            "type": "boolean",
+            "description": "Run the caller\u0027s own drafts of the AI agents the flow\u0027s steps link and of the workspace scripts they name (unpinned, outside hub), instead of their deployed versions. \u0060/drafts/linked\u0060 lists which drafts that is."
+          },
+          "agent_overrides": {
+            "$ref": "#/components/schemas/RunFlowPreviewAndWaitResultRequestAgentOverrides"
           }
         }
       },
@@ -84873,6 +85538,162 @@
           }
         }
       },
+      "GetMcpToolset200Response": {
+        "required": [
+          "path",
+          "workspace_id",
+          "scripts",
+          "flows",
+          "enabled",
+          "edited_by",
+          "email",
+          "edited_at",
+          "extra_perms"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "edited_by": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "edited_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "extra_perms": {
+            "$ref": "#/components/schemas/GetMcpToolset200ResponseExtraPerms"
+          }
+        }
+      },
+      "CreateMcpToolsetRequest": {
+        "required": [
+          "path",
+          "scripts",
+          "flows"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateMcpToolsetRequest": {
+        "required": [
+          "scripts",
+          "flows",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SetMcpToolsetEnabledRequest": {
+        "required": [
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PreviewMcpToolsetToolsRequest": {
+        "required": [
+          "scripts",
+          "flows"
+        ],
+        "type": "object",
+        "properties": {
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "GetMcpOAuthServerClient200Response": {
         "required": [
           "client_id",
@@ -86804,6 +87625,12 @@
       },
       "MoveDraft200PlainResponseSchema": {
         "type": "string"
+      },
+      "ListLinkedDrafts200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ListLinkedDrafts200ResponseSchemaItem"
+        }
       },
       "MigrateLegacyDraft200PlainResponseSchema": {
         "type": "string"
@@ -88843,6 +89670,33 @@
           "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseSchemaItem"
         }
       },
+      "ListMcpToolsets200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ListMcpToolsets200ResponseSchemaItem"
+        }
+      },
+      "ExistsMcpToolset200ResponseSchema": {
+        "type": "boolean"
+      },
+      "CreateMcpToolset200PlainResponseSchema": {
+        "type": "string"
+      },
+      "UpdateMcpToolset200PlainResponseSchema": {
+        "type": "string"
+      },
+      "SetMcpToolsetEnabled200PlainResponseSchema": {
+        "type": "string"
+      },
+      "DeleteMcpToolset200PlainResponseSchema": {
+        "type": "string"
+      },
+      "PreviewMcpToolsetTools200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PreviewMcpToolsetTools200ResponseSchemaItem"
+        }
+      },
       "McpOAuthCallback200HtmlResponseSchema": {
         "type": "string"
       },
@@ -90421,6 +91275,10 @@
             "type": "boolean",
             "description": "review every pull request against the tracked branch with the workspace\u0027s AI"
           },
+          "fail_ci_tests_check_without_workspace": {
+            "type": "boolean",
+            "description": "fail the \u0022Windmill CI tests\u0022 check, instead of skipping it, on pull requests whose branch has no live fork or dev workspace (GitHub App repositories only)"
+          },
           "open_pr_error": {
             "type": "string",
             "description": "server-owned, last failure opening a PR for a deploy branch of this repo"
@@ -91167,6 +92025,17 @@
           },
           "path": {
             "type": "string"
+          }
+        }
+      },
+      "ListLinkedDraftsRequestFlow": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/ListLinkedDraftsRequestFlowValue"
           }
         }
       },
@@ -92544,7 +93413,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -92664,6 +93533,76 @@
         },
         "description": "Set when the caller did not deploy the version, or on the cloud when they did and the app is not sandboxed. The answer is remembered per deployer, shared with the viewer\u0027s prompt; for a version of the caller\u0027s own, per version.\n"
       },
+      "GetAppRunApproval200ResponseRunnablesItem": {
+        "required": [
+          "kind",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "\u0060inline\u0060, or \u0060script\u0060 or \u0060flow\u0060 for a runnable the app\u0027s settings name by path"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string",
+            "description": "The version a script runnable is locked to."
+          },
+          "deployed_by": {
+            "type": "string",
+            "description": "Who deployed the version of a runnable named by path that would run."
+          }
+        }
+      },
+      "GetAppRunApproval200ResponseChanges": {
+        "required": [
+          "since_version",
+          "added",
+          "removed",
+          "changed",
+          "settings_changed"
+        ],
+        "type": "object",
+        "properties": {
+          "since_version": {
+            "type": "integer"
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "settings_changed": {
+            "type": "boolean"
+          }
+        },
+        "description": "What changed since the version the caller approved last."
+      },
       "GetAppLiteByPath200ResponseExtraPerms": {
         "type": "object",
         "additionalProperties": {
@@ -92716,7 +93655,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -92807,7 +93746,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -92897,7 +93836,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -93182,15 +94121,15 @@
           "modules": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
             },
             "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
           },
           "failure_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
           },
           "preprocessor_module": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
           },
           "same_worker": {
             "type": "boolean",
@@ -93213,7 +94152,7 @@
             "description": "Time window in seconds for concurrent_limit"
           },
           "on_concurrency_limit": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
           },
           "debounce_delay_s": {
             "type": "integer",
@@ -93275,14 +94214,14 @@
           "notes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
             },
             "description": "Sticky notes attached to the flow"
           },
           "groups": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
             },
             "description": "Semantic groups of modules for organizational purposes"
           }
@@ -93312,6 +94251,13 @@
         "description": "Map of relative-import script path -\u003E temp storage hash, propagated to each flow step so inline-script relative imports resolve from not-yet-deployed local content instead of the deployed script",
         "nullable": true
       },
+      "RunFlowPreviewRequestAgentOverrides": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/FlowPreviewAgentOverridesAdditionalProperties"
+        },
+        "description": "AI agents to run in place of the ones the flow\u0027s steps link, by agent path. Each value is the agent\u0027s configuration, as the agent\u0027s editor saves it. Applied before \u0060use_drafts\u0060, so a step linking an agent sent here does not take that agent\u0027s draft."
+      },
       "RunFlowPreviewAndWaitResultRequestArgs": {
         "type": "object",
         "description": "The arguments to pass to the script or flow"
@@ -93323,6 +94269,13 @@
         },
         "description": "Map of relative-import script path -\u003E temp storage hash, propagated to each flow step so inline-script relative imports resolve from not-yet-deployed local content instead of the deployed script",
         "nullable": true
+      },
+      "RunFlowPreviewAndWaitResultRequestAgentOverrides": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/FlowPreviewAgentOverridesAdditionalProperties"
+        },
+        "description": "AI agents to run in place of the ones the flow\u0027s steps link, by agent path. Each value is the agent\u0027s configuration, as the agent\u0027s editor saves it. Applied before \u0060use_drafts\u0060, so a step linking an agent sent here does not take that agent\u0027s draft."
       },
       "RunDynamicSelectRequestArgs": {
         "type": "object",
@@ -94566,6 +95519,12 @@
           "access_type": {
             "$ref": "#/components/schemas/ListRunAssets200ResponseAssetsItemAccessType"
           }
+        }
+      },
+      "GetMcpToolset200ResponseExtraPerms": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
         }
       },
       "PublishHubScriptRequestSchema": {
@@ -96556,6 +97515,21 @@
               "$ref": "#/components/schemas/ListDrafts200ResponseItemDraftUsersItem"
             },
             "description": "Draft authors at this (path, kind) \u2014 the legacy NULL-email row surfaced as a null username.\nPopulated only for the shared full-page-editor kinds (script/flow/app/raw_app); omitted for\ndrawer kinds, which keep their drafts private. Feeds the Draft badge\u0027s owner-avatar circles.\n"
+          }
+        }
+      },
+      "ListLinkedDrafts200ResponseSchemaItem": {
+        "required": [
+          "kind",
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ListLinkedDrafts200ResponseItemKind"
+          },
+          "path": {
+            "type": "string"
           }
         }
       },
@@ -101373,6 +102347,14 @@
           "provider_path": {
             "type": "string",
             "description": "path of the \u0060// macros\u0060 library script"
+          },
+          "not_loaded": {
+            "type": "string",
+            "description": "set when DuckDB jobs do not load this macro: why, and what makes them load it"
+          },
+          "refused_name": {
+            "type": "boolean",
+            "description": "set when the name is one a macro may not take (a DuckDB keyword, or a built-in or extension function), so \u0060\u003Cname\u003E(\u0060 in a script is ordinary SQL rather than a call to this macro"
           }
         }
       },
@@ -101620,6 +102602,81 @@
           }
         }
       },
+      "ListMcpToolsets200ResponseSchemaItem": {
+        "required": [
+          "path",
+          "workspace_id",
+          "scripts",
+          "flows",
+          "enabled",
+          "edited_by",
+          "email",
+          "edited_at",
+          "extra_perms"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "edited_by": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "edited_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "extra_perms": {
+            "$ref": "#/components/schemas/ListMcpToolsets200ResponseSchemaItemExtraPerms"
+          }
+        }
+      },
+      "PreviewMcpToolsetTools200ResponseSchemaItem": {
+        "required": [
+          "name",
+          "description",
+          "parameters"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/PreviewMcpToolsetTools200ResponseSchemaItemParameters"
+          }
+        }
+      },
       "YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro6193Ad917CToolInputsAdditionalProperties": {
         "type": "object",
         "additionalProperties": {
@@ -101633,6 +102690,9 @@
         "type": "object"
       },
       "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr155B29E7D8TestSubflowsAdditionalProperties": {
+        "type": "object"
+      },
+      "FlowPreviewAgentOverridesAdditionalProperties": {
         "type": "object"
       },
       "DataTableSchemaSchemasAdditionalProperties": {
@@ -101912,6 +102972,122 @@
           }
         }
       },
+      "ListLinkedDraftsRequestFlowValue": {
+        "required": [
+          "modules"
+        ],
+        "type": "object",
+        "properties": {
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
+            },
+            "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
+          },
+          "failure_module": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
+          },
+          "preprocessor_module": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
+          },
+          "same_worker": {
+            "type": "boolean",
+            "description": "If true, all steps run on the same worker for better performance"
+          },
+          "preserve_step_tags": {
+            "type": "boolean",
+            "description": "If true and the flow runs on a custom worker tag, steps that declare their own non-empty tag run on it instead of inheriting the flow tag. Steps without their own tag still inherit the flow tag."
+          },
+          "concurrent_limit": {
+            "type": "number",
+            "description": "Maximum number of concurrent executions of this flow"
+          },
+          "concurrency_key": {
+            "type": "string",
+            "description": "Expression to group concurrent executions (e.g., by user ID)"
+          },
+          "concurrency_time_window_s": {
+            "type": "number",
+            "description": "Time window in seconds for concurrent_limit"
+          },
+          "on_concurrency_limit": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
+          },
+          "debounce_delay_s": {
+            "type": "integer",
+            "description": "Delay in seconds to debounce flow executions"
+          },
+          "debounce_key": {
+            "type": "string",
+            "description": "Expression to group debounced executions"
+          },
+          "debounce_args_to_accumulate": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments to accumulate across debounced executions"
+          },
+          "max_total_debouncing_time": {
+            "type": "integer",
+            "description": "Maximum total time in seconds that a job can be debounced"
+          },
+          "max_total_debounces_amount": {
+            "type": "integer",
+            "description": "Maximum number of times a job can be debounced"
+          },
+          "skip_expr": {
+            "type": "string",
+            "description": "JavaScript expression to conditionally skip the entire flow"
+          },
+          "cache_ttl": {
+            "type": "number",
+            "description": "Cache duration in seconds for flow results"
+          },
+          "cache_ignore_s3_path": {
+            "type": "boolean"
+          },
+          "delete_after_secs": {
+            "type": "integer",
+            "description": "If set, delete the flow job\u0027s args, result and logs after this many seconds following job completion"
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Wall-clock limit in seconds for the whole flow run, counted from its start and including time spent sleeping or suspended at an approval. It also applies when the flow is called as a subflow step, unless that step sets its own timeout, which replaces it. It is checked periodically, so a run can go a few seconds past it. When it expires, the running steps are cancelled, the failure module runs if there is one, and the flow ends cancelled with a timeout error. A calling flow sees the subflow step fail with that error."
+          },
+          "flow_env": {
+            "$ref": "#/components/schemas/ListLinkedDraftsRequestFlowValueFlowEnv"
+          },
+          "priority": {
+            "type": "number",
+            "description": "Execution priority (higher numbers run first)"
+          },
+          "early_return": {
+            "type": "string",
+            "description": "Id of the step whose result a sync webhook returns as soon as that step completes, while the rest of the flow keeps running. When the step does not run, or fails while the flow has a failure module, the flow\u0027s final result is returned instead."
+          },
+          "chat_input_enabled": {
+            "type": "boolean",
+            "description": "Whether this flow accepts chat-style input"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
+            },
+            "description": "Sticky notes attached to the flow"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
+            },
+            "description": "Semantic groups of modules for organizational purposes"
+          }
+        },
+        "description": "The flow structure containing modules and optional preprocessor/failure handlers"
+      },
       "ListSelectedJobGroups200PlainResponseItemSchemasItem": {
         "required": [
           "schema",
@@ -102070,7 +103246,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -102211,7 +103387,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+            "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
           },
           "frontend_sdk_scopes": {
             "type": "array",
@@ -102846,6 +104022,15 @@
         "type": "object",
         "description": "The JSON Schema of its arguments."
       },
+      "ListMcpToolsets200ResponseSchemaItemExtraPerms": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
+        }
+      },
+      "PreviewMcpToolsetTools200ResponseSchemaItemParameters": {
+        "type": "object"
+      },
       "DataTableSchemaSchemasAdditionalPropertiesAdditionalProperties": {
         "type": "object",
         "additionalProperties": {
@@ -102911,6 +104096,11 @@
         "additionalProperties": {
           "type": "number"
         }
+      },
+      "ListLinkedDraftsRequestFlowValueFlowEnv": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Environment variables available to all steps. Values can be strings, JSON values, or special references: \u0027$var:path\u0027 (workspace variable) or \u0027$res:path\u0027 (resource)."
       },
       "ListSelectedJobGroups200PlainResponseItemSchemasItemSchema": {
         "type": "object"
@@ -103183,6 +104373,33 @@
             {
               "value": "gitlab",
               "name": "Gitlab"
+            }
+          ]
+        }
+      },
+      "GetSettings200ResponseSlackConnectionKind": {
+        "enum": [
+          "instance",
+          "own",
+          "unconfirmed"
+        ],
+        "type": "string",
+        "description": "Which Slack app\u0027s signing secret verifies the connection\u0027s requests.",
+        "x-ms-enum": {
+          "name": "GetSettings200ResponseSlackConnectionKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instance",
+              "name": "Instance"
+            },
+            {
+              "value": "own",
+              "name": "Own"
+            },
+            {
+              "value": "unconfirmed",
+              "name": "Unconfirmed"
             }
           ]
         }
@@ -104831,6 +106048,27 @@
             {
               "value": "data_pipeline",
               "name": "DataPipeline"
+            }
+          ]
+        }
+      },
+      "ListLinkedDrafts200ResponseItemKind": {
+        "enum": [
+          "agent",
+          "script"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListLinkedDrafts200ResponseItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "agent",
+              "name": "Agent"
+            },
+            {
+              "value": "script",
+              "name": "Script"
             }
           ]
         }
@@ -114981,6 +116219,10 @@
       "type": "boolean",
       "description": "review every pull request against the tracked branch with the workspace\u0027s AI"
     },
+    "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema06C2719816": {
+      "type": "boolean",
+      "description": "fail the \u0022Windmill CI tests\u0022 check, instead of skipping it, on pull requests whose branch has no live fork or dev workspace (GitHub App repositories only)"
+    },
     "YamlPathsWWorkspaceWorkspacesGetSettingsGetResponses200ContentApplicationJsonSchema63E55891Fd": {
       "type": "string",
       "description": "server-owned, last failure opening a PR for a deploy branch of this repo"
@@ -119024,7 +120266,7 @@
     },
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso557Ba77Bc4": {
       "type": "boolean",
-      "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+      "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
     },
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso7C67F229F9": {
       "type": "array",
@@ -119079,6 +120321,10 @@
     "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso10Ba4Cead6": {
       "type": "string"
     },
+    "YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJso1Eaea054De": {
+      "type": "boolean",
+      "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
+    },
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetParameters1Schema2E6Fea46D2": {
       "type": "boolean"
     },
@@ -119114,6 +120360,15 @@
     "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsE065Bde50E": {
       "type": "boolean",
       "description": "The app\u0027s code shows no use of what only the page\u0027s origin gives: the viewer opens it isolated without asking.\n"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsCe09364E0B": {
+      "type": "integer"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs49362Fe5C8": {
+      "type": "string"
+    },
+    "YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs3Af18A2Cb2": {
+      "type": "string"
     },
     "YamlPathsScriptsHubGetPathGetParameters0SchemaC3Fe31Eafe": {
       "type": "string"
@@ -119208,6 +120463,110 @@
     },
     "YamlPathsWWorkspaceDraftsTransferPostRequestBodyContentApplicationJsonSchemaPropertieB55B99E4Ef": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesC3E1Ab1C2A": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
+      },
+      "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties7F52106F80": {
+      "type": "boolean",
+      "description": "If true, all steps run on the same worker for better performance"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties210E25890A": {
+      "type": "boolean",
+      "description": "If true and the flow runs on a custom worker tag, steps that declare their own non-empty tag run on it instead of inheriting the flow tag. Steps without their own tag still inherit the flow tag."
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA18E00Aadc": {
+      "type": "number",
+      "description": "Maximum number of concurrent executions of this flow"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesF4E26613Ed": {
+      "type": "string",
+      "description": "Expression to group concurrent executions (e.g., by user ID)"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties2822A4Fac7": {
+      "type": "number",
+      "description": "Time window in seconds for concurrent_limit"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties910E47D85B": {
+      "type": "integer",
+      "description": "Delay in seconds to debounce flow executions"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesFd8Ba7Bcfc": {
+      "type": "string",
+      "description": "Expression to group debounced executions"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesF880B3B8Ba": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Arguments to accumulate across debounced executions"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesD0D7C9Ffb8": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties908D0D863C": {
+      "type": "integer",
+      "description": "Maximum total time in seconds that a job can be debounced"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesD8Ab362398": {
+      "type": "integer",
+      "description": "Maximum number of times a job can be debounced"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties2722F50490": {
+      "type": "string",
+      "description": "JavaScript expression to conditionally skip the entire flow"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesEbb50Edbf0": {
+      "type": "number",
+      "description": "Cache duration in seconds for flow results"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties2247049Ac6": {
+      "type": "boolean"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties7Df645F8Cc": {
+      "type": "integer",
+      "description": "If set, delete the flow job\u0027s args, result and logs after this many seconds following job completion"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties6F6Fd3C8F1": {
+      "type": "integer",
+      "description": "Wall-clock limit in seconds for the whole flow run, counted from its start and including time spent sleeping or suspended at an approval. It also applies when the flow is called as a subflow step, unless that step sets its own timeout, which replaces it. It is checked periodically, so a run can go a few seconds past it. When it expires, the running steps are cancelled, the failure module runs if there is one, and the flow ends cancelled with a timeout error. A calling flow sees the subflow step fail with that error."
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties3Ef0A44584": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "Environment variables available to all steps. Values can be strings, JSON values, or special references: \u0027$var:path\u0027 (workspace variable) or \u0027$res:path\u0027 (resource)."
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesB1561Af6C8": {},
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesBd84C21Ccd": {
+      "type": "number",
+      "description": "Execution priority (higher numbers run first)"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties7805Bbe81A": {
+      "type": "string",
+      "description": "Id of the step whose result a sync webhook returns as soon as that step completes, while the rest of the flow keeps running. When the step does not run, or fails while the flow has a failure module, the flow\u0027s final result is returned instead."
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesE2894402C4": {
+      "type": "boolean",
+      "description": "Whether this flow accepts chat-style input"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesB40E4Ce701": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
+      },
+      "description": "Sticky notes attached to the flow"
+    },
+    "YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties785F6Ede46": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
+      },
+      "description": "Semantic groups of modules for organizational purposes"
     },
     "YamlPathsWWorkspaceScriptsCreatePostRequestBodyContentApplicationJsonSchemaProperties76767C891F": {
       "type": "string"
@@ -121193,110 +122552,6 @@
     "YamlPathsWWorkspaceJobsRunDependenciesPostRequestBodyContentApplicationJsonSchemaPro3F6Ca4E4Dd": {
       "type": "string"
     },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson0C81E8532B": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
-      },
-      "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson30D6D8Aaa2": {
-      "type": "boolean",
-      "description": "If true, all steps run on the same worker for better performance"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson06034D71Bd": {
-      "type": "boolean",
-      "description": "If true and the flow runs on a custom worker tag, steps that declare their own non-empty tag run on it instead of inheriting the flow tag. Steps without their own tag still inherit the flow tag."
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF23Ce2000E": {
-      "type": "number",
-      "description": "Maximum number of concurrent executions of this flow"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson2Ee9581F94": {
-      "type": "string",
-      "description": "Expression to group concurrent executions (e.g., by user ID)"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonAc72B3D9Be": {
-      "type": "number",
-      "description": "Time window in seconds for concurrent_limit"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC57Cf1B6C3": {
-      "type": "integer",
-      "description": "Delay in seconds to debounce flow executions"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson583Fb82Cf6": {
-      "type": "string",
-      "description": "Expression to group debounced executions"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson535Fdc1F90": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Arguments to accumulate across debounced executions"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson97731220B3": {
-      "type": "string"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF8A3C0D2A1": {
-      "type": "integer",
-      "description": "Maximum total time in seconds that a job can be debounced"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson774Ffb221F": {
-      "type": "integer",
-      "description": "Maximum number of times a job can be debounced"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson37Ad6Fd3D1": {
-      "type": "string",
-      "description": "JavaScript expression to conditionally skip the entire flow"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson872Add5007": {
-      "type": "number",
-      "description": "Cache duration in seconds for flow results"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson41Bf4C8D26": {
-      "type": "boolean"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson537664C654": {
-      "type": "integer",
-      "description": "If set, delete the flow job\u0027s args, result and logs after this many seconds following job completion"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Ace114Ca1": {
-      "type": "integer",
-      "description": "Wall-clock limit in seconds for the whole flow run, counted from its start and including time spent sleeping or suspended at an approval. It also applies when the flow is called as a subflow step, unless that step sets its own timeout, which replaces it. It is checked periodically, so a run can go a few seconds past it. When it expires, the running steps are cancelled, the failure module runs if there is one, and the flow ends cancelled with a timeout error. A calling flow sees the subflow step fail with that error."
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson9445126C50": {
-      "type": "object",
-      "additionalProperties": {},
-      "description": "Environment variables available to all steps. Values can be strings, JSON values, or special references: \u0027$var:path\u0027 (workspace variable) or \u0027$res:path\u0027 (resource)."
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonD011B6Cdfb": {},
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonE241829E9D": {
-      "type": "number",
-      "description": "Execution priority (higher numbers run first)"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson13532563D2": {
-      "type": "string",
-      "description": "Id of the step whose result a sync webhook returns as soon as that step completes, while the rest of the flow keeps running. When the step does not run, or fails while the flow has a failure module, the flow\u0027s final result is returned instead."
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonE481327Fb8": {
-      "type": "boolean",
-      "description": "Whether this flow accepts chat-style input"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Dbffe949E": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
-      },
-      "description": "Sticky notes attached to the flow"
-    },
-    "YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF322Ca1976": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
-      },
-      "description": "Semantic groups of modules for organizational purposes"
-    },
     "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro058Dbd3E71": {
       "type": "string"
     },
@@ -121342,6 +122597,20 @@
     },
     "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro5A6Cb9Ebfd": {
       "type": "string"
+    },
+    "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaProAd23Dc3177": {
+      "type": "boolean",
+      "description": "Run the caller\u0027s own drafts of the AI agents the flow\u0027s steps link and of the workspace scripts they name (unpinned, outside hub), instead of their deployed versions. \u0060/drafts/linked\u0060 lists which drafts that is."
+    },
+    "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro137Cafa13A": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro137Cafa13AAdditionalProperties"
+      },
+      "description": "AI agents to run in place of the ones the flow\u0027s steps link, by agent path. Each value is the agent\u0027s configuration, as the agent\u0027s editor saves it. Applied before \u0060use_drafts\u0060, so a step linking an agent sent here does not take that agent\u0027s draft."
+    },
+    "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaProC68249D804": {
+      "type": "object"
     },
     "YamlPathsWWorkspaceJobsRunDynamicSelectPostRequestBodyContentApplicationJsonSchemaP9D55E356D1": {
       "type": "string",
@@ -127765,6 +129034,118 @@
       "type": "boolean",
       "description": "The caller is an admin of this workspace, rights a connection may carry or not."
     },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsF44B272F3F": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsAf49945D37": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems0Aace031E3": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems97618C554D": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsC16F410C82": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems5B5F41Ebe4": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems9Ee2E47C52": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems582Cfaccc0": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsCb4A2Bb2B3": {
+      "type": "boolean"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItems57Ba3Aad3D": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsE4F7C92475": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsFcba684E29": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsB35Cf87C42": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsListGetResponses200ContentApplicationJsonSchemaItemsDc51107Bd7": {
+      "type": "boolean"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPropeF408C569A7": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPrope0D1155C245": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPropeFe8075E0Cb": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPrope6E530471C1": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPrope69344E23F5": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPrope048E92D278": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPrope8A367B5Cdf": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsCreatePostRequestBodyContentApplicationJsonSchemaPropeE5Ba8C7E7B": {
+      "type": "boolean"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchemC9Ce91B3D7": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchemCa11E4A0F6": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchem64C0276481": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchem2A02156557": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchemB9938655Ba": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchemC5Aec2E2De": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchem35Fd645C52": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceMcpToolsetsUpdatePathPostRequestBodyContentApplicationJsonSchem9956566Fab": {
+      "type": "boolean"
+    },
     "YamlPathsWWorkspaceHubPublishDraftPostParameters1SchemaEab63E27F5": {
       "type": "string"
     },
@@ -128395,15 +129776,15 @@
         "modules": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonEad4Fa1C03"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties9A32A6E3B6"
           },
           "description": "Array of steps that execute in sequence. Each step can be a script, subflow, loop, or branch"
         },
         "failure_module": {
-          "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonF9De798766"
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesAb64C94Ee2"
         },
         "preprocessor_module": {
-          "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson6Bd0D6Ef7E"
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesCdcc9604C1"
         },
         "same_worker": {
           "type": "boolean",
@@ -128426,7 +129807,7 @@
           "description": "Time window in seconds for concurrent_limit"
         },
         "on_concurrency_limit": {
-          "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJsonC961F2C2Fe"
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties503B22B792"
         },
         "debounce_delay_s": {
           "type": "integer",
@@ -128488,14 +129869,14 @@
         "notes": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson7Cf1B6241E"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaProperties630F0C0708"
           },
           "description": "Sticky notes attached to the flow"
         },
         "groups": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunFlowDependenciesAsyncPostRequestBodyContentApplicationJson59A6Fa2A6D"
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceDraftsLinkedPostRequestBodyContentApplicationJsonSchemaPropertiesA9D4C08951"
           },
           "description": "Semantic groups of modules for organizational purposes"
         }
@@ -140948,6 +142329,13 @@
         },
         "on_behalf_of": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro69956466Da"
+        },
+        "use_drafts": {
+          "type": "boolean",
+          "description": "Run the caller\u0027s own drafts of the AI agents the flow\u0027s steps link and of the workspace scripts they name (unpinned, outside hub), instead of their deployed versions. \u0060/drafts/linked\u0060 lists which drafts that is."
+        },
+        "agent_overrides": {
+          "$ref": "#/components/schemas/FlowPreviewAgentOverrides"
         }
       }
     },
@@ -141018,7 +142406,7 @@
         },
         "sandbox": {
           "type": "boolean",
-          "description": "Publisher opt-in to app sandbox isolation (alpha). When true the app is isolated from each viewer\u0027s Windmill session. When false/absent the app runs same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
+          "description": "App sandbox isolation. When true or absent the app is isolated from each viewer\u0027s Windmill session. New apps always run isolated: the server stores true on create and refuses false, except on an app that was not isolated when this rule came in (\u0060sandbox_optional\u0060), where false runs the app same-origin with the session of viewers who are members of the app\u0027s workspace; anonymous viewers and everyone else always get the isolated render.\n"
         },
         "frontend_sdk_scopes": {
           "type": "array",
@@ -141492,6 +142880,10 @@
         },
         "icon": {
           "$ref": "#/components/schemas/YamlPathsAppsUPublicAppByCustomPathCustomPathGetResponses200ContentApplicationJsoAabf32155A"
+        },
+        "sandbox_optional": {
+          "type": "boolean",
+          "description": "The app was not isolated when new apps started running isolated, so its deployer may turn\n\u0060policy.sandbox\u0060 off. Absent means false: the app always runs isolated.\nReturned by the get-app-by-path endpoints (full and lite) only.\n"
         }
       }
     },
@@ -141578,6 +142970,9 @@
         },
         "moved_to": {
           "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJs246D78B1B0"
+        },
+        "run_approval": {
+          "$ref": "#/components/schemas/YamlPathsAppsUEmbedTokenByCustomPathCustomPathGetResponses200ContentApplicationJsC8Fc55E7B5"
         }
       }
     },
@@ -142294,6 +143689,10 @@
         "ai_review_prs": {
           "type": "boolean",
           "description": "review every pull request against the tracked branch with the workspace\u0027s AI"
+        },
+        "fail_ci_tests_check_without_workspace": {
+          "type": "boolean",
+          "description": "fail the \u0022Windmill CI tests\u0022 check, instead of skipping it, on pull requests whose branch has no live fork or dev workspace (GitHub App repositories only)"
         },
         "open_pr_error": {
           "type": "string",
@@ -143196,6 +144595,130 @@
         }
       },
       "description": "A partial RoleCapabilities; an unset key falls through to the layer below."
+    },
+    "McpToolset": {
+      "required": [
+        "path",
+        "workspace_id",
+        "scripts",
+        "flows",
+        "enabled",
+        "edited_by",
+        "email",
+        "edited_at",
+        "extra_perms"
+      ],
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "workspace_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "edited_by": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "edited_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "extra_perms": {
+          "$ref": "#/components/schemas/McpToolsetExtraPerms"
+        }
+      }
+    },
+    "CreateMcpToolsetBody": {
+      "required": [
+        "path",
+        "scripts",
+        "flows"
+      ],
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "UpdateMcpToolsetBody": {
+      "required": [
+        "scripts",
+        "flows",
+        "enabled"
+      ],
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
     },
     "McpWorkspaceAccess": {
       "required": [
@@ -150622,6 +152145,12 @@
     "MoveDraft200PlainResponse": {
       "type": "string"
     },
+    "ListLinkedDrafts200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ListLinkedDrafts200ResponseItem"
+      }
+    },
     "MigrateLegacyDraft200PlainResponse": {
       "type": "string"
     },
@@ -152320,6 +153849,33 @@
         "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseItem"
       }
     },
+    "ListMcpToolsets200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ListMcpToolsets200ResponseItem"
+      }
+    },
+    "ExistsMcpToolset200Response": {
+      "type": "boolean"
+    },
+    "CreateMcpToolset200PlainResponse": {
+      "type": "string"
+    },
+    "UpdateMcpToolset200PlainResponse": {
+      "type": "string"
+    },
+    "SetMcpToolsetEnabled200PlainResponse": {
+      "type": "string"
+    },
+    "DeleteMcpToolset200PlainResponse": {
+      "type": "string"
+    },
+    "PreviewMcpToolsetTools200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PreviewMcpToolsetTools200ResponseItem"
+      }
+    },
     "McpOAuthCallback200HtmlResponse": {
       "type": "string"
     },
@@ -152532,6 +154088,9 @@
       "type": "object"
     },
     "YamlPathsWWorkspaceAiEvalsExperimentsRunPostRequestBodyContentApplicationJsonSchema92Fb118720Item": {
+      "type": "object"
+    },
+    "YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro137Cafa13AAdditionalProperties": {
       "type": "object"
     },
     "YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr101Fda89C0AdditionalProperties": {
@@ -153364,6 +154923,13 @@
       "description": "Map of relative-import script path -\u003E temp storage hash, propagated to each flow step so inline-script relative imports resolve from not-yet-deployed local content instead of the deployed script",
       "nullable": true
     },
+    "FlowPreviewAgentOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/FlowPreviewAgentOverridesAdditionalProperties"
+      },
+      "description": "AI agents to run in place of the ones the flow\u0027s steps link, by agent path. Each value is the agent\u0027s configuration, as the agent\u0027s editor saves it. Applied before \u0060use_drafts\u0060, so a step linking an agent sent here does not take that agent\u0027s draft."
+    },
     "PolicyTriggerables": {
       "type": "object",
       "additionalProperties": {
@@ -153482,6 +155048,12 @@
       }
     },
     "RoleCapabilitiesPatchVisibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "McpToolsetExtraPerms": {
       "type": "object",
       "additionalProperties": {
         "type": "boolean"
@@ -155602,6 +157174,21 @@
             "$ref": "#/components/schemas/ListDrafts200ResponseItemDraftUsersItem"
           },
           "description": "Draft authors at this (path, kind) \u2014 the legacy NULL-email row surfaced as a null username.\nPopulated only for the shared full-page-editor kinds (script/flow/app/raw_app); omitted for\ndrawer kinds, which keep their drafts private. Feeds the Draft badge\u0027s owner-avatar circles.\n"
+        }
+      }
+    },
+    "ListLinkedDrafts200ResponseItem": {
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ListLinkedDrafts200ResponseItemKind"
+        },
+        "path": {
+          "type": "string"
         }
       }
     },
@@ -160419,6 +162006,14 @@
         "provider_path": {
           "type": "string",
           "description": "path of the \u0060// macros\u0060 library script"
+        },
+        "not_loaded": {
+          "type": "string",
+          "description": "set when DuckDB jobs do not load this macro: why, and what makes them load it"
+        },
+        "refused_name": {
+          "type": "boolean",
+          "description": "set when the name is one a macro may not take (a DuckDB keyword, or a built-in or extension function), so \u0060\u003Cname\u003E(\u0060 in a script is ordinary SQL rather than a call to this macro"
         }
       }
     },
@@ -160663,6 +162258,81 @@
         },
         "parameters": {
           "$ref": "#/components/schemas/ListMcpRunnableTools200ResponseItemParameters"
+        }
+      }
+    },
+    "ListMcpToolsets200ResponseItem": {
+      "required": [
+        "path",
+        "workspace_id",
+        "scripts",
+        "flows",
+        "enabled",
+        "edited_by",
+        "email",
+        "edited_at",
+        "extra_perms"
+      ],
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "workspace_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "edited_by": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "edited_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "extra_perms": {
+          "$ref": "#/components/schemas/ListMcpToolsets200ResponseItemExtraPerms"
+        }
+      }
+    },
+    "PreviewMcpToolsetTools200ResponseItem": {
+      "required": [
+        "name",
+        "description",
+        "parameters"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/PreviewMcpToolsetTools200ResponseItemParameters"
         }
       }
     },
@@ -161106,6 +162776,15 @@
     "ListMcpRunnableTools200ResponseItemParameters": {
       "type": "object",
       "description": "The JSON Schema of its arguments."
+    },
+    "ListMcpToolsets200ResponseItemExtraPerms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "PreviewMcpToolsetTools200ResponseItemParameters": {
+      "type": "object"
     },
     "StaticValueType": {
       "enum": [

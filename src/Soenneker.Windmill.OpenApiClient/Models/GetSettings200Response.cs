@@ -63,6 +63,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("public_app_execution_limit_per_minute") is { } nullNodePublicAppExecutionLimitPerMinute && nullNodePublicAppExecutionLimitPerMinute.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublicAppExecutionLimitPerMinute = null;
             if (parseNode.GetChildNode("slack_command_script") is null) { _explicitNullValueSlackCommandScript = default!; _explicitNullProperties?.Remove("slack_command_script"); }
             else if (parseNode.GetChildNode("slack_command_script") is { } nullNodeSlackCommandScript && nullNodeSlackCommandScript.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackCommandScript = null;
+            if (parseNode.GetChildNode("slack_connection_kind") is null) { _explicitNullValueSlackConnectionKind = default!; _explicitNullProperties?.Remove("slack_connection_kind"); }
+            else if (parseNode.GetChildNode("slack_connection_kind") is { } nullNodeSlackConnectionKind && nullNodeSlackConnectionKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackConnectionKind = null;
             if (parseNode.GetChildNode("slack_connection_notice") is null) { _explicitNullValueSlackConnectionNotice = default!; _explicitNullProperties?.Remove("slack_connection_notice"); }
             else if (parseNode.GetChildNode("slack_connection_notice") is { } nullNodeSlackConnectionNotice && nullNodeSlackConnectionNotice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackConnectionNotice = null;
             if (parseNode.GetChildNode("slack_name") is null) { _explicitNullValueSlackName = default!; _explicitNullProperties?.Remove("slack_name"); }
@@ -297,6 +299,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string SlackCommandScript { get => _explicitNullValueSlackCommandScript; set { _explicitNullValueSlackCommandScript = value; AdditionalData?.Remove("slack_command_script"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_command_script"); else _explicitNullProperties?.Remove("slack_command_script"); } }
         private string _explicitNullValueSlackCommandScript = default!;
 #endif
+        /// <summary>Which Slack app&apos;s signing secret verifies the connection&apos;s requests.</summary>
+        public global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseSlackConnectionKind? SlackConnectionKind { get => _explicitNullValueSlackConnectionKind; set { _explicitNullValueSlackConnectionKind = value; AdditionalData?.Remove("slack_connection_kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_connection_kind"); else _explicitNullProperties?.Remove("slack_connection_kind"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseSlackConnectionKind? _explicitNullValueSlackConnectionKind = default!;
         /// <summary>Why Slack needs to be reconnected, until it is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -460,7 +465,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(37)
+            return new Dictionary<string, Action<IParseNode>>(38)
             {
                 { "add_admins_and_developers_to_forks", n => { AddAdminsAndDevelopersToForks = n.GetBoolValue(); } },
                 { "ai_config", n => { AiConfig = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseAiConfig>(global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseAiConfig.CreateFromDiscriminatorValue); } },
@@ -485,6 +490,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
                 { "post_fork_script", n => { PostForkScript = n.GetStringValue(); } },
                 { "public_app_execution_limit_per_minute", n => { PublicAppExecutionLimitPerMinute = n.GetIntValue(); } },
                 { "slack_command_script", n => { SlackCommandScript = n.GetStringValue(); } },
+                { "slack_connection_kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseSlackConnectionKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSlackConnectionKind = default; _explicitNullProperties?.Remove("slack_connection_kind"); AdditionalData["slack_connection_kind"] = unknown; } else { SlackConnectionKind = parsed; AdditionalData.Remove("slack_connection_kind"); } } },
                 { "slack_connection_notice", n => { SlackConnectionNotice = n.GetStringValue(); } },
                 { "slack_name", n => { SlackName = n.GetStringValue(); } },
                 { "slack_oauth_client_id", n => { SlackOauthClientId = n.GetStringValue(); } },
@@ -531,6 +537,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteStringValue("post_fork_script", PostForkScript);
             writer.WriteIntValue("public_app_execution_limit_per_minute", PublicAppExecutionLimitPerMinute);
             writer.WriteStringValue("slack_command_script", SlackCommandScript);
+            writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.GetSettings200ResponseSlackConnectionKind>("slack_connection_kind", SlackConnectionKind);
             writer.WriteStringValue("slack_connection_notice", SlackConnectionNotice);
             writer.WriteStringValue("slack_name", SlackName);
             writer.WriteStringValue("slack_oauth_client_id", SlackOauthClientId);

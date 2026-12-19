@@ -17,6 +17,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent_overrides") is null) { _explicitNullValueAgentOverrides = default!; _explicitNullProperties?.Remove("agent_overrides"); }
+            else if (parseNode.GetChildNode("agent_overrides") is { } nullNodeAgentOverrides && nullNodeAgentOverrides.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentOverrides = null;
             if (parseNode.GetChildNode("args") is null) { _explicitNullValueArgs = default!; _explicitNullProperties?.Remove("args"); }
             else if (parseNode.GetChildNode("args") is { } nullNodeArgs && nullNodeArgs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Args = null;
             if (parseNode.GetChildNode("on_behalf_of") is null) { _explicitNullValueOnBehalfOf = default!; _explicitNullProperties?.Remove("on_behalf_of"); }
@@ -29,12 +31,24 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("tag") is { } nullNodeTag && nullNodeTag.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tag = null;
             if (parseNode.GetChildNode("temp_script_refs") is null) { _explicitNullValueTempScriptRefs = default!; _explicitNullProperties?.Remove("temp_script_refs"); }
             else if (parseNode.GetChildNode("temp_script_refs") is { } nullNodeTempScriptRefs && nullNodeTempScriptRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TempScriptRefs = null;
+            if (parseNode.GetChildNode("use_drafts") is null) { _explicitNullValueUseDrafts = default!; _explicitNullProperties?.Remove("use_drafts"); }
+            else if (parseNode.GetChildNode("use_drafts") is { } nullNodeUseDrafts && nullNodeUseDrafts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UseDrafts = null;
             if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
             else if (parseNode.GetChildNode("value") is { } nullNodeValue && nullNodeValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Value = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>AI agents to run in place of the ones the flow&apos;s steps link, by agent path. Each value is the agent&apos;s configuration, as the agent&apos;s editor saves it. Applied before `use_drafts`, so a step linking an agent sent here does not take that agent&apos;s draft.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides? AgentOverrides { get => _explicitNullValueAgentOverrides; set { _explicitNullValueAgentOverrides = value; AdditionalData?.Remove("agent_overrides"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_overrides"); else _explicitNullProperties?.Remove("agent_overrides"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides? _explicitNullValueAgentOverrides = default!;
+#nullable restore
+#else
+        public global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides AgentOverrides { get => _explicitNullValueAgentOverrides; set { _explicitNullValueAgentOverrides = value; AdditionalData?.Remove("agent_overrides"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_overrides"); else _explicitNullProperties?.Remove("agent_overrides"); } }
+        private global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides _explicitNullValueAgentOverrides = default!;
+#endif
         /// <summary>The arguments to pass to the script or flow</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,6 +109,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestTempScriptRefs TempScriptRefs { get => _explicitNullValueTempScriptRefs; set { _explicitNullValueTempScriptRefs = value; AdditionalData?.Remove("temp_script_refs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("temp_script_refs"); else _explicitNullProperties?.Remove("temp_script_refs"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestTempScriptRefs _explicitNullValueTempScriptRefs = default!;
 #endif
+        /// <summary>Run the caller&apos;s own drafts of the AI agents the flow&apos;s steps link and of the workspace scripts they name (unpinned, outside hub), instead of their deployed versions. `/drafts/linked` lists which drafts that is.</summary>
+        public bool? UseDrafts { get => _explicitNullValueUseDrafts; set { _explicitNullValueUseDrafts = value; AdditionalData?.Remove("use_drafts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_drafts"); else _explicitNullProperties?.Remove("use_drafts"); } }
+        private bool? _explicitNullValueUseDrafts = default!;
         /// <summary>The flow structure containing modules and optional preprocessor/failure handlers</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -128,14 +145,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "agent_overrides", n => { AgentOverrides = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides>(global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides.CreateFromDiscriminatorValue); } },
                 { "args", n => { Args = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestArgs>(global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestArgs.CreateFromDiscriminatorValue); } },
                 { "on_behalf_of", n => { OnBehalfOf = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "restarted_from", n => { RestartedFrom = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro7C06122634>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro7C06122634.CreateFromDiscriminatorValue); } },
                 { "tag", n => { Tag = n.GetStringValue(); } },
                 { "temp_script_refs", n => { TempScriptRefs = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestTempScriptRefs>(global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestTempScriptRefs.CreateFromDiscriminatorValue); } },
+                { "use_drafts", n => { UseDrafts = n.GetBoolValue(); } },
                 { "value", n => { Value = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro4F409C8D9E>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro4F409C8D9E.CreateFromDiscriminatorValue); } },
             };
         }
@@ -146,12 +165,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestAgentOverrides>("agent_overrides", AgentOverrides);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestArgs>("args", Args);
             writer.WriteStringValue("on_behalf_of", OnBehalfOf);
             writer.WriteStringValue("path", Path);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro7C06122634>("restarted_from", RestartedFrom);
             writer.WriteStringValue("tag", Tag);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.RunFlowPreviewAndWaitResultRequestTempScriptRefs>("temp_script_refs", TempScriptRefs);
+            writer.WriteBoolValue("use_drafts", UseDrafts);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsRunPreviewFlowPostRequestBodyContentApplicationJsonSchemaPro4F409C8D9E>("value", Value);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

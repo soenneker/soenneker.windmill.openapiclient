@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Create;
+using Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Default_handlers;
 using Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Delete;
 using Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Exists;
 using Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Get;
@@ -27,6 +28,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Schedules
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Create.CreateRequestBuilder Create
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Create.CreateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The default_handlers property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Default_handlers.Default_handlersRequestBuilder Default_handlers
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Default_handlers.Default_handlersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The deletePath property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Schedules.Delete.DeleteRequestBuilder DeletePath

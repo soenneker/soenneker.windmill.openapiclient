@@ -8,9 +8,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
     public enum YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowPro9A4Dafb9Ac
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "aiagent")]
+        [EnumMember(Value = "identity")]
         #pragma warning disable CS1591
-        Aiagent,
+        Identity,
         #pragma warning restore CS1591
     }
 }

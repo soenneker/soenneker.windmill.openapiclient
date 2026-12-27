@@ -27,6 +27,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             else if (parseNode.GetChildNode("branchall") is { } nullNodeBranchall && nullNodeBranchall.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Branchall = null;
             if (parseNode.GetChildNode("branch_chosen") is null) { _explicitNullValueBranchChosen = default!; _explicitNullProperties?.Remove("branch_chosen"); }
             else if (parseNode.GetChildNode("branch_chosen") is { } nullNodeBranchChosen && nullNodeBranchChosen.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BranchChosen = null;
+            if (parseNode.GetChildNode("caught_job") is null) { _explicitNullValueCaughtJob = default!; _explicitNullProperties?.Remove("caught_job"); }
+            else if (parseNode.GetChildNode("caught_job") is { } nullNodeCaughtJob && nullNodeCaughtJob.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CaughtJob = null;
             if (parseNode.GetChildNode("count") is null) { _explicitNullValueCount = default!; _explicitNullProperties?.Remove("count"); }
             else if (parseNode.GetChildNode("count") is { } nullNodeCount && nullNodeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Count = null;
             if (parseNode.GetChildNode("failed_retries") is null) { _explicitNullValueFailedRetries = default!; _explicitNullProperties?.Remove("failed_retries"); }
@@ -105,6 +107,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr76C5A9D6C5 BranchChosen { get => _explicitNullValueBranchChosen; set { _explicitNullValueBranchChosen = value; AdditionalData?.Remove("branch_chosen"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch_chosen"); else _explicitNullProperties?.Remove("branch_chosen"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr76C5A9D6C5 _explicitNullValueBranchChosen = default!;
 #endif
+        /// <summary>On a trycatch step whose &apos;catch&apos; runs or ran, the run of its failed &apos;try&apos;. The run of &apos;catch&apos; is then in &apos;job&apos;</summary>
+        public Guid? CaughtJob { get => _explicitNullValueCaughtJob; set { _explicitNullValueCaughtJob = value; AdditionalData?.Remove("caught_job"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("caught_job"); else _explicitNullProperties?.Remove("caught_job"); } }
+        private Guid? _explicitNullValueCaughtJob = default!;
         /// <summary>The count property</summary>
         public int? Count { get => _explicitNullValueCount; set { _explicitNullValueCount = value; AdditionalData?.Remove("count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("count"); else _explicitNullProperties?.Remove("count"); } }
         private int? _explicitNullValueCount = default!;
@@ -213,13 +218,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "agent_actions", n => { AgentActions = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr2B86Af9056>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr2B86Af9056.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "agent_actions_success", n => { AgentActionsSuccess = n.GetCollectionOfPrimitiveValues<bool?>()?.AsList(); } },
                 { "approvers", n => { Approvers = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr3E973E82F4>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr3E973E82F4.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "branch_chosen", n => { BranchChosen = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr76C5A9D6C5>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr76C5A9D6C5.CreateFromDiscriminatorValue); } },
                 { "branchall", n => { Branchall = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr85C5A2Bbc7>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr85C5A2Bbc7.CreateFromDiscriminatorValue); } },
+                { "caught_job", n => { CaughtJob = n.GetGuidValue(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "failed_retries", n => { FailedRetries = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "flow_jobs", n => { FlowJobs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -246,6 +252,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr3E973E82F4>("approvers", Approvers);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr85C5A2Bbc7>("branchall", Branchall);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceJobsQueueListGetResponses200ContentApplicationJsonSchemaItemsPr76C5A9D6C5>("branch_chosen", BranchChosen);
+            writer.WriteGuidValue("caught_job", CaughtJob);
             writer.WriteIntValue("count", Count);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("failed_retries", FailedRetries);
             writer.WriteCollectionOfPrimitiveValues<string>("flow_jobs", FlowJobs);

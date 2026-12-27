@@ -89,7 +89,7 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u.Completed.Get_result_ma
             [QueryParameter("get_started")]
             public bool? GetStarted { get; set; }
             #pragma warning restore CS1591
-            /// <summary>Set by a job&apos;s SDK wait helpers when the calling job is blocked until this job, itschild, completes. If every worker of the child&apos;s tag is held by such a waiting parent,the child can never start, and the request fails with 409 instead of the wait hanging.Leave unset for a plain status read.</summary>
+            /// <summary>Set by a job&apos;s SDK wait helpers when the calling job is blocked until this jobcompletes. If this job, or a step of this flow, can never start because every workerserving its tag is held by such a waiting job, the request fails with 409 instead ofthe wait hanging.Leave unset for a plain status read.</summary>
             [QueryParameter("wait_for_child")]
             public bool? WaitForChild { get; set; }
         }

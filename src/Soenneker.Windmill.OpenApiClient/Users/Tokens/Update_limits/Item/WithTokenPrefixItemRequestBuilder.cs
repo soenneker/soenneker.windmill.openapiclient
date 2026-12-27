@@ -34,7 +34,7 @@ namespace Soenneker.Windmill.OpenApiClient.Users.Tokens.Update_limits.Item
         {
         }
         /// <summary>
-        /// Tightening (an earlier expiration, a narrower IP list) is always allowed on a token youcreated. Widening is allowed only as far as the calling token could mint a new tokenwith the same rights, and a later expiration is capped by `max_token_expiration_days`.
+        /// Tightening (an earlier expiration, a narrower IP list) is always allowed on a token youcreated. Widening is allowed only as far as the calling token could mint a new tokenwith the same rights: a later expiration is capped by `max_token_expiration_days`, andrefused when it is past the calling token&apos;s own (a browser session has no such limit).
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Windmill.OpenApiClient.Users.Tokens.Update_limits.Item
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Tightening (an earlier expiration, a narrower IP list) is always allowed on a token youcreated. Widening is allowed only as far as the calling token could mint a new tokenwith the same rights, and a later expiration is capped by `max_token_expiration_days`.
+        /// Tightening (an earlier expiration, a narrower IP list) is always allowed on a token youcreated. Widening is allowed only as far as the calling token could mint a new tokenwith the same rights: a later expiration is capped by `max_token_expiration_days`, andrefused when it is past the calling token&apos;s own (a browser session has no such limit).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

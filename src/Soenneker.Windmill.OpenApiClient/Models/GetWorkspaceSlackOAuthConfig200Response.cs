@@ -17,6 +17,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("slack_app_token") is null) { _explicitNullValueSlackAppToken = default!; _explicitNullProperties?.Remove("slack_app_token"); }
+            else if (parseNode.GetChildNode("slack_app_token") is { } nullNodeSlackAppToken && nullNodeSlackAppToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackAppToken = null;
             if (parseNode.GetChildNode("slack_oauth_client_id") is null) { _explicitNullValueSlackOauthClientId = default!; _explicitNullProperties?.Remove("slack_oauth_client_id"); }
             else if (parseNode.GetChildNode("slack_oauth_client_id") is { } nullNodeSlackOauthClientId && nullNodeSlackOauthClientId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackOauthClientId = null;
             if (parseNode.GetChildNode("slack_oauth_client_secret") is null) { _explicitNullValueSlackOauthClientSecret = default!; _explicitNullProperties?.Remove("slack_oauth_client_secret"); }
@@ -27,6 +29,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The app-level token for Socket Mode, masked with *** if set</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackAppToken { get => _explicitNullValueSlackAppToken; set { _explicitNullValueSlackAppToken = value; AdditionalData?.Remove("slack_app_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_app_token"); else _explicitNullProperties?.Remove("slack_app_token"); } }
+        private string? _explicitNullValueSlackAppToken = default!;
+#nullable restore
+#else
+        public string SlackAppToken { get => _explicitNullValueSlackAppToken; set { _explicitNullValueSlackAppToken = value; AdditionalData?.Remove("slack_app_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_app_token"); else _explicitNullProperties?.Remove("slack_app_token"); } }
+        private string _explicitNullValueSlackAppToken = default!;
+#endif
         /// <summary>The slack_oauth_client_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,8 +92,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "slack_app_token", n => { SlackAppToken = n.GetStringValue(); } },
                 { "slack_oauth_client_id", n => { SlackOauthClientId = n.GetStringValue(); } },
                 { "slack_oauth_client_secret", n => { SlackOauthClientSecret = n.GetStringValue(); } },
                 { "slack_signing_secret", n => { SlackSigningSecret = n.GetStringValue(); } },
@@ -94,6 +107,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("slack_app_token", SlackAppToken);
             writer.WriteStringValue("slack_oauth_client_id", SlackOauthClientId);
             writer.WriteStringValue("slack_oauth_client_secret", SlackOauthClientSecret);
             writer.WriteStringValue("slack_signing_secret", SlackSigningSecret);

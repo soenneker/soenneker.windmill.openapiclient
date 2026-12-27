@@ -34,7 +34,7 @@ namespace Soenneker.Windmill.OpenApiClient.Groups.Get.Item
         {
         }
         /// <summary>
-        /// get instance group
+        /// Superadmins and devops read every group. Other callers read the groups they are in and those affecting one of their workspaces, without the instance role and the IdP group, and only see their own workspaces listed. Any other group is reported as not found.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Windmill.OpenApiClient.Models.GetInstanceGroup200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Windmill.OpenApiClient.Groups.Get.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Windmill.OpenApiClient.Models.GetInstanceGroup200Response>(requestInfo, global::Soenneker.Windmill.OpenApiClient.Models.GetInstanceGroup200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// get instance group
+        /// Superadmins and devops read every group. Other callers read the groups they are in and those affecting one of their workspaces, without the instance role and the IdP group, and only see their own workspaces listed. Any other group is reported as not found.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -8,9 +8,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
     public enum YamlPathsFlowsHubGetIdGetResponses200ContentApplicationJsonSchemaPropertiesFlowProC62571Bc86
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "branchall")]
+        [EnumMember(Value = "trycatch")]
         #pragma warning disable CS1591
-        Branchall,
+        Trycatch,
         #pragma warning restore CS1591
     }
 }

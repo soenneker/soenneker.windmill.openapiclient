@@ -71,7 +71,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public UntypedNode InstanceBanner { get => _explicitNullValueInstanceBanner; set { _explicitNullValueInstanceBanner = value; AdditionalData?.Remove("instance_banner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_banner"); else _explicitNullProperties?.Remove("instance_banner"); } }
         private UntypedNode _explicitNullValueInstanceBanner = default!;
 #endif
-        /// <summary>on Windmill Cloud, the domain anonymous apps are served from (PUBLIC_APP_DOMAIN), null elsewhere</summary>
+        /// <summary>on Windmill Cloud, the domain anonymous apps and HTTP routes without authentication are served from (PUBLIC_APP_DOMAIN), null elsewhere</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublicAppDomain { get => _explicitNullValuePublicAppDomain; set { _explicitNullValuePublicAppDomain = value; AdditionalData?.Remove("public_app_domain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_app_domain"); else _explicitNullProperties?.Remove("public_app_domain"); } }

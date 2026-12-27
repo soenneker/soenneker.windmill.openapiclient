@@ -40,6 +40,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Job_metrics;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs;
 using Soenneker.Windmill.OpenApiClient.W.Item.Jobs_u;
 using Soenneker.Windmill.OpenApiClient.W.Item.Kafka_triggers;
+using Soenneker.Windmill.OpenApiClient.W.Item.Link_preview;
 using Soenneker.Windmill.OpenApiClient.W.Item.Mcp;
 using Soenneker.Windmill.OpenApiClient.W.Item.Mcp_toolsets;
 using Soenneker.Windmill.OpenApiClient.W.Item.Mqtt_triggers;
@@ -271,6 +272,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Kafka_triggers.Kafka_triggersRequestBuilder Kafka_triggers
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Kafka_triggers.Kafka_triggersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The link_preview property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Link_preview.Link_previewRequestBuilder Link_preview
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Link_preview.Link_previewRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The mcp property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Mcp.McpRequestBuilder Mcp

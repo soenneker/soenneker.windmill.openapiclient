@@ -34,7 +34,7 @@ namespace Soenneker.Windmill.OpenApiClient.Groups.List
         {
         }
         /// <summary>
-        /// list instance groups
+        /// Superadmins and devops read every group. Other callers read the groups they are in and those affecting one of their workspaces, without the instance role and the IdP group; a workspace admin also gets the name and summary of the remaining groups.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.Windmill.OpenApiClient.Models.ListInstanceGroups200ResponseSchemaItem&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.Windmill.OpenApiClient.Groups.List
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// list instance groups
+        /// Superadmins and devops read every group. Other callers read the groups they are in and those affecting one of their workspaces, without the instance role and the IdP group; a workspace admin also gets the name and summary of the remaining groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -34,7 +34,7 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
         {
         }
         /// <summary>
-        /// query hub scripts by similarity
+        /// query hub scripts by similarity, or by matching words without embeddings
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.Windmill.OpenApiClient.Models.QueryHubScripts200ResponseSchemaItem&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// query hub scripts by similarity
+        /// query hub scripts by similarity, or by matching words without embeddings
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts
             return new global::Soenneker.Windmill.OpenApiClient.Embeddings.Query_hub_scripts.Query_hub_scriptsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// query hub scripts by similarity
+        /// query hub scripts by similarity, or by matching words without embeddings
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Query_hub_scriptsRequestBuilderGetQueryParameters 

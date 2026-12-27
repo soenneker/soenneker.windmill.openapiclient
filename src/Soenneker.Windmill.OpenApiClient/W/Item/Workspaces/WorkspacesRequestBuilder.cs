@@ -108,6 +108,7 @@ using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Seed_full_diff;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Set_environment_variable;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Set_ws_specific;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Settings_document;
+using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_app_token;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_oauth_config;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_signing_secret;
 using Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Test_datatable_connection;
@@ -656,6 +657,11 @@ namespace Soenneker.Windmill.OpenApiClient.W.Item.Workspaces
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Settings_document.Settings_documentRequestBuilder Settings_document
         {
             get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Settings_document.Settings_documentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The slack_app_token property</summary>
+        public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_app_token.Slack_app_tokenRequestBuilder Slack_app_token
+        {
+            get => new global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_app_token.Slack_app_tokenRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The slack_oauth_config property</summary>
         public global::Soenneker.Windmill.OpenApiClient.W.Item.Workspaces.Slack_oauth_config.Slack_oauth_configRequestBuilder Slack_oauth_config

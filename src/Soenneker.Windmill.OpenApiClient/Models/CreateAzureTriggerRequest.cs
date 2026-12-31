@@ -69,7 +69,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string AzureResourcePath { get => _explicitNullValueAzureResourcePath; set { _explicitNullValueAzureResourcePath = value; AdditionalData?.Remove("azure_resource_path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("azure_resource_path"); else _explicitNullProperties?.Remove("azure_resource_path"); } }
         private string _explicitNullValueAzureResourcePath = default!;
 #endif
-        /// <summary>Base URL for push delivery endpoints (push modes only).</summary>
+        /// <summary>Base URL for push delivery endpoints (push modes only). Omitted, a new trigger uses the instance&apos;s API base URL and an existing one keeps the URL its subscription has.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BaseEndpoint { get => _explicitNullValueBaseEndpoint; set { _explicitNullValueBaseEndpoint = value; AdditionalData?.Remove("base_endpoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_endpoint"); else _explicitNullProperties?.Remove("base_endpoint"); } }

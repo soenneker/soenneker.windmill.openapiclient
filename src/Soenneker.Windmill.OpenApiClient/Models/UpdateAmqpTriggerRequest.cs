@@ -19,6 +19,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("amqp_resource_path") is null) { _explicitNullValueAmqpResourcePath = default!; _explicitNullProperties?.Remove("amqp_resource_path"); }
             else if (parseNode.GetChildNode("amqp_resource_path") is { } nullNodeAmqpResourcePath && nullNodeAmqpResourcePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AmqpResourcePath = null;
+            if (parseNode.GetChildNode("apply_mode") is null) { _explicitNullValueApplyMode = default!; _explicitNullProperties?.Remove("apply_mode"); }
+            else if (parseNode.GetChildNode("apply_mode") is { } nullNodeApplyMode && nullNodeApplyMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplyMode = null;
             if (parseNode.GetChildNode("error_handler_args") is null) { _explicitNullValueErrorHandlerArgs = default!; _explicitNullProperties?.Remove("error_handler_args"); }
             else if (parseNode.GetChildNode("error_handler_args") is { } nullNodeErrorHandlerArgs && nullNodeErrorHandlerArgs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ErrorHandlerArgs = null;
             if (parseNode.GetChildNode("error_handler_path") is null) { _explicitNullValueErrorHandlerPath = default!; _explicitNullProperties?.Remove("error_handler_path"); }
@@ -59,6 +61,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public string AmqpResourcePath { get => _explicitNullValueAmqpResourcePath; set { _explicitNullValueAmqpResourcePath = value; AdditionalData?.Remove("amqp_resource_path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amqp_resource_path"); else _explicitNullProperties?.Remove("amqp_resource_path"); } }
         private string _explicitNullValueAmqpResourcePath = default!;
 #endif
+        /// <summary>Also apply `mode`, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way</summary>
+        public bool? ApplyMode { get => _explicitNullValueApplyMode; set { _explicitNullValueApplyMode = value; AdditionalData?.Remove("apply_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apply_mode"); else _explicitNullProperties?.Remove("apply_mode"); } }
+        private bool? _explicitNullValueApplyMode = default!;
         /// <summary>The arguments to pass to the script or flow</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -191,9 +196,10 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "amqp_resource_path", n => { AmqpResourcePath = n.GetStringValue(); } },
+                { "apply_mode", n => { ApplyMode = n.GetBoolValue(); } },
                 { "error_handler_args", n => { ErrorHandlerArgs = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAmqpTriggerRequestErrorHandlerArgs>(global::Soenneker.Windmill.OpenApiClient.Models.UpdateAmqpTriggerRequestErrorHandlerArgs.CreateFromDiscriminatorValue); } },
                 { "error_handler_path", n => { ErrorHandlerPath = n.GetStringValue(); } },
                 { "exchange", n => { Exchange = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche9Bdaefbd9F>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche9Bdaefbd9F.CreateFromDiscriminatorValue); } },
@@ -217,6 +223,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("amqp_resource_path", AmqpResourcePath);
+            writer.WriteBoolValue("apply_mode", ApplyMode);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateAmqpTriggerRequestErrorHandlerArgs>("error_handler_args", ErrorHandlerArgs);
             writer.WriteStringValue("error_handler_path", ErrorHandlerPath);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche9Bdaefbd9F>("exchange", Exchange);

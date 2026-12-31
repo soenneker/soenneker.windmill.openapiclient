@@ -17666,7 +17666,7 @@
           "script"
         ],
         "summary": "queue the CI tests of a batch of deploys",
-        "description": "Queues the CI tests of items deployed with \u0060skip_ci_tests\u0060, plus those of the scripts\nimporting them, once nothing those tests read (the tested items, the test scripts and\ntheir imports) still has a dependency job queued or running. While one does, nothing is\nqueued and \u0060pending\u0060 lists those paths: call again later, or pass \u0060ignore_pending\u0060 to\nqueue them anyway. The caller must be able to deploy each item. Each test runs as its\nown script\u0027s identity (its on-behalf-of identity, else its last deployer); a test whose\nidentity is no longer an active member, or cannot write the tested item, is not queued\nand is listed in \u0060skipped\u0060 with the reason.\n",
+        "description": "Queues the CI tests of items deployed with \u0060skip_ci_tests\u0060, plus those of the scripts\nimporting them, once nothing those tests read (the tested items, the test scripts and\ntheir imports) still has a dependency job queued or running. While one does, nothing is\nqueued and \u0060pending\u0060 lists those paths: call again later, pass \u0060defer\u0060 to have the\nserver queue them once the jobs are done, or pass \u0060ignore_pending\u0060 to queue them anyway.\nThe caller must be able to deploy each item. Each test runs as its own script\u0027s identity (its on-behalf-of identity, else its last deployer); a test whose\nidentity is no longer an active member, or cannot write the tested item, is not queued\nand is listed in \u0060skipped\u0060 with the reason.\n",
         "operationId": "TriggerCiTestsBatch",
         "parameters": [
           {
@@ -52615,6 +52615,32 @@
         ],
         "type": "string"
       },
+      "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kinds": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Among \u0060schedule\u0060, \u0060http\u0060, \u0060websocket\u0060, \u0060postgres\u0060, \u0060kafka\u0060, \u0060nats\u0060, \u0060mqtt\u0060, \u0060amqp\u0060, \u0060sqs\u0060, \u0060gcp\u0060, \u0060azure\u0060, \u0060email\u0060, \u0060nextcloud\u0060, \u0060google\u0060 and \u0060github\u0060."
+          }
+        },
+        "additionalProperties": false
+      },
       "YamlPathsWWorkspaceDeploymentRequestOpenGetResponses200ContentApplicationJsonSchemaCb709F9Ec5": {
         "required": [
           "username",
@@ -63828,6 +63854,33 @@
         },
         "description": "Retry configuration for failed module executions"
       },
+      "YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJsonB47749F1F4": {
+        "enum": [
+          "enabled",
+          "disabled",
+          "suspended"
+        ],
+        "type": "string",
+        "description": "job trigger mode",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJsonB47749F1F4",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "enabled",
+              "name": "Enabled"
+            },
+            {
+              "value": "disabled",
+              "name": "Disabled"
+            },
+            {
+              "value": "suspended",
+              "name": "Suspended"
+            }
+          ]
+        }
+      },
       "YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJson26Ada0A0Bd": {
         "enum": [
           "and",
@@ -64096,6 +64149,33 @@
           ]
         }
       },
+      "YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch2C70Cf74Ec": {
+        "enum": [
+          "enabled",
+          "disabled",
+          "suspended"
+        ],
+        "type": "string",
+        "description": "job trigger mode",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch2C70Cf74Ec",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "enabled",
+              "name": "Enabled"
+            },
+            {
+              "value": "disabled",
+              "name": "Disabled"
+            },
+            {
+              "value": "suspended",
+              "name": "Suspended"
+            }
+          ]
+        }
+      },
       "YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSchE11Fad0940": {
         "type": "object",
         "properties": {
@@ -64231,6 +64311,33 @@
         "type": "string",
         "description": "JetStream consumer name (required when use_jetstream is true)",
         "nullable": true
+      },
+      "YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonScheE151C8711D": {
+        "enum": [
+          "enabled",
+          "disabled",
+          "suspended"
+        ],
+        "type": "string",
+        "description": "job trigger mode",
+        "x-ms-enum": {
+          "name": "YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonScheE151C8711D",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "enabled",
+              "name": "Enabled"
+            },
+            {
+              "value": "disabled",
+              "name": "Disabled"
+            },
+            {
+              "value": "suspended",
+              "name": "Suspended"
+            }
+          ]
+        }
       },
       "YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonSche315279Ce82": {
         "type": "object",
@@ -73743,9 +73850,7 @@
       "CreateProtectionRuleRequest": {
         "required": [
           "name",
-          "rules",
-          "bypass_groups",
-          "bypass_users"
+          "rules"
         ],
         "type": "object",
         "properties": {
@@ -73777,14 +73882,19 @@
           },
           "fork_role_mapping": {
             "$ref": "#/components/schemas/CreateProtectionRuleRequestForkRoleMapping"
+          },
+          "bypassers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+            },
+            "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
           }
         }
       },
       "UpdateProtectionRuleRequest": {
         "required": [
-          "rules",
-          "bypass_groups",
-          "bypass_users"
+          "rules"
         ],
         "type": "object",
         "properties": {
@@ -73815,6 +73925,13 @@
           },
           "fork_role_mapping": {
             "$ref": "#/components/schemas/UpdateProtectionRuleRequestForkRoleMapping"
+          },
+          "bypassers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+            },
+            "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
           }
         }
       },
@@ -76566,6 +76683,10 @@
           },
           "ignore_pending": {
             "type": "boolean"
+          },
+          "defer": {
+            "type": "boolean",
+            "description": "When something is pending, have the server queue the tests itself once nothing\nis, or after 10 minutes. The response then has \u0060deferred\u0060 set.\n"
           }
         }
       },
@@ -76573,7 +76694,10 @@
         "required": [
           "pending",
           "job_ids",
-          "skipped"
+          "skipped",
+          "deferred",
+          "lock_failed",
+          "unsupported"
         ],
         "type": "object",
         "properties": {
@@ -76595,6 +76719,21 @@
             "items": {
               "$ref": "#/components/schemas/TriggerCiTestsBatch200ResponseSkippedItem"
             }
+          },
+          "deferred": {
+            "type": "boolean",
+            "description": "the server queues the tests itself, no other call is needed"
+          },
+          "lock_failed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "paths the tests read whose latest version has no valid lock. Running such a\nscript by path runs its last version that did lock\n"
+          },
+          "unsupported": {
+            "type": "boolean",
+            "description": "CI tests cover the items, but this server runs none"
           }
         }
       },
@@ -80708,6 +80847,14 @@
             "type": "string",
             "description": "IANA timezone for the schedule (e.g., \u0027UTC\u0027, \u0027Europe/Paris\u0027, \u0027America/New_York\u0027)"
           },
+          "script_path": {
+            "type": "string",
+            "description": "Path to the script or flow to trigger. Changes the current one only when is_flow is set too"
+          },
+          "is_flow": {
+            "type": "boolean",
+            "description": "True if script_path points to a flow, false if it points to a script. Read only when script_path is set too"
+          },
           "args": {
             "$ref": "#/components/schemas/UpdateScheduleRequestArgs"
           },
@@ -81567,6 +81714,13 @@
             "type": "boolean",
             "description": "True if script_path points to a flow, false if it points to a script"
           },
+          "mode": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJsonB47749F1F4"
+          },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+          },
           "filters": {
             "type": "array",
             "items": {
@@ -81962,6 +82116,13 @@
             "type": "boolean",
             "description": "True if script_path points to a flow, false if it points to a script"
           },
+          "mode": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch2C70Cf74Ec"
+          },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+          },
           "error_handler_path": {
             "type": "string",
             "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -82305,6 +82466,13 @@
             "type": "boolean",
             "description": "True if script_path points to a flow, false if it points to a script"
           },
+          "mode": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonScheE151C8711D"
+          },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+          },
           "error_handler_path": {
             "type": "string",
             "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -82598,6 +82766,10 @@
           },
           "mode": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchemC7Ad516Fd6"
+          },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
           },
           "error_handler_path": {
             "type": "string",
@@ -83148,6 +83320,10 @@
           "mode": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonSche71B215Be88"
           },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+          },
           "error_handler_path": {
             "type": "string",
             "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -83440,6 +83616,10 @@
           "mode": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche7F654F7Ef1"
           },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+          },
           "error_handler_path": {
             "type": "string",
             "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -83651,7 +83831,7 @@
           },
           "base_endpoint": {
             "type": "string",
-            "description": "Base URL for push delivery endpoint."
+            "description": "Base URL for push delivery endpoint. Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
           },
           "delivery_type": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceGcpTriggersCreatePostRequestBodyContentApplicationJsonSchemaPrope82277020B9"
@@ -83743,7 +83923,7 @@
           },
           "base_endpoint": {
             "type": "string",
-            "description": "Base URL for push delivery endpoint."
+            "description": "Base URL for push delivery endpoint. Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
           },
           "delivery_type": {
             "$ref": "#/components/schemas/YamlPathsWWorkspaceGcpTriggersCreatePostRequestBodyContentApplicationJsonSchemaPrope82277020B9"
@@ -84055,7 +84235,7 @@
           },
           "base_endpoint": {
             "type": "string",
-            "description": "Base URL for push delivery endpoints (push modes only)."
+            "description": "Base URL for push delivery endpoints (push modes only). Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
           },
           "event_type_filters": {
             "type": "array",
@@ -84129,7 +84309,7 @@
           },
           "base_endpoint": {
             "type": "string",
-            "description": "Base URL for push delivery endpoints (push modes only)."
+            "description": "Base URL for push delivery endpoints (push modes only). Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
           },
           "event_type_filters": {
             "type": "array",
@@ -84576,6 +84756,10 @@
           },
           "mode": {
             "$ref": "#/components/schemas/YamlPathsWWorkspacePostgresTriggersUpdatePathPostRequestBodyContentApplicationJsonB95E89Eb58"
+          },
+          "apply_mode": {
+            "type": "boolean",
+            "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
           },
           "postgres_resource_path": {
             "type": "string",
@@ -97870,6 +98054,13 @@
           },
           "fork_role_mapping": {
             "$ref": "#/components/schemas/ListProtectionRules200ResponseSchemaItemForkRoleMapping"
+          },
+          "bypassers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+            },
+            "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
           }
         },
         "description": "A workspace protection rule defining restrictions and bypass permissions"
@@ -118138,6 +118329,42 @@
     "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSchE20E719447": {
       "type": "string"
     },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch412E2Ee155": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+      },
+      "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSchF3D77Ac810": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSchD9171E2C3C": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch8A900838C0": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch57F5A51E24": {
+      "type": "string"
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch428A6F8B18": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Among \u0060schedule\u0060, \u0060http\u0060, \u0060websocket\u0060, \u0060postgres\u0060, \u0060kafka\u0060, \u0060nats\u0060, \u0060mqtt\u0060, \u0060amqp\u0060, \u0060sqs\u0060, \u0060gcp\u0060, \u0060azure\u0060, \u0060email\u0060, \u0060nextcloud\u0060, \u0060google\u0060 and \u0060github\u0060."
+    },
+    "YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch680E272B89": {
+      "type": "string"
+    },
     "YamlPathsWWorkspaceDeploymentRequestEligibleDeployersGetResponses200ContentApplicatio472D5907F7": {
       "type": "string"
     },
@@ -125235,6 +125462,14 @@
       "type": "string",
       "description": "IANA timezone for the schedule (e.g., \u0027UTC\u0027, \u0027Europe/Paris\u0027, \u0027America/New_York\u0027)"
     },
+    "YamlPathsWWorkspaceSchedulesUpdatePathPostRequestBodyContentApplicationJsonSchemaPa5617B8301": {
+      "type": "string",
+      "description": "Path to the script or flow to trigger. Changes the current one only when is_flow is set too"
+    },
+    "YamlPathsWWorkspaceSchedulesUpdatePathPostRequestBodyContentApplicationJsonSchemaP45E70E2184": {
+      "type": "boolean",
+      "description": "True if script_path points to a flow, false if it points to a script. Read only when script_path is set too"
+    },
     "YamlPathsWWorkspaceSchedulesUpdatePathPostRequestBodyContentApplicationJsonSchemaPDa579F78F1": {
       "type": "object",
       "description": "The arguments to pass to the script or flow",
@@ -126183,6 +126418,10 @@
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
     },
+    "YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJson45F5Eec7E0": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+    },
     "YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJsonCe99E807Cb": {
       "type": "array",
       "items": {
@@ -126568,6 +126807,10 @@
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
     },
+    "YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch47C1Aac67D": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+    },
     "YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch52A32Ef7D5": {
       "type": "string",
       "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -126820,6 +127063,10 @@
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
     },
+    "YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonSche291D357D78": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+    },
     "YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonScheEbb506E42C": {
       "type": "string",
       "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -127020,6 +127267,10 @@
     "YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem4C4632D748": {
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
+    },
+    "YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem265E3A6411": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
     },
     "YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem706F1Dd3Bd": {
       "type": "string",
@@ -127400,6 +127651,10 @@
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
     },
+    "YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonScheCffd57D297": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+    },
     "YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonSche71816A3062": {
       "type": "string",
       "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -127613,6 +127868,10 @@
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
     },
+    "YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonScheB3A86E9B74": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+    },
     "YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche426Dd3D584": {
       "type": "string",
       "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -127751,7 +128010,7 @@
     },
     "YamlPathsWWorkspaceGcpTriggersCreatePostRequestBodyContentApplicationJsonSchemaPrope1003252550": {
       "type": "string",
-      "description": "Base URL for push delivery endpoint."
+      "description": "Base URL for push delivery endpoint. Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
     },
     "YamlPathsWWorkspaceGcpTriggersCreatePostRequestBodyContentApplicationJsonSchemaPropeBa5F8Eee2B": {
       "type": "string",
@@ -127938,7 +128197,7 @@
     },
     "YamlPathsWWorkspaceAzureTriggersCreatePostRequestBodyContentApplicationJsonSchemaProBf32C70E67": {
       "type": "string",
-      "description": "Base URL for push delivery endpoints (push modes only)."
+      "description": "Base URL for push delivery endpoints (push modes only). Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
     },
     "YamlPathsWWorkspaceAzureTriggersCreatePostRequestBodyContentApplicationJsonSchemaPro6616751745": {
       "type": "array",
@@ -128238,6 +128497,10 @@
     "YamlPathsWWorkspacePostgresTriggersUpdatePathPostRequestBodyContentApplicationJson805B4Ad79B": {
       "type": "boolean",
       "description": "True if script_path points to a flow, false if it points to a script"
+    },
+    "YamlPathsWWorkspacePostgresTriggersUpdatePathPostRequestBodyContentApplicationJsonB1Ff7Dffe6": {
+      "type": "boolean",
+      "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
     },
     "YamlPathsWWorkspacePostgresTriggersUpdatePathPostRequestBodyContentApplicationJson734C5Bbdc6": {
       "type": "string",
@@ -137470,6 +137733,14 @@
           "type": "string",
           "description": "IANA timezone for the schedule (e.g., \u0027UTC\u0027, \u0027Europe/Paris\u0027, \u0027America/New_York\u0027)"
         },
+        "script_path": {
+          "type": "string",
+          "description": "Path to the script or flow to trigger. Changes the current one only when is_flow is set too"
+        },
+        "is_flow": {
+          "type": "boolean",
+          "description": "True if script_path points to a flow, false if it points to a script. Read only when script_path is set too"
+        },
         "args": {
           "$ref": "#/components/schemas/EditScheduleArgs"
         },
@@ -138647,6 +138918,13 @@
           "type": "boolean",
           "description": "True if script_path points to a flow, false if it points to a script"
         },
+        "mode": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceWebsocketTriggersUpdatePathPostRequestBodyContentApplicationJsonB47749F1F4"
+        },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "filters": {
           "type": "array",
           "items": {
@@ -139026,6 +139304,10 @@
         "mode": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonSche71B215Be88"
         },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "error_handler_path": {
           "type": "string",
           "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -139296,6 +139578,10 @@
         "mode": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceAmqpTriggersUpdatePathPostRequestBodyContentApplicationJsonSche7F654F7Ef1"
         },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "error_handler_path": {
           "type": "string",
           "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -139534,7 +139820,7 @@
         },
         "base_endpoint": {
           "type": "string",
-          "description": "Base URL for push delivery endpoint."
+          "description": "Base URL for push delivery endpoint. Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
         },
         "delivery_type": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceGcpTriggersCreatePostRequestBodyContentApplicationJsonSchemaPrope82277020B9"
@@ -139833,7 +140119,7 @@
         },
         "base_endpoint": {
           "type": "string",
-          "description": "Base URL for push delivery endpoints (push modes only)."
+          "description": "Base URL for push delivery endpoints (push modes only). Omitted, a new trigger uses the instance\u0027s API base URL and an existing one keeps the URL its subscription has."
         },
         "event_type_filters": {
           "type": "array",
@@ -140790,6 +141076,10 @@
         "mode": {
           "$ref": "#/components/schemas/YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchemC7Ad516Fd6"
         },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "error_handler_path": {
           "type": "string",
           "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -141112,6 +141402,10 @@
         "mode": {
           "$ref": "#/components/schemas/YamlPathsWWorkspacePostgresTriggersUpdatePathPostRequestBodyContentApplicationJsonB95E89Eb58"
         },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "postgres_resource_path": {
           "type": "string",
           "description": "Path to the PostgreSQL resource containing connection configuration"
@@ -141429,6 +141723,13 @@
           "type": "boolean",
           "description": "True if script_path points to a flow, false if it points to a script"
         },
+        "mode": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceKafkaTriggersUpdatePathPostRequestBodyContentApplicationJsonSch2C70Cf74Ec"
+        },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
+        },
         "error_handler_path": {
           "type": "string",
           "description": "Path to a script to run when the triggered job fails. A bare path, without the script/ or flow/ prefix a schedule error handler takes; it cannot be a flow."
@@ -141684,6 +141985,13 @@
         "is_flow": {
           "type": "boolean",
           "description": "True if script_path points to a flow, false if it points to a script"
+        },
+        "mode": {
+          "$ref": "#/components/schemas/YamlPathsWWorkspaceNatsTriggersUpdatePathPostRequestBodyContentApplicationJsonScheE151C8711D"
+        },
+        "apply_mode": {
+          "type": "boolean",
+          "description": "Also apply \u0060mode\u0060, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way"
         },
         "error_handler_path": {
           "type": "string",
@@ -146335,6 +146643,13 @@
         },
         "fork_role_mapping": {
           "$ref": "#/components/schemas/ProtectionRulesetForkRoleMapping"
+        },
+        "bypassers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+          },
+          "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
         }
       },
       "description": "A workspace protection rule defining restrictions and bypass permissions"
@@ -146345,6 +146660,13 @@
         "type": "string"
       },
       "description": "Role a member of this workspace gets in a fork of it, keyed by the role it holds here. Unmapped roles carry over unchanged; where two rulesets map the same role, the first by name wins. On update, omitting it leaves the stored mapping unchanged."
+    },
+    "RuleBypassers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+      },
+      "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
     },
     "ProtectionRules": {
       "type": "array",
@@ -157216,6 +157538,13 @@
         },
         "fork_role_mapping": {
           "$ref": "#/components/schemas/ListProtectionRules200ResponseItemForkRoleMapping"
+        },
+        "bypassers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D"
+          },
+          "description": "Groups and users exempt from the ruleset. A row without \u0060kinds\u0060 exempts from every rule, for every kind of item, and is also what \u0060bypass_groups\u0060 and \u0060bypass_users\u0060 list: in a request, state either those two or \u0060bypassers\u0060. A row with \u0060kinds\u0060 exempts from \u0060DisableDirectDeployment\u0060 and \u0060RestrictDeployToDeployers\u0060 only, for those kinds of item; folder permissions and role rights still apply. On update, omitting \u0060bypassers\u0060 leaves the rows with \u0060kinds\u0060 unchanged."
         }
       },
       "description": "A workspace protection rule defining restrictions and bypass permissions"

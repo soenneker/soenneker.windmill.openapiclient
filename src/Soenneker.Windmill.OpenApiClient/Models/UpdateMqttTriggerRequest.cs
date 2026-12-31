@@ -17,6 +17,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("apply_mode") is null) { _explicitNullValueApplyMode = default!; _explicitNullProperties?.Remove("apply_mode"); }
+            else if (parseNode.GetChildNode("apply_mode") is { } nullNodeApplyMode && nullNodeApplyMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplyMode = null;
             if (parseNode.GetChildNode("client_id") is null) { _explicitNullValueClientId = default!; _explicitNullProperties?.Remove("client_id"); }
             else if (parseNode.GetChildNode("client_id") is { } nullNodeClientId && nullNodeClientId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientId = null;
             if (parseNode.GetChildNode("client_version") is null) { _explicitNullValueClientVersion = default!; _explicitNullProperties?.Remove("client_version"); }
@@ -53,6 +55,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Also apply `mode`, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way</summary>
+        public bool? ApplyMode { get => _explicitNullValueApplyMode; set { _explicitNullValueApplyMode = value; AdditionalData?.Remove("apply_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apply_mode"); else _explicitNullProperties?.Remove("apply_mode"); } }
+        private bool? _explicitNullValueApplyMode = default!;
         /// <summary>MQTT client ID for this connection</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -208,8 +213,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
+                { "apply_mode", n => { ApplyMode = n.GetBoolValue(); } },
                 { "client_id", n => { ClientId = n.GetStringValue(); } },
                 { "client_version", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonScheD09A7Fba43>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueClientVersion = default; _explicitNullProperties?.Remove("client_version"); AdditionalData["client_version"] = unknown; } else { ClientVersion = parsed; AdditionalData.Remove("client_version"); } } },
                 { "error_handler_args", n => { ErrorHandlerArgs = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateMqttTriggerRequestErrorHandlerArgs>(global::Soenneker.Windmill.OpenApiClient.Models.UpdateMqttTriggerRequestErrorHandlerArgs.CreateFromDiscriminatorValue); } },
@@ -235,6 +241,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("apply_mode", ApplyMode);
             writer.WriteStringValue("client_id", ClientId);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceMqttTriggersUpdatePathPostRequestBodyContentApplicationJsonScheD09A7Fba43>("client_version", ClientVersion);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateMqttTriggerRequestErrorHandlerArgs>("error_handler_args", ErrorHandlerArgs);

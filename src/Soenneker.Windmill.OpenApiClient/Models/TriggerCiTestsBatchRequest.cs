@@ -17,6 +17,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("defer") is null) { _explicitNullValueDefer = default!; _explicitNullProperties?.Remove("defer"); }
+            else if (parseNode.GetChildNode("defer") is { } nullNodeDefer && nullNodeDefer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Defer = null;
             if (parseNode.GetChildNode("ignore_pending") is null) { _explicitNullValueIgnorePending = default!; _explicitNullProperties?.Remove("ignore_pending"); }
             else if (parseNode.GetChildNode("ignore_pending") is { } nullNodeIgnorePending && nullNodeIgnorePending.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IgnorePending = null;
             if (parseNode.GetChildNode("items") is null) { _explicitNullValueItems = default!; _explicitNullProperties?.Remove("items"); }
@@ -25,6 +27,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>When something is pending, have the server queue the tests itself once nothingis, or after 10 minutes. The response then has `deferred` set.</summary>
+        public bool? Defer { get => _explicitNullValueDefer; set { _explicitNullValueDefer = value; AdditionalData?.Remove("defer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defer"); else _explicitNullProperties?.Remove("defer"); } }
+        private bool? _explicitNullValueDefer = default!;
         /// <summary>The ignore_pending property</summary>
         public bool? IgnorePending { get => _explicitNullValueIgnorePending; set { _explicitNullValueIgnorePending = value; AdditionalData?.Remove("ignore_pending"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ignore_pending"); else _explicitNullProperties?.Remove("ignore_pending"); } }
         private bool? _explicitNullValueIgnorePending = default!;
@@ -63,6 +68,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "defer", n => { Defer = n.GetBoolValue(); } },
                 { "ignore_pending", n => { IgnorePending = n.GetBoolValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatchRequestItemsItem>(global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatchRequestItemsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -74,6 +80,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("defer", Defer);
             writer.WriteBoolValue("ignore_pending", IgnorePending);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatchRequestItemsItem>("items", Items);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

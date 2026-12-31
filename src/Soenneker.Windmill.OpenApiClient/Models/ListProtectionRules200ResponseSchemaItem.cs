@@ -18,6 +18,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("bypassers") is null) { _explicitNullValueBypassers = default!; _explicitNullProperties?.Remove("bypassers"); }
+            else if (parseNode.GetChildNode("bypassers") is { } nullNodeBypassers && nullNodeBypassers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Bypassers = null;
             if (parseNode.GetChildNode("bypass_groups") is null) { _explicitNullValueBypassGroups = default!; _explicitNullProperties?.Remove("bypass_groups"); }
             else if (parseNode.GetChildNode("bypass_groups") is { } nullNodeBypassGroups && nullNodeBypassGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BypassGroups = null;
             if (parseNode.GetChildNode("bypass_users") is null) { _explicitNullValueBypassUsers = default!; _explicitNullProperties?.Remove("bypass_users"); }
@@ -34,6 +36,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Groups and users exempt from the ruleset. A row without `kinds` exempts from every rule, for every kind of item, and is also what `bypass_groups` and `bypass_users` list: in a request, state either those two or `bypassers`. A row with `kinds` exempts from `DisableDirectDeployment` and `RestrictDeployToDeployers` only, for those kinds of item; folder permissions and role rights still apply. On update, omitting `bypassers` leaves the rows with `kinds` unchanged.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D>? Bypassers { get => _explicitNullValueBypassers; set { _explicitNullValueBypassers = value; AdditionalData?.Remove("bypassers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassers"); else _explicitNullProperties?.Remove("bypassers"); } }
+        private List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D>? _explicitNullValueBypassers = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D> Bypassers { get => _explicitNullValueBypassers; set { _explicitNullValueBypassers = value; AdditionalData?.Remove("bypassers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassers"); else _explicitNullProperties?.Remove("bypassers"); } }
+        private List<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D> _explicitNullValueBypassers = default!;
+#endif
         /// <summary>Groups that can bypass this ruleset</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,10 +129,11 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "bypass_groups", n => { BypassGroups = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "bypass_users", n => { BypassUsers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "bypassers", n => { Bypassers = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D>(global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "fork_role_mapping", n => { ForkRoleMapping = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListProtectionRules200ResponseSchemaItemForkRoleMapping>(global::Soenneker.Windmill.OpenApiClient.Models.ListProtectionRules200ResponseSchemaItemForkRoleMapping.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "rules", n => { Rules = n.GetCollectionOfEnumValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch2257065E4F>()?.AsList(); } },
@@ -134,6 +147,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceWorkspacesProtectionRulesGetResponses200ContentApplicationJsonSch6D3Dd3C22D>("bypassers", Bypassers);
             writer.WriteCollectionOfPrimitiveValues<string>("bypass_groups", BypassGroups);
             writer.WriteCollectionOfPrimitiveValues<string>("bypass_users", BypassUsers);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.ListProtectionRules200ResponseSchemaItemForkRoleMapping>("fork_role_mapping", ForkRoleMapping);

@@ -17,16 +17,25 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("deferred") is null) { _explicitNullValueDeferred = default!; _explicitNullProperties?.Remove("deferred"); }
+            else if (parseNode.GetChildNode("deferred") is { } nullNodeDeferred && nullNodeDeferred.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Deferred = null;
             if (parseNode.GetChildNode("job_ids") is null) { _explicitNullValueJobIds = default!; _explicitNullProperties?.Remove("job_ids"); }
             else if (parseNode.GetChildNode("job_ids") is { } nullNodeJobIds && nullNodeJobIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobIds = null;
+            if (parseNode.GetChildNode("lock_failed") is null) { _explicitNullValueLockFailed = default!; _explicitNullProperties?.Remove("lock_failed"); }
+            else if (parseNode.GetChildNode("lock_failed") is { } nullNodeLockFailed && nullNodeLockFailed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockFailed = null;
             if (parseNode.GetChildNode("pending") is null) { _explicitNullValuePending = default!; _explicitNullProperties?.Remove("pending"); }
             else if (parseNode.GetChildNode("pending") is { } nullNodePending && nullNodePending.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pending = null;
             if (parseNode.GetChildNode("skipped") is null) { _explicitNullValueSkipped = default!; _explicitNullProperties?.Remove("skipped"); }
             else if (parseNode.GetChildNode("skipped") is { } nullNodeSkipped && nullNodeSkipped.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Skipped = null;
+            if (parseNode.GetChildNode("unsupported") is null) { _explicitNullValueUnsupported = default!; _explicitNullProperties?.Remove("unsupported"); }
+            else if (parseNode.GetChildNode("unsupported") is { } nullNodeUnsupported && nullNodeUnsupported.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Unsupported = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>the server queues the tests itself, no other call is needed</summary>
+        public bool? Deferred { get => _explicitNullValueDeferred; set { _explicitNullValueDeferred = value; AdditionalData?.Remove("deferred"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deferred"); else _explicitNullProperties?.Remove("deferred"); } }
+        private bool? _explicitNullValueDeferred = default!;
         /// <summary>The job_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,6 +45,16 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 #else
         public List<Guid?> JobIds { get => _explicitNullValueJobIds; set { _explicitNullValueJobIds = value; AdditionalData?.Remove("job_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_ids"); else _explicitNullProperties?.Remove("job_ids"); } }
         private List<Guid?> _explicitNullValueJobIds = default!;
+#endif
+        /// <summary>paths the tests read whose latest version has no valid lock. Running such ascript by path runs its last version that did lock</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? LockFailed { get => _explicitNullValueLockFailed; set { _explicitNullValueLockFailed = value; AdditionalData?.Remove("lock_failed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_failed"); else _explicitNullProperties?.Remove("lock_failed"); } }
+        private List<string>? _explicitNullValueLockFailed = default!;
+#nullable restore
+#else
+        public List<string> LockFailed { get => _explicitNullValueLockFailed; set { _explicitNullValueLockFailed = value; AdditionalData?.Remove("lock_failed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_failed"); else _explicitNullProperties?.Remove("lock_failed"); } }
+        private List<string> _explicitNullValueLockFailed = default!;
 #endif
         /// <summary>The pending property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,6 +76,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public List<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200ResponseSkippedItem> Skipped { get => _explicitNullValueSkipped; set { _explicitNullValueSkipped = value; AdditionalData?.Remove("skipped"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skipped"); else _explicitNullProperties?.Remove("skipped"); } }
         private List<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200ResponseSkippedItem> _explicitNullValueSkipped = default!;
 #endif
+        /// <summary>CI tests cover the items, but this server runs none</summary>
+        public bool? Unsupported { get => _explicitNullValueUnsupported; set { _explicitNullValueUnsupported = value; AdditionalData?.Remove("unsupported"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unsupported"); else _explicitNullProperties?.Remove("unsupported"); } }
+        private bool? _explicitNullValueUnsupported = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200Response"/> and sets the default values.
         /// </summary>
@@ -80,11 +102,14 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "deferred", n => { Deferred = n.GetBoolValue(); } },
                 { "job_ids", n => { JobIds = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
+                { "lock_failed", n => { LockFailed = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "pending", n => { Pending = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "skipped", n => { Skipped = n.GetCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200ResponseSkippedItem>(global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200ResponseSkippedItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "unsupported", n => { Unsupported = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -94,9 +119,12 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("deferred", Deferred);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("job_ids", JobIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("lock_failed", LockFailed);
             writer.WriteCollectionOfPrimitiveValues<string>("pending", Pending);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Windmill.OpenApiClient.Models.TriggerCiTestsBatch200ResponseSkippedItem>("skipped", Skipped);
+            writer.WriteBoolValue("unsupported", Unsupported);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

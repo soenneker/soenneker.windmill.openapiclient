@@ -17,6 +17,8 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("apply_mode") is null) { _explicitNullValueApplyMode = default!; _explicitNullProperties?.Remove("apply_mode"); }
+            else if (parseNode.GetChildNode("apply_mode") is { } nullNodeApplyMode && nullNodeApplyMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplyMode = null;
             if (parseNode.GetChildNode("aws_auth_resource_type") is null) { _explicitNullValueAwsAuthResourceType = default!; _explicitNullProperties?.Remove("aws_auth_resource_type"); }
             else if (parseNode.GetChildNode("aws_auth_resource_type") is { } nullNodeAwsAuthResourceType && nullNodeAwsAuthResourceType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AwsAuthResourceType = null;
             if (parseNode.GetChildNode("aws_resource_path") is null) { _explicitNullValueAwsResourcePath = default!; _explicitNullProperties?.Remove("aws_resource_path"); }
@@ -49,6 +51,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Also apply `mode`, which an update of this kind of trigger otherwise ignores. A fork keeps its own mode either way</summary>
+        public bool? ApplyMode { get => _explicitNullValueApplyMode; set { _explicitNullValueApplyMode = value; AdditionalData?.Remove("apply_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apply_mode"); else _explicitNullProperties?.Remove("apply_mode"); } }
+        private bool? _explicitNullValueApplyMode = default!;
         /// <summary>Authentication type - &apos;credentials&apos; for access key/secret, &apos;oidc&apos; for OpenID Connect</summary>
         public global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem5F388F6Ed3? AwsAuthResourceType { get => _explicitNullValueAwsAuthResourceType; set { _explicitNullValueAwsAuthResourceType = value; AdditionalData?.Remove("aws_auth_resource_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aws_auth_resource_type"); else _explicitNullProperties?.Remove("aws_auth_resource_type"); } }
         private global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem5F388F6Ed3? _explicitNullValueAwsAuthResourceType = default!;
@@ -184,8 +189,9 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
+                { "apply_mode", n => { ApplyMode = n.GetBoolValue(); } },
                 { "aws_auth_resource_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem5F388F6Ed3>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAwsAuthResourceType = default; _explicitNullProperties?.Remove("aws_auth_resource_type"); AdditionalData["aws_auth_resource_type"] = unknown; } else { AwsAuthResourceType = parsed; AdditionalData.Remove("aws_auth_resource_type"); } } },
                 { "aws_resource_path", n => { AwsResourcePath = n.GetStringValue(); } },
                 { "error_handler_args", n => { ErrorHandlerArgs = n.GetObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateSqsTriggerRequestErrorHandlerArgs>(global::Soenneker.Windmill.OpenApiClient.Models.UpdateSqsTriggerRequestErrorHandlerArgs.CreateFromDiscriminatorValue); } },
@@ -209,6 +215,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("apply_mode", ApplyMode);
             writer.WriteEnumValue<global::Soenneker.Windmill.OpenApiClient.Models.YamlPathsWWorkspaceSqsTriggersUpdatePathPostRequestBodyContentApplicationJsonSchem5F388F6Ed3>("aws_auth_resource_type", AwsAuthResourceType);
             writer.WriteStringValue("aws_resource_path", AwsResourcePath);
             writer.WriteObjectValue<global::Soenneker.Windmill.OpenApiClient.Models.UpdateSqsTriggerRequestErrorHandlerArgs>("error_handler_args", ErrorHandlerArgs);

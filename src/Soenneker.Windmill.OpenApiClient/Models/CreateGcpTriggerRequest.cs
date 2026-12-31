@@ -68,7 +68,7 @@ namespace Soenneker.Windmill.OpenApiClient.Models
         /// <summary>If true, automatically acknowledge messages after processing.</summary>
         public bool? AutoAcknowledgeMsg { get => _explicitNullValueAutoAcknowledgeMsg; set { _explicitNullValueAutoAcknowledgeMsg = value; AdditionalData?.Remove("auto_acknowledge_msg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_acknowledge_msg"); else _explicitNullProperties?.Remove("auto_acknowledge_msg"); } }
         private bool? _explicitNullValueAutoAcknowledgeMsg = default!;
-        /// <summary>Base URL for push delivery endpoint.</summary>
+        /// <summary>Base URL for push delivery endpoint. Omitted, a new trigger uses the instance&apos;s API base URL and an existing one keeps the URL its subscription has.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BaseEndpoint { get => _explicitNullValueBaseEndpoint; set { _explicitNullValueBaseEndpoint = value; AdditionalData?.Remove("base_endpoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_endpoint"); else _explicitNullProperties?.Remove("base_endpoint"); } }
